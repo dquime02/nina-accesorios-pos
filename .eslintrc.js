@@ -1,5 +1,12 @@
 module.exports = {
-  extends: ['eslint:recommended', 'plugin:react/recommended'],
+  extends: [
+    // 'eslint:recommended',
+    'plugin:react/recommended',
+    'standard',
+    'standard-jsx',
+    'ts-standard',
+    'ts-standard-jsx'
+  ],
   parser: 'babel-eslint',
   parserOptions: {
     sourceType: 'module',
