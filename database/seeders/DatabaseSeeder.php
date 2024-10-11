@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Organization;
+use App\Models\Cliente;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
 
         User::factory(5)->create();
 
-        $organizations = Organization::factory(100)->create();
+        // $organizations = Organization::factory(100)->create();
+        Cliente::factory(50)->create();
     }
 }

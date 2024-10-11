@@ -1,5 +1,5 @@
 import MainMenuItem from '@/Components/Menu/MainMenuItem';
-import { Building, CircleGauge, Printer, Users } from 'lucide-react';
+import { CircleGauge, Users } from 'lucide-react';
 
 interface MainMenuProps {
   className?: string;
@@ -16,6 +16,11 @@ export default function MainMenu({ className }: MainMenuProps) {
       <MainMenuItem
         text="Organizations"
         link="organizations"
+        icon={<Users size={20} />}
+      />
+      <MainMenuItem
+        text="Clientes"
+        link="clientes"
         icon={<Users size={20} />}
       />
     </div>
