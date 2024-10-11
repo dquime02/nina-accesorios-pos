@@ -4,7 +4,6 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ClientesController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ImagesController;
-use App\Http\Controllers\OrganizationsController;
 use App\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Route;
 
@@ -84,29 +83,6 @@ Route::middleware('auth')->group(function () {
 
     Route::put('clientes/{cliente}/restore', [ClientesController::class, 'restore'])
         ->name('clientes.restore');
-
-    // Organizations
-
-    Route::get('organizations', [OrganizationsController::class, 'index'])
-        ->name('organizations');
-
-    Route::get('organizations/create', [OrganizationsController::class, 'create'])
-        ->name('organizations.create');
-
-    Route::post('organizations', [OrganizationsController::class, 'store'])
-        ->name('organizations.store');
-
-    Route::get('organizations/{organization}/edit', [OrganizationsController::class, 'edit'])
-        ->name('organizations.edit');
-
-    Route::put('organizations/{organization}', [OrganizationsController::class, 'update'])
-        ->name('organizations.update');
-
-    Route::delete('organizations/{organization}', [OrganizationsController::class, 'destroy'])
-        ->name('organizations.destroy');
-
-    Route::put('organizations/{organization}/restore', [OrganizationsController::class, 'restore'])
-        ->name('organizations.restore');
 
     // Images
 

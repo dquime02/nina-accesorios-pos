@@ -14,11 +14,6 @@ export default function MainMenu({ className }: MainMenuProps) {
         icon={<CircleGauge size={20} />}
       />
       <MainMenuItem
-        text="Organizations"
-        link="organizations"
-        icon={<Users size={20} />}
-      />
-      <MainMenuItem
         text="Clientes"
         link="clientes"
         icon={<Users size={20} />}

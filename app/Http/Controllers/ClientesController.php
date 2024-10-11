@@ -75,7 +75,7 @@ class ClientesController extends Controller
     {
         $cliente->delete();
 
-        return Redirect::back()->with('success', 'Organization se ha eliminado correctamente.');
+        return Redirect::back()->with('success', 'El cliente se ha eliminado correctamente.');
     }
 
     public function restore(Cliente $cliente): RedirectResponse

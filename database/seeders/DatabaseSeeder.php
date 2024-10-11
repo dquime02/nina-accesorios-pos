@@ -24,7 +24,6 @@ class DatabaseSeeder extends Seeder
 
         User::factory(5)->create();
 
-        // $organizations = Organization::factory(100)->create();
         Cliente::factory(50)->create();
     }
 }

@@ -11,19 +11,6 @@ export interface User {
   deleted_at: string;
 }
 
-export interface Organization {
-  id: number;
-  name: string;
-  email: string;
-  phone: string;
-  address: string;
-  city: string;
-  region: string;
-  country: string;
-  postal_code: string;
-  deleted_at: string;
-}
-
 export interface Cliente {
   id: number;
   nombre: string;
