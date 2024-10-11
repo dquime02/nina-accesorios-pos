@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\ContactsController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ImagesController;
 use App\Http\Controllers\OrganizationsController;
@@ -83,29 +82,6 @@ Route::middleware('auth')->group(function () {
 
     Route::put('organizations/{organization}/restore', [OrganizationsController::class, 'restore'])
         ->name('organizations.restore');
-
-    // Contacts
-
-    Route::get('contacts', [ContactsController::class, 'index'])
-        ->name('contacts');
-
-    Route::get('contacts/create', [ContactsController::class, 'create'])
-        ->name('contacts.create');
-
-    Route::post('contacts', [ContactsController::class, 'store'])
-        ->name('contacts.store');
-
-    Route::get('contacts/{contact}/edit', [ContactsController::class, 'edit'])
-        ->name('contacts.edit');
-
-    Route::put('contacts/{contact}', [ContactsController::class, 'update'])
-        ->name('contacts.update');
-
-    Route::delete('contacts/{contact}', [ContactsController::class, 'destroy'])
-        ->name('contacts.destroy');
-
-    Route::put('contacts/{contact}/restore', [ContactsController::class, 'restore'])
-        ->name('contacts.restore');
 
     // Images
 

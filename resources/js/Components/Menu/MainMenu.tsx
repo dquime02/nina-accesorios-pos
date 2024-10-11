@@ -16,11 +16,6 @@ export default function MainMenu({ className }: MainMenuProps) {
       <MainMenuItem
         text="Organizations"
         link="organizations"
-        icon={<Building size={20} />}
-      />
-      <MainMenuItem
-        text="Contacts"
-        link="contacts"
         icon={<Users size={20} />}
       />
     </div>
