@@ -1,6 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
-import FilterBar from '@/Components/FilterBar/FilterBar';
 import Pagination from '@/Components/Pagination/Pagination';
 import { Organization, PaginatedData } from '@/types';
 import Table from '@/Components/Table/Table';
@@ -20,7 +19,9 @@ function Index() {
     <div>
       <h1 className="mb-8 text-3xl font-bold">Organizations</h1>
       <div className="flex items-center justify-between mb-6">
-        <FilterBar />
+        {/* TODO: POR PONER ALGO */}
+        <div></div>
+
         <Link
           className="btn-indigo focus:outline-none"
           href={route('organizations.create')}

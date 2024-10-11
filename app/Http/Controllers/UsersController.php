@@ -23,7 +23,6 @@ class UsersController extends Controller
             'filters' => Request::all('search', 'role', 'trashed'),
             'users' => new UserCollection(
                 User::orderByName()
-                    ->filter(Request::only('search', 'role', 'trashed'))
                     ->paginate()
                     ->appends(Request::all())
             ),

@@ -22,7 +22,6 @@ class OrganizationsController extends Controller
             'filters' => Request::all('search', 'trashed'),
             'organizations' => new OrganizationCollection(
                 Organization::orderBy('name')
-                    ->filter(Request::only('search', 'trashed'))
                     ->paginate()
                     ->appends(Request::all())
             ),
