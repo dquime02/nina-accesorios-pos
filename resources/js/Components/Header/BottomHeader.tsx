@@ -18,8 +18,8 @@ export default () => {
           onClick={() => setMenuOpened(true)}
         >
           <div className="mr-1 text-gray-800 whitespace-nowrap group-hover:text-indigo-600 focus:text-indigo-600">
-            <span>{auth.user.first_name}</span>
-            <span className="hidden ml-1 md:inline">{auth.user.last_name}</span>
+            <span>{auth.user.nombre}</span>
+            <span className="hidden ml-1 md:inline">{auth.user.apellido_paterno}</span>
           </div>
           <ChevronDown
             size={20}
@@ -33,14 +33,14 @@ export default () => {
               className="block px-6 py-2 hover:bg-indigo-600 hover:text-white"
               onClick={() => setMenuOpened(false)}
             >
-              My Profile
+              Mi perfil
             </Link>
             <Link
               href={route('users')}
               className="block px-6 py-2 hover:bg-indigo-600 hover:text-white"
               onClick={() => setMenuOpened(false)}
             >
-              Manage Users
+              Admnistrar Usuarios
             </Link>
             <Link
               as="button"
@@ -48,7 +48,7 @@ export default () => {
               method="delete"
               className="block w-full px-6 py-2 text-left focus:outline-none hover:bg-indigo-600 hover:text-white"
             >
-              Logout
+              Cerrar Sesión
             </Link>
           </div>
           <div
