@@ -23,11 +23,6 @@ export default function MainMenu({ className }: MainMenuProps) {
         link="contacts"
         icon={<Users size={20} />}
       />
-      <MainMenuItem
-        text="Reports"
-        link="reports"
-        icon={<Printer size={20} />}
-      />
     </div>
   );
 }
