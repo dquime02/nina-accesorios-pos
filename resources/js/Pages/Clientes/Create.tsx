@@ -1,143 +1,71 @@
 import { Link, useForm } from '@inertiajs/react';
+
 import MainLayout from '@/Layouts/MainLayout';
 import LoadingButton from '@/Components/Button/LoadingButton';
 import TextInput from '@/Components/Form/TextInput';
-import SelectInput from '@/Components/Form/SelectInput';
 import FieldGroup from '@/Components/Form/FieldGroup';
 
 const Create = () => {
   const { data, setData, errors, post, processing } = useForm({
-    name: '',
-    email: '',
-    phone: '',
-    address: '',
-    city: '',
-    region: '',
-    country: '',
-    postal_code: ''
+    nombre: '',
+    telefono: '',
+    correo_electronico: ''
   });
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    post(route('organizations.store'));
+    post(route('clientes.store'));
   }
 
   return (
     <div>
       <h1 className="mb-8 text-3xl font-bold">
         <Link
-          href={route('organizations')}
+          href={route('clientes')}
           className="text-indigo-600 hover:text-indigo-700"
         >
-          Organizations
+          Clientes
         </Link>
-        <span className="font-medium text-indigo-600"> /</span> Create
+        <span className="font-medium text-indigo-600"> /</span> Crear
       </h1>
       <div className="max-w-3xl overflow-hidden bg-white rounded shadow">
         <form onSubmit={handleSubmit}>
           <div className="grid gap-8 p-8 lg:grid-cols-2">
-            <FieldGroup label="Name" name="name" error={errors.name}>
+            <FieldGroup label="Nombre" name="nombre" error={errors.nombre}>
               <TextInput
-                name="name"
-                error={errors.name}
-                value={data.name}
-                onChange={e => setData('name', e.target.value)}
+                name="nombre"
+                error={errors.nombre}
+                value={data.nombre}
+                onChange={e => setData('nombre', e.target.value)}
               />
             </FieldGroup>
 
-            <FieldGroup label="Email" name="email" error={errors.email}>
+            <FieldGroup label="Teléfono" name="telefono" error={errors.telefono}>
               <TextInput
-                name="email"
-                type="email"
-                error={errors.email}
-                value={data.email}
-                onChange={e => setData('email', e.target.value)}
+                name="telefono"
+                error={errors.telefono}
+                value={data.telefono}
+                onChange={e => setData('telefono', e.target.value)}
               />
             </FieldGroup>
 
-            <FieldGroup label="Phone" name="phone" error={errors.phone}>
+            <FieldGroup label="Correo Electrónico" name="correo_electronico" error={errors.correo_electronico}>
               <TextInput
-                name="phone"
-                error={errors.phone}
-                value={data.phone}
-                onChange={e => setData('phone', e.target.value)}
-              />
-            </FieldGroup>
-
-            <FieldGroup label="Address" name="address" error={errors.address}>
-              <TextInput
-                name="address"
-                error={errors.address}
-                value={data.address}
-                onChange={e => setData('address', e.target.value)}
-              />
-            </FieldGroup>
-
-            <FieldGroup label="City" name="city" error={errors.city}>
-              <TextInput
-                name="city"
-                error={errors.city}
-                value={data.city}
-                onChange={e => setData('city', e.target.value)}
-              />
-            </FieldGroup>
-
-            <FieldGroup
-              label="Province/State"
-              name="region"
-              error={errors.region}
-            >
-              <TextInput
-                name="region"
-                error={errors.region}
-                value={data.region}
-                onChange={e => setData('region', e.target.value)}
-              />
-            </FieldGroup>
-
-            <FieldGroup label="Country" name="country" error={errors.country}>
-              <SelectInput
-                name="country"
-                error={errors.country}
-                value={data.country}
-                onChange={e => setData('country', e.target.value)}
-                options={[
-                  {
-                    value: '',
-                    label: ''
-                  },
-                  {
-                    value: 'CA',
-                    label: 'Canada'
-                  },
-                  {
-                    value: 'US',
-                    label: 'United States'
-                  }
-                ]}
-              />
-            </FieldGroup>
-
-            <FieldGroup
-              label="Postal Code"
-              name="postal_code"
-              error={errors.postal_code}
-            >
-              <TextInput
-                name="postal_code"
-                error={errors.postal_code}
-                value={data.postal_code}
-                onChange={e => setData('postal_code', e.target.value)}
+                name="correo_electronico"
+                error={errors.correo_electronico}
+                value={data.correo_electronico}
+                onChange={e => setData('correo_electronico', e.target.value)}
               />
             </FieldGroup>
           </div>
+
           <div className="flex items-center justify-end px-8 py-4 bg-gray-100 border-t border-gray-200">
             <LoadingButton
               loading={processing}
               type="submit"
               className="btn-indigo"
             >
-              Create Organization
+              Crear Cliente
             </LoadingButton>
           </div>
         </form>
@@ -152,7 +80,7 @@ const Create = () => {
  * [Learn more](https://inertiajs.com/pages#persistent-layouts)
  */
 Create.layout = (page: React.ReactNode) => (
-  <MainLayout title="Create Organization" children={page} />
+  <MainLayout title="Crear Cliente" children={page} />
 );
 
 export default Create;
