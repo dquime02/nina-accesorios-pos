@@ -20,12 +20,11 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
-        'first_name',
-        'last_name',
-        'email',
+        'nombres',
+        'apellido_paterno',
+        'apellido_materno',
+        'correo_electronico',
         'password',
-        'photo',
     ];
 
     /**
@@ -38,22 +37,9 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
+    public function getNombreAttribute()
     {
-        return [
-            'owner' => 'boolean',
-            'email_verified_at' => 'datetime',
-        ];
-    }
-
-    public function getNameAttribute()
-    {
-        return $this->first_name.' '.$this->last_name;
+        return $this->nombres.' '.$this->apellido_paterno.' '.$this->apellido_materno;
     }
 
     public function setPasswordAttribute($password)
@@ -61,8 +47,8 @@ class User extends Authenticatable
         $this->attributes['password'] = Hash::needsRehash($password) ? Hash::make($password) : $password;
     }
 
-    public function scopeOrderByName($query)
+    public function scopeOrderByNombre($query)
     {
-        $query->orderBy('last_name')->orderBy('first_name');
+        $query->orderBy('apellido_paterno')->orderBy('apellido_materno')->orderBy('nombres');
     }
 }

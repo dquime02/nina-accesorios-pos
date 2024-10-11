@@ -13,13 +13,12 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('first_name', 25);
-            $table->string('last_name', 25);
-            $table->string('email', 50)->unique();
-            $table->timestamp('email_verified_at')->nullable();
+            $table->string('nombres', 100);
+            $table->string('apellido_paterno', 50);
+            $table->string('apellido_materno', 50)->nullable();
+            $table->string('correo_electronico', 50)->unique();
+            $table->timestamp('correo_verified_at')->nullable();
             $table->string('password')->nullable();
-            $table->boolean('owner')->default(false);
-            $table->string('photo', 100)->nullable();
             $table->rememberToken();
             $table->timestamps();
             $table->softDeletes();

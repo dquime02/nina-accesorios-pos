@@ -2,14 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\UserDeleteRequest;
 use App\Http\Requests\UserStoreRequest;
 use App\Http\Requests\UserUpdateRequest;
 use App\Http\Resources\UserCollection;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Request;
 use Inertia\Inertia;
@@ -20,9 +18,8 @@ class UsersController extends Controller
     public function index(): Response
     {
         return Inertia::render('Users/Index', [
-            'filters' => Request::all('search', 'role', 'trashed'),
             'users' => new UserCollection(
-                User::orderByName()
+                User::orderByNombre()
                     ->paginate()
                     ->appends(Request::all())
             ),
@@ -40,12 +37,6 @@ class UsersController extends Controller
             $request->validated()
         );
 
-        if ($request->hasFile('photo')) {
-            $user->update([
-                'photo' => $request->file('photo')->store('users'),
-            ]);
-        }
-
         return Redirect::route('users')->with('success', 'User created.');
     }
 
@@ -62,16 +53,10 @@ class UsersController extends Controller
             $request->validated()
         );
 
-        if ($request->hasFile('photo')) {
-            $user->update([
-                'photo' => $request->file('photo')->store('users'),
-            ]);
-        }
-
         return Redirect::back()->with('success', 'User updated.');
     }
 
-    public function destroy(User $user, UserDeleteRequest $request): RedirectResponse
+    public function destroy(User $user): RedirectResponse
     {
         $user->delete();
 

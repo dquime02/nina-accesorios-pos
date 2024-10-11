@@ -16,10 +16,8 @@ class UserCollection extends ResourceCollection
     {
         return $this->collection->map(fn ($user) => [
             'id' => $user->id,
-            'name' => $user->name,
-            'email' => $user->email,
-            'owner' => $user->owner,
-            'photo' => $user->photo ? url()->route('image', ['path' => $user->photo, 'w' => 60, 'h' => 60, 'fit' => 'crop']) : null,
+            'nombre' => $user->nombre,
+            'correo_electronico' => $user->correo_electronico,
             'deleted_at' => $user->deleted_at,
         ]);
     }

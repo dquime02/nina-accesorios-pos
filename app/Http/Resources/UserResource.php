@@ -16,12 +16,11 @@ class UserResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'first_name' => $this->first_name,
-            'last_name' => $this->last_name,
-            'name' => $this->name,
-            'email' => $this->email,
-            'owner' => $this->owner,
-            'photo' => $this->photo ? url()->route('image', ['path' => $this->photo, 'w' => 60, 'h' => 60, 'fit' => 'crop']) : null,
+            'nombres' => $this->nombres,
+            'apellido_paterno' => $this->apellido_paterno,
+            'apellido_materno' => $this->apellido_materno,
+            'nombre' => $this->nombre,
+            'correo_electronico' => $this->correo_electronico,
             'deleted_at' => $this->deleted_at,
         ];
     }
