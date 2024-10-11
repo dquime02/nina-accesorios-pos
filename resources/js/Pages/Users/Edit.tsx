@@ -1,12 +1,11 @@
 import React from 'react';
 import { Head } from '@inertiajs/react';
 import { Link, usePage, useForm, router } from '@inertiajs/react';
+
 import MainLayout from '@/Layouts/MainLayout';
 import DeleteButton from '@/Components/Button/DeleteButton';
 import LoadingButton from '@/Components/Button/LoadingButton';
 import TextInput from '@/Components/Form/TextInput';
-import SelectInput from '@/Components/Form/SelectInput';
-import FileInput from '@/Components/Form/FileInput';
 import TrashedMessage from '@/Components/Messages/TrashedMessage';
 import { User } from '@/types';
 import FieldGroup from '@/Components/Form/FieldGroup';
@@ -16,92 +15,104 @@ const Edit = () => {
     user: User & { password: string };
   }>().props;
 
-  const { data, setData, errors, post, processing } = useForm({
-    first_name: user.first_name || '',
-    last_name: user.last_name || '',
-    email: user.email || '',
-    password: user.password || '',
-
-    // NOTE: When working with Laravel PUT/PATCH requests and FormData
-    // you SHOULD send POST request and fake the PUT request like this.
-    _method: 'put'
+  const { data, setData, errors, put, processing } = useForm({
+    nombre: user.nombre || '',
+    apellido_paterno: user.apellido_paterno || '',
+    apellido_materno: user.apellido_materno || '',
+    correo_electronico: user.correo_electronico || '',
+    password: user.password || ''
   });
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    // NOTE: We are using POST method here, not PUT/PATCH. See comment above.
-    post(route('users.update', user.id));
+    put(route('users.update', user.id));
   }
 
   function destroy() {
-    if (confirm('Are you sure you want to delete this user?')) {
+    if (confirm('¿Está seguro que desea elmininar este usuario?')) {
       router.delete(route('users.destroy', user.id));
     }
   }
 
   function restore() {
-    if (confirm('Are you sure you want to restore this user?')) {
+    if (confirm('¿Está seguro que desea restaurar este usuario?')) {
       router.put(route('users.restore', user.id));
     }
   }
 
   return (
     <div>
-      <Head title={`${data.first_name} ${data.last_name}`} />
+      <Head title={`${data.nombre} ${data.apellido_paterno}`} />
       <div className="flex justify-start max-w-lg mb-8">
         <h1 className="text-3xl font-bold">
           <Link
             href={route('users')}
             className="text-indigo-600 hover:text-indigo-700"
           >
-            Users
+            Usuarios
           </Link>
           <span className="mx-2 font-medium text-indigo-600">/</span>
-          {data.first_name} {data.last_name}
+          {data.nombre} {data.apellido_paterno}
         </h1>
       </div>
+
       {user.deleted_at && (
         <TrashedMessage
-          message="This user has been deleted."
+          message="Este usuario ha sido eliminado."
           onRestore={restore}
         />
       )}
+
       <div className="max-w-3xl overflow-hidden bg-white rounded shadow">
         <form onSubmit={handleSubmit}>
           <div className="grid gap-8 p-8 lg:grid-cols-2">
             <FieldGroup
-              label="First Name"
-              name="first_name"
-              error={errors.first_name}
+              label="Nombre"
+              name="nombre"
+              error={errors.nombre}
             >
               <TextInput
-                name="first_name"
-                error={errors.first_name}
-                value={data.first_name}
-                onChange={e => setData('first_name', e.target.value)}
-              />
-            </FieldGroup>
-            <FieldGroup
-              label="Last Name"
-              name="last_name"
-              error={errors.last_name}
-            >
-              <TextInput
-                name="last_name"
-                error={errors.last_name}
-                value={data.last_name}
-                onChange={e => setData('last_name', e.target.value)}
+                name="nombre"
+                error={errors.nombre}
+                value={data.nombre}
+                onChange={e => setData('nombre', e.target.value)}
               />
             </FieldGroup>
 
-            <FieldGroup label="Email" name="email" error={errors.email}>
+            <FieldGroup
+              label="Apellido paterno"
+              name="apellido_paterno"
+              error={errors.apellido_paterno}
+            >
               <TextInput
-                name="email"
+                name="apellido_paterno"
+                error={errors.apellido_paterno}
+                value={data.apellido_paterno}
+                onChange={e => setData('apellido_paterno', e.target.value)}
+              />
+            </FieldGroup>
+
+            <FieldGroup
+              label="Apellido Materno"
+              name="apellido_materno"
+              error={errors.apellido_materno}
+            >
+              <TextInput
+                name="apellido_materno"
+                error={errors.apellido_materno}
+                value={data.apellido_materno}
+                onChange={e => setData('apellido_materno', e.target.value)}
+              />
+            </FieldGroup>
+
+            <FieldGroup label="Correo electrónico" name="correo_electronico" error={errors.correo_electronico}>
+              <TextInput
+                name="correo_electronico"
                 type="email"
-                error={errors.email}
-                value={data.email}
-                onChange={e => setData('email', e.target.value)}
+                error={errors.correo_electronico}
+                value={data.correo_electronico}
+                onChange={e => setData('correo_electronico', e.target.value)}
               />
             </FieldGroup>
 
@@ -122,14 +133,14 @@ const Edit = () => {
 
           <div className="flex items-center px-8 py-4 bg-gray-100 border-t border-gray-200">
             {!user.deleted_at && (
-              <DeleteButton onDelete={destroy}>Delete User</DeleteButton>
+              <DeleteButton onDelete={destroy}>Eliminar usuario</DeleteButton>
             )}
             <LoadingButton
               loading={processing}
               type="submit"
               className="ml-auto btn-indigo"
             >
-              Update User
+              Actualizar usuario
             </LoadingButton>
           </div>
         </form>

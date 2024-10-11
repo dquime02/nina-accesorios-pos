@@ -27,7 +27,7 @@ function Index() {
           href={route('clientes.create')}
         >
           <span>Crear</span>
-          <span className="hidden md:inline"> Cliente</span>
+          <span className="hidden md:inline"> cliente</span>
         </Link>
       </div>
       <Table

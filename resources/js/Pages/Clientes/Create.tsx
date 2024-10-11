@@ -19,15 +19,18 @@ const Create = () => {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">
-        <Link
-          href={route('clientes')}
-          className="text-indigo-600 hover:text-indigo-700"
-        >
-          Clientes
-        </Link>
-        <span className="font-medium text-indigo-600"> /</span> Crear
-      </h1>
+      <div>
+        <h1 className="mb-8 text-3xl font-bold">
+          <Link
+            href={route('clientes')}
+            className="text-indigo-600 hover:text-indigo-700"
+          >
+            Clientes
+          </Link>
+          <span className="font-medium text-indigo-600"> /</span> Crear
+        </h1>
+      </div>
+
       <div className="max-w-3xl overflow-hidden bg-white rounded shadow">
         <form onSubmit={handleSubmit}>
           <div className="grid gap-8 p-8 lg:grid-cols-2">

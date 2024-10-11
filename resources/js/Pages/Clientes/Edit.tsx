@@ -78,9 +78,10 @@ const Edit = () => {
               />
             </FieldGroup>
 
-            <FieldGroup label="Correo Electrónico" name="correo_electronico" error={errors.correo_electronico}>
+            <FieldGroup label="Correo electrónico" name="correo_electronico" error={errors.correo_electronico}>
               <TextInput
                 name="correo_electronico"
+                type='email'
                 error={errors.correo_electronico}
                 value={data.correo_electronico}
                 onChange={e => setData('correo_electronico', e.target.value)}
@@ -99,7 +100,7 @@ const Edit = () => {
               type="submit"
               className="ml-auto btn-indigo"
             >
-              Actualizar Cliente
+              Actualizar cliente
             </LoadingButton>
           </div>
         </form>

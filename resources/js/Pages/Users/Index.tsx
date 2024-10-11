@@ -17,7 +17,7 @@ const Index = () => {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Users</h1>
+      <h1 className="mb-8 text-3xl font-bold">Usuarios</h1>
       <div className="flex items-center justify-between mb-6">
         {/* TODO: POR PONER ALGO */}
         <div></div>
@@ -26,8 +26,8 @@ const Index = () => {
           className="btn-indigo focus:outline-none"
           href={route('users.create')}
         >
-          <span>Create</span>
-          <span className="hidden md:inline"> User</span>
+          <span>Crear</span>
+          <span className="hidden md:inline"> usuario</span>
         </Link>
       </div>
       <Table
