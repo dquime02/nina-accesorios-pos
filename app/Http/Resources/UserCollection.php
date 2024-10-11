@@ -16,7 +16,7 @@ class UserCollection extends ResourceCollection
     {
         return $this->collection->map(fn ($user) => [
             'id' => $user->id,
-            'nombre' => $user->nombre,
+            'nombre_completo' => $user->nombre_completo,
             'correo_electronico' => $user->correo_electronico,
             'deleted_at' => $user->deleted_at,
         ]);

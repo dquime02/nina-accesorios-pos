@@ -20,7 +20,7 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        'nombres',
+        'nombre',
         'apellido_paterno',
         'apellido_materno',
         'correo_electronico',
@@ -37,9 +37,9 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    public function getNombreAttribute()
+    protected function getNombreCompletoAttribute()
     {
-        return $this->nombres.' '.$this->apellido_paterno.' '.$this->apellido_materno;
+        return $this->nombre.' '.$this->apellido_paterno.' '.$this->apellido_materno;
     }
 
     public function setPasswordAttribute($password)
@@ -49,6 +49,6 @@ class User extends Authenticatable
 
     public function scopeOrderByNombre($query)
     {
-        $query->orderBy('apellido_paterno')->orderBy('apellido_materno')->orderBy('nombres');
+        $query->orderBy('apellido_paterno')->orderBy('apellido_materno')->orderBy('nombre');
     }
 }

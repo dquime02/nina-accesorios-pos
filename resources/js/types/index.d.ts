@@ -2,12 +2,11 @@ import { Config } from 'ziggy-js';
 
 export interface User {
   id: number;
-  name: string;
-  first_name: string;
-  last_name: string;
-  email: string;
-  owner: string;
-  photo: string;
+  nombre: string;
+  apellido_paterno: string;
+  apellido_materno: string;
+  nombre_completo: string;
+  correo_electronico: string;
   deleted_at: string;
 }
 

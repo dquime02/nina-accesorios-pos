@@ -13,7 +13,7 @@ import FieldGroup from '@/Components/Form/FieldGroup';
 
 const Edit = () => {
   const { user } = usePage<{
-    user: User & { password: string; photo: File | null };
+    user: User & { password: string };
   }>().props;
 
   const { data, setData, errors, post, processing } = useForm({
@@ -21,8 +21,6 @@ const Edit = () => {
     last_name: user.last_name || '',
     email: user.email || '',
     password: user.password || '',
-    owner: user.owner ? '1' : '0' || '0',
-    photo: '',
 
     // NOTE: When working with Laravel PUT/PATCH requests and FormData
     // you SHOULD send POST request and fake the PUT request like this.
@@ -62,9 +60,6 @@ const Edit = () => {
           <span className="mx-2 font-medium text-indigo-600">/</span>
           {data.first_name} {data.last_name}
         </h1>
-        {user.photo && (
-          <img className="block w-8 h-8 ml-4 rounded-full" src={user.photo} />
-        )}
       </div>
       {user.deleted_at && (
         <TrashedMessage
@@ -123,32 +118,8 @@ const Edit = () => {
                 onChange={e => setData('password', e.target.value)}
               />
             </FieldGroup>
-
-            <FieldGroup label="Owner" name="owner" error={errors.owner}>
-              <SelectInput
-                name="owner"
-                error={errors.owner}
-                value={data.owner}
-                onChange={e => setData('owner', e.target.value)}
-                options={[
-                  { value: '1', label: 'Yes' },
-                  { value: '0', label: 'No' }
-                ]}
-              />
-            </FieldGroup>
-
-            <FieldGroup label="Photo" name="photo" error={errors.photo}>
-              <FileInput
-                name="photo"
-                accept="image/*"
-                error={errors.photo}
-                value={data.photo}
-                onChange={photo => {
-                  setData('photo', photo as unknown as string);
-                }}
-              />
-            </FieldGroup>
           </div>
+
           <div className="flex items-center px-8 py-4 bg-gray-100 border-t border-gray-200">
             {!user.deleted_at && (
               <DeleteButton onDelete={destroy}>Delete User</DeleteButton>

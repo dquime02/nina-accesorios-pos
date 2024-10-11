@@ -8,6 +8,7 @@ import { Trash2 } from 'lucide-react';
 
 const Index = () => {
   const { users } = usePage<{ users: PaginatedData<User> }>().props;
+  console.log(users)
 
   const {
     data,
@@ -32,32 +33,19 @@ const Index = () => {
       <Table
         columns={[
           {
-            label: 'Name',
-            name: 'name',
+            label: 'Nombre',
+            name: 'nombre',
 
             renderCell: row => (
               <>
-                {row.photo && (
-                  <img
-                    src={row.photo}
-                    alt={row.name}
-                    className="w-5 h-5 mr-2 rounded-full"
-                  />
-                )}
-                <>{row.name}</>
+                <>{row.nombre_completo}</>
                 {row.deleted_at && (
                   <Trash2 size={16} className="ml-2 text-gray-400" />
                 )}
               </>
             )
           },
-          { label: 'Email', name: 'email' },
-          {
-            label: 'Role',
-            name: 'owner',
-            colSpan: 2,
-            renderCell: row => (row.owner ? 'Owner' : 'User')
-          }
+          { label: 'Correo electrónico', name: 'correo_electronico' }
         ]}
         rows={data}
         getRowDetailsUrl={row => route('users.edit', row.id)}
@@ -73,7 +61,7 @@ const Index = () => {
  * [Learn more](https://inertiajs.com/pages#persistent-layouts)
  */
 Index.layout = (page: React.ReactNode) => (
-  <MainLayout title="Users" children={page} />
+  <MainLayout title="Usuarios" children={page} />
 );
 
 export default Index;

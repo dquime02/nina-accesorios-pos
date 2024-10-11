@@ -3,7 +3,6 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ClientesController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\ImagesController;
 use App\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Route;
 
@@ -83,11 +82,5 @@ Route::middleware('auth')->group(function () {
 
     Route::put('clientes/{cliente}/restore', [ClientesController::class, 'restore'])
         ->name('clientes.restore');
-
-    // Images
-
-    Route::get('/img/{path}', [ImagesController::class, 'show'])
-        ->where('path', '.*')
-        ->name('image');
 });
 

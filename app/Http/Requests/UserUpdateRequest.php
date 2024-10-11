@@ -18,7 +18,7 @@ class UserUpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            'nombres' => ['required', 'max:100'],
+            'nombre' => ['required', 'max:100'],
             'apellido_paterno' => ['required', 'max:50'],
             'apellido_paterno' => ['nullable', 'max:50'],
             'correo_electronico' => ['required', 'max:50', 'email',

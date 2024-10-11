@@ -100,15 +100,6 @@ const Create = () => {
               />
             </FieldGroup>
 
-            <FieldGroup label="Photo" name="photo" error={errors.photo}>
-              <FileInput
-                name="photo"
-                accept="image/*"
-                error={errors.photo}
-                value={data.photo}
-                onChange={photo => setData('photo', photo as unknown as string)}
-              />
-            </FieldGroup>
           </div>
           <div className="flex items-center justify-end px-8 py-4 bg-gray-100 border-t border-gray-200">
             <LoadingButton
