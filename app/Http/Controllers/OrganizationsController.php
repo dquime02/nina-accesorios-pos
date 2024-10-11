@@ -21,8 +21,7 @@ class OrganizationsController extends Controller
         return Inertia::render('Organizations/Index', [
             'filters' => Request::all('search', 'trashed'),
             'organizations' => new OrganizationCollection(
-                Auth::user()->account->organizations()
-                    ->orderBy('name')
+                Organization::orderBy('name')
                     ->filter(Request::only('search', 'trashed'))
                     ->paginate()
                     ->appends(Request::all())
@@ -37,7 +36,7 @@ class OrganizationsController extends Controller
 
     public function store(OrganizationStoreRequest $request): RedirectResponse
     {
-        Auth::user()->account->organizations()->create(
+        $organization = Organization::create(
             $request->validated()
         );
 
