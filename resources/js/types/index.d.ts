@@ -9,16 +9,7 @@ export interface User {
   owner: string;
   photo: string;
   deleted_at: string;
-  account: Account;
 }
-
-export interface Account {
-  id: number;
-  name: string;
-  users: User[];
-  organizations: Organization[];
-}
-
 
 export interface Organization {
   id: number;

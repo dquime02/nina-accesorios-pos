@@ -9,7 +9,9 @@ export default () => {
 
   return (
     <div className="flex items-center justify-between w-full p-4 text-sm bg-white border-b md:py-0 md:px-12 d:text-md">
-      <div className="mt-1 mr-4">{auth.user.account.name}</div>
+      {/* TODO: POR PONER ALGO */}
+      <div className="mt-1 mr-4"></div>
+
       <div className="relative">
         <div
           className="flex items-center cursor-pointer select-none group"
