@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('telefono');
             $table->string('correo_electronico');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

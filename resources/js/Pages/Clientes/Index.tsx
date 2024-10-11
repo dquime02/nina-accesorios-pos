@@ -1,54 +1,54 @@
 import { Link, usePage } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import Pagination from '@/Components/Pagination/Pagination';
-import { Organization, PaginatedData } from '@/types';
+import { Cliente, PaginatedData } from '@/types';
 import Table from '@/Components/Table/Table';
 import { Trash2 } from 'lucide-react';
 
 function Index() {
-  const { organizations } = usePage<{
-    organizations: PaginatedData<Organization>;
+  const { clientes } = usePage<{
+    clientes: PaginatedData<Cliente>;
   }>().props;
 
   const {
     data,
     meta: { links }
-  } = organizations;
+  } = clientes;
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Organizations</h1>
+      <h1 className="mb-8 text-3xl font-bold">Clientes</h1>
       <div className="flex items-center justify-between mb-6">
         {/* TODO: POR PONER ALGO */}
         <div></div>
 
         <Link
           className="btn-indigo focus:outline-none"
-          href={route('organizations.create')}
+          href={route('clientes.create')}
         >
-          <span>Create</span>
-          <span className="hidden md:inline"> Organization</span>
+          <span>Crear</span>
+          <span className="hidden md:inline"> Cliente</span>
         </Link>
       </div>
       <Table
         columns={[
           {
-            label: 'Name',
-            name: 'name',
+            label: 'Nombre',
+            name: 'nombre',
             renderCell: row => (
               <>
-                {row.name}
+                {row.nombre}
                 {row.deleted_at && (
                   <Trash2 size={16} className="ml-2 text-gray-400" />
                 )}
               </>
             )
           },
-          { label: 'City', name: 'city' },
-          { label: 'Phone', name: 'phone', colSpan: 2 }
+          { label: 'Teléfono', name: 'telefono' },
+          { label: 'Correo electrónico', name: 'correo_electronico', colSpan: 2 }
         ]}
         rows={data}
-        getRowDetailsUrl={row => route('organizations.edit', row.id)}
+        getRowDetailsUrl={row => route('clientes.edit', row.id)}
       />
       <Pagination links={links} />
     </div>
@@ -61,7 +61,7 @@ function Index() {
  * [Learn more](https://inertiajs.com/pages#persistent-layouts)
  */
 Index.layout = (page: React.ReactNode) => (
-  <MainLayout title="Organizations" children={page} />
+  <MainLayout title="Clientes" children={page} />
 );
 
 export default Index;

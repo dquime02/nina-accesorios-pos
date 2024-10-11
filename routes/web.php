@@ -73,16 +73,16 @@ Route::middleware('auth')->group(function () {
     Route::post('clientes', [ClientesController::class, 'store'])
         ->name('clientes.store');
 
-    Route::get('clientes/{organization}/edit', [ClientesController::class, 'edit'])
+    Route::get('clientes/{cliente}/edit', [ClientesController::class, 'edit'])
         ->name('clientes.edit');
 
-    Route::put('clientes/{organization}', [ClientesController::class, 'update'])
+    Route::put('clientes/{cliente}', [ClientesController::class, 'update'])
         ->name('clientes.update');
 
-    Route::delete('clientes/{organization}', [ClientesController::class, 'destroy'])
+    Route::delete('clientes/{cliente}', [ClientesController::class, 'destroy'])
         ->name('clientes.destroy');
 
-    Route::put('clientes/{organization}/restore', [ClientesController::class, 'restore'])
+    Route::put('clientes/{cliente}/restore', [ClientesController::class, 'restore'])
         ->name('clientes.restore');
 
     // Organizations
