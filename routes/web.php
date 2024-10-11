@@ -32,6 +32,7 @@ Route::delete('logout', [LoginController::class, 'destroy'])
     ->name('logout');
 
 Route::middleware('auth')->group(function () {
+
     // Dashboard
 
     Route::get('/', [DashboardController::class, 'index'])

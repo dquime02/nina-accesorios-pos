@@ -174,16 +174,6 @@ const Edit = () => {
           </div>
         </form>
       </div>
-      <h2 className="mt-12 mb-6 text-2xl font-bold">Contacts</h2>
-      <Table
-        columns={[
-          { label: 'Name', name: 'name' },
-          { label: 'City', name: 'city' },
-          { label: 'Phone', name: 'phone', colSpan: 2 }
-        ]}
-        rows={organization.contacts}
-        getRowDetailsUrl={row => route('contacts.edit', row.id)}
-      />
     </div>
   );
 };
