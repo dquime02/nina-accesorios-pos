@@ -6,7 +6,7 @@ use App\Http\Requests\ClientesStoreRequest;
 use App\Http\Requests\ClientesUpdateRequest;
 use App\Http\Resources\ClienteCollection;
 use App\Http\Resources\ClienteResource;
-use App\Models\Cliente;
+use App\Models\Clientes\Cliente;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Request;

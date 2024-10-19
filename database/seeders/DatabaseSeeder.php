@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Cliente;
+use App\Models\Clientes\Cliente;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
