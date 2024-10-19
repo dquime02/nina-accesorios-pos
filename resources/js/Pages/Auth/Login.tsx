@@ -9,7 +9,7 @@ import { CheckboxInput } from '@/Components/Form/CheckboxInput';
 
 export default function LoginPage() {
   const { data, setData, errors, post, processing } = useForm({
-    email: 'johndoe@example.com',
+    correo_electronico: 'johndoe@example.com',
     password: 'secret',
     remember: true
   });
@@ -37,13 +37,13 @@ export default function LoginPage() {
             <h1 className="text-3xl font-bold text-center">Welcome Back!</h1>
             <div className="w-24 mx-auto mt-6 border-b-2" />
             <div className="grid gap-6">
-              <FieldGroup label="Email" name="email" error={errors.email}>
+              <FieldGroup label="Correo electrónico" name="correo_electronico" error={errors.correo_electronico}>
                 <TextInput
-                  name="email"
+                  name="correo_electronico"
                   type="email"
-                  error={errors.email}
-                  value={data.email}
-                  onChange={e => setData('email', e.target.value)}
+                  error={errors.correo_electronico}
+                  value={data.correo_electronico}
+                  onChange={e => setData('correo_electronico', e.target.value)}
                 />
               </FieldGroup>
 

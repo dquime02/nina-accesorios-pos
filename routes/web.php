@@ -1,9 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\ClientesController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -36,51 +34,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/', [DashboardController::class, 'index'])
         ->name('dashboard');
-
-    // Users
-
-    Route::get('users', [UsersController::class, 'index'])
-        ->name('users');
-
-    Route::get('users/create', [UsersController::class, 'create'])
-        ->name('users.create');
-
-    Route::post('users', [UsersController::class, 'store'])
-        ->name('users.store');
-
-    Route::get('users/{user}/edit', [UsersController::class, 'edit'])
-        ->name('users.edit');
-
-    Route::put('users/{user}', [UsersController::class, 'update'])
-        ->name('users.update');
-
-    Route::delete('users/{user}', [UsersController::class, 'destroy'])
-        ->name('users.destroy');
-
-    Route::put('users/{user}/restore', [UsersController::class, 'restore'])
-        ->name('users.restore');
-
-    // Clientes
-
-    Route::get('clientes', [ClientesController::class, 'index'])
-        ->name('clientes');
-
-    Route::get('clientes/create', [ClientesController::class, 'create'])
-        ->name('clientes.create');
-
-    Route::post('clientes', [ClientesController::class, 'store'])
-        ->name('clientes.store');
-
-    Route::get('clientes/{cliente}/edit', [ClientesController::class, 'edit'])
-        ->name('clientes.edit');
-
-    Route::put('clientes/{cliente}', [ClientesController::class, 'update'])
-        ->name('clientes.update');
-
-    Route::delete('clientes/{cliente}', [ClientesController::class, 'destroy'])
-        ->name('clientes.destroy');
-
-    Route::put('clientes/{cliente}/restore', [ClientesController::class, 'restore'])
-        ->name('clientes.restore');
 });
 
+require __DIR__.'/admin-routes/users.php';
+require __DIR__.'/admin-routes/clientes.php';
