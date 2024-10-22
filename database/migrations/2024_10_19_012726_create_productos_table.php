@@ -13,7 +13,14 @@ return new class extends Migration
     {
         Schema::create('productos', function (Blueprint $table) {
             $table->id();
+            $table->string('nombre');
+            $table->float('costo');
+            $table->float('precio')->nullable();
+            $table->string('descripcion')->nullable();
+            $table->integer('stock')->default(0);
+            $table->string('codigo_barras');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
