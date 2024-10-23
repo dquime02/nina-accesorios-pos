@@ -9,8 +9,8 @@ import { CheckboxInput } from '@/Components/Form/CheckboxInput';
 
 export default function LoginPage() {
   const { data, setData, errors, post, processing } = useForm({
-    correo_electronico: 'johndoe@example.com',
-    password: 'secret',
+    correo_electronico: 'davidiqm@gmail.com',
+    password: '12345678',
     remember: true
   });
 
