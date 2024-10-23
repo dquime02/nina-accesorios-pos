@@ -9,6 +9,8 @@ class MovimientoCuenta extends Model
 {
     use HasFactory;
 
+    protected $table = 'movimientos_cuentas';
+
     public function categoriaMovimiento()
     {
         return $this->belongsTo(CategoriaMovimiento::class, 'categoria_movimiento_id');
