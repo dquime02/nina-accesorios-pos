@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->increments('id');
+            $table->id();
             $table->string('nombre', 100);
             $table->string('apellido_paterno', 50);
             $table->string('apellido_materno', 50)->nullable();

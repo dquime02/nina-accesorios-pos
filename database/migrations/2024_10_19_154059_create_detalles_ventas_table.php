@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->float('costo');
             $table->float('precio');
-            $table->int('cantidad');
+            $table->integer('cantidad')->default(1);
 
             // FOREIGN KEYs
             $table->unsignedBigInteger('producto_id');

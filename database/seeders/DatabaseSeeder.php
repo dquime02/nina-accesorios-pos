@@ -22,8 +22,8 @@ class DatabaseSeeder extends Seeder
             'password' => 'secret',
         ]);
 
-        User::factory(5)->create();
+        // User::factory(5)->create();
 
-        Cliente::factory(50)->create();
+        // Cliente::factory(50)->create();
     }
 }
