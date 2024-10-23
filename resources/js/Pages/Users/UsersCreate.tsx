@@ -1,68 +1,37 @@
-import React from 'react';
-import { Head } from '@inertiajs/react';
-import { Link, usePage, useForm, router } from '@inertiajs/react';
+import { Link, useForm } from '@inertiajs/react';
 
 import MainLayout from '@/Layouts/MainLayout';
-import DeleteButton from '@/Components/Button/DeleteButton';
 import LoadingButton from '@/Components/Button/LoadingButton';
 import TextInput from '@/Components/Form/TextInput';
-import TrashedMessage from '@/Components/Messages/TrashedMessage';
-import { User } from '@/types';
 import FieldGroup from '@/Components/Form/FieldGroup';
 
-const Edit = () => {
-  const { user } = usePage<{
-    user: User & { password: string };
-  }>().props;
-
-  const { data, setData, errors, put, processing } = useForm({
-    nombre: user.nombre || '',
-    apellido_paterno: user.apellido_paterno || '',
-    apellido_materno: user.apellido_materno || '',
-    correo_electronico: user.correo_electronico || '',
-    password: user.password || ''
+const UsersCreate = () => {
+  const { data, setData, errors, post, processing } = useForm({
+    nombre: '',
+    apellido_paterno: '',
+    apellido_materno: '',
+    correo_electronico: '',
+    password: '',
   });
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-
-    put(route('users.update', user.id));
-  }
-
-  function destroy() {
-    if (confirm('¿Está seguro que desea elmininar este usuario?')) {
-      router.delete(route('users.destroy', user.id));
-    }
-  }
-
-  function restore() {
-    if (confirm('¿Está seguro que desea restaurar este usuario?')) {
-      router.put(route('users.restore', user.id));
-    }
+    post(route('users.store'));
   }
 
   return (
     <div>
-      <Head title={`${data.nombre} ${data.apellido_paterno}`} />
-      <div className="flex justify-start max-w-lg mb-8">
-        <h1 className="text-3xl font-bold">
+      <div>
+        <h1 className="mb-8 text-3xl font-bold">
           <Link
             href={route('users')}
             className="text-indigo-600 hover:text-indigo-700"
           >
             Usuarios
           </Link>
-          <span className="mx-2 font-medium text-indigo-600">/</span>
-          {data.nombre} {data.apellido_paterno}
+          <span className="font-medium text-indigo-600"> /</span> Crear
         </h1>
       </div>
-
-      {user.deleted_at && (
-        <TrashedMessage
-          message="Este usuario ha sido eliminado."
-          onRestore={restore}
-        />
-      )}
 
       <div className="max-w-3xl overflow-hidden bg-white rounded shadow">
         <form onSubmit={handleSubmit}>
@@ -81,7 +50,7 @@ const Edit = () => {
             </FieldGroup>
 
             <FieldGroup
-              label="Apellido paterno"
+              label="Apellido Paterno"
               name="apellido_paterno"
               error={errors.apellido_paterno}
             >
@@ -106,7 +75,7 @@ const Edit = () => {
               />
             </FieldGroup>
 
-            <FieldGroup label="Correo electrónico" name="correo_electronico" error={errors.correo_electronico}>
+            <FieldGroup label="Correo electrónico" name="email" error={errors.correo_electronico}>
               <TextInput
                 name="correo_electronico"
                 type="email"
@@ -117,7 +86,7 @@ const Edit = () => {
             </FieldGroup>
 
             <FieldGroup
-              label="Password"
+              label="Contraseña"
               name="password"
               error={errors.password}
             >
@@ -131,16 +100,13 @@ const Edit = () => {
             </FieldGroup>
           </div>
 
-          <div className="flex items-center px-8 py-4 bg-gray-100 border-t border-gray-200">
-            {!user.deleted_at && (
-              <DeleteButton onDelete={destroy}>Eliminar usuario</DeleteButton>
-            )}
+          <div className="flex items-center justify-end px-8 py-4 bg-gray-100 border-t border-gray-200">
             <LoadingButton
               loading={processing}
               type="submit"
-              className="ml-auto btn-indigo"
+              className="btn-indigo"
             >
-              Actualizar usuario
+              Create User
             </LoadingButton>
           </div>
         </form>
@@ -154,6 +120,8 @@ const Edit = () => {
  *
  * [Learn more](https://inertiajs.com/pages#persistent-layouts)
  */
-Edit.layout = (page: React.ReactNode) => <MainLayout children={page} />;
+UsersCreate.layout = (page: React.ReactNode) => (
+  <MainLayout title="Create User" children={page} />
+);
 
-export default Edit;
+export default UsersCreate;

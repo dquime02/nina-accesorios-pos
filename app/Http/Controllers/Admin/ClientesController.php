@@ -18,7 +18,7 @@ class ClientesController extends Controller
 {
     public function index(): Response
     {
-        return Inertia::render('Clientes/Index', [
+        return Inertia::render('Clientes/ClientesIndex', [
             'clientes' => new ClienteCollection(
                 Cliente::orderBy('nombre')
                     ->paginate()
@@ -32,7 +32,7 @@ class ClientesController extends Controller
      */
     public function create() : Response
     {
-        return Inertia::render('Clientes/Create');
+        return Inertia::render('Clientes/ClientesCreate');
     }
 
     /**
@@ -52,7 +52,7 @@ class ClientesController extends Controller
      */
     public function edit(Cliente $cliente) : Response
     {
-        return Inertia::render('Clientes/Edit', [
+        return Inertia::render('Clientes/ClientesEdit', [
             'cliente' => new ClienteResource($cliente),
         ]);
     }

@@ -5,7 +5,7 @@ import LoadingButton from '@/Components/Button/LoadingButton';
 import TextInput from '@/Components/Form/TextInput';
 import FieldGroup from '@/Components/Form/FieldGroup';
 
-const Create = () => {
+const ClientesCreate = () => {
   const { data, setData, errors, post, processing } = useForm({
     nombre: '',
     telefono: '',
@@ -82,8 +82,8 @@ const Create = () => {
  *
  * [Learn more](https://inertiajs.com/pages#persistent-layouts)
  */
-Create.layout = (page: React.ReactNode) => (
+ClientesCreate.layout = (page: React.ReactNode) => (
   <MainLayout title="Crear Cliente" children={page} />
 );
 
-export default Create;
+export default ClientesCreate;

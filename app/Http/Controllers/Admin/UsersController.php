@@ -18,7 +18,7 @@ class UsersController extends Controller
 {
     public function index(): Response
     {
-        return Inertia::render('Users/Index', [
+        return Inertia::render('Users/UsersIndex', [
             'users' => new UserCollection(
                 User::orderByNombre()
                     ->paginate()
@@ -29,7 +29,7 @@ class UsersController extends Controller
 
     public function create(): Response
     {
-        return Inertia::render('Users/Create');
+        return Inertia::render('Users/UsersCreate');
     }
 
     public function store(UserStoreRequest $request): RedirectResponse
@@ -43,7 +43,7 @@ class UsersController extends Controller
 
     public function edit(User $user): Response
     {
-        return Inertia::render('Users/Edit', [
+        return Inertia::render('Users/UsersEdit', [
             'user' => new UserResource($user),
         ]);
     }

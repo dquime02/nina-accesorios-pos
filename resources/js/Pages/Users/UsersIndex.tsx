@@ -6,7 +6,7 @@ import { PaginatedData, User } from '@/types';
 import Table from '@/Components/Table/Table';
 import { Trash2 } from 'lucide-react';
 
-const Index = () => {
+const UsersIndex = () => {
   const { users } = usePage<{ users: PaginatedData<User> }>().props;
   console.log(users)
 
@@ -60,8 +60,8 @@ const Index = () => {
  *
  * [Learn more](https://inertiajs.com/pages#persistent-layouts)
  */
-Index.layout = (page: React.ReactNode) => (
+UsersIndex.layout = (page: React.ReactNode) => (
   <MainLayout title="Usuarios" children={page} />
 );
 
-export default Index;
+export default UsersIndex;

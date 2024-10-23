@@ -10,7 +10,7 @@ import TrashedMessage from '@/Components/Messages/TrashedMessage';
 import { Cliente } from '@/types';
 import FieldGroup from '@/Components/Form/FieldGroup';
 
-const Edit = () => {
+const ClientesEdit = () => {
   const { cliente } = usePage<{ cliente: Cliente }>().props;
   const { data, setData, errors, put, processing } = useForm({
     nombre: cliente.nombre || '',
@@ -114,6 +114,6 @@ const Edit = () => {
  *
  * [Learn more](https://inertiajs.com/pages#persistent-layouts)
  */
-Edit.layout = (page: React.ReactNode) => <MainLayout children={page} />;
+ClientesEdit.layout = (page: React.ReactNode) => <MainLayout children={page} />;
 
-export default Edit;
+export default ClientesEdit;
