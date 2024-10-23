@@ -2,13 +2,14 @@ import { usePage } from '@inertiajs/react';
 
 import MainLayout from '@/Layouts/MainLayout';
 import { PageProps } from '@/types';
+import PageTitle from '@/Components/Title/PageTitle';
 
 function DashboardPage() {
   const { auth: { user } } = usePage<PageProps>().props
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Dashboard</h1>
+      <PageTitle>Dashboard</PageTitle>
       <p className="mb-12 leading-normal">
         Hola, {user.nombre}! Bienvenido al sistema.
       </p>

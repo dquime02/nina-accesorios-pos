@@ -1,9 +1,10 @@
 import MainLayout from "@/Layouts/MainLayout";
+import PageTitle from "@/Components/Title/PageTitle";
 
 function POSIndex() {
   return (
     <main>
-      <h1 className="mb-8 text-3xl font-bold">Punto de venta</h1>
+      <PageTitle>Punto de venta</PageTitle>
     </main>
   )
 }
