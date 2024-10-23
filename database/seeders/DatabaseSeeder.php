@@ -29,5 +29,7 @@ class DatabaseSeeder extends Seeder
         $this->call(EstatusProductoApartadoSeeder::class);
         $this->call(EstatusVentaSeeder::class);
         $this->call(TipoMovimientoSeeder::class);
+        $this->call(CuentaSeeder::class);
+        $this->call(CategoriaProductoSeeder::class);
     }
 }
