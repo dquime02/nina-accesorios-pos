@@ -11,7 +11,7 @@ import { Cliente } from '@/types';
 import FieldGroup from '@/Components/Form/FieldGroup';
 import PageTitle from '@/Components/Title/PageTitle';
 
-const ClientesEdit = () => {
+function ClientesEdit() {
   const { cliente } = usePage<{ cliente: Cliente }>().props;
   const { data, setData, errors, put, processing } = useForm({
     nombre: cliente.nombre || '',

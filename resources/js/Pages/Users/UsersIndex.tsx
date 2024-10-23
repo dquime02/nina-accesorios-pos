@@ -7,7 +7,7 @@ import Table from '@/Components/Table/Table';
 import { Trash2 } from 'lucide-react';
 import PageTitle from '@/Components/Title/PageTitle';
 
-const UsersIndex = () => {
+function UsersIndex() {
   const { users } = usePage<{ users: PaginatedData<User> }>().props;
   console.log(users)
 

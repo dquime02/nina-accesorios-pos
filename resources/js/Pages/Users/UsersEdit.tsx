@@ -11,7 +11,7 @@ import { User } from '@/types';
 import FieldGroup from '@/Components/Form/FieldGroup';
 import PageTitle from '@/Components/Title/PageTitle';
 
-const UsersEdit = () => {
+function UsersEdit() {
   const { user } = usePage<{
     user: User & { password: string };
   }>().props;

@@ -6,7 +6,7 @@ import TextInput from '@/Components/Form/TextInput';
 import FieldGroup from '@/Components/Form/FieldGroup';
 import PageTitle from '@/Components/Title/PageTitle';
 
-const UsersCreate = () => {
+function UsersCreate() {
   const { data, setData, errors, post, processing } = useForm({
     nombre: '',
     apellido_paterno: '',
