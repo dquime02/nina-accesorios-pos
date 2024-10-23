@@ -8,4 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class MovimientoCuenta extends Model
 {
     use HasFactory;
+
+    public function categoriaMovimiento()
+    {
+        return $this->belongsTo(CategoriaMovimiento::class, 'categoria_movimiento_id');
+    }
 }

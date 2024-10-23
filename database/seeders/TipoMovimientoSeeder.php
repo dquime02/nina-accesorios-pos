@@ -13,12 +13,18 @@ class TipoMovimientoSeeder extends Seeder
      */
     public function run(): void
     {
-        TipoMovimiento::create([
+        $ingreso = TipoMovimiento::create([
             'nombre' => 'Ingreso'
         ]);
+        $ingreso->categoriasMovimientos()->create([
+            'nombre' => 'Ingreso de dinero'
+        ]);
 
-        TipoMovimiento::create([
+        $egreso = TipoMovimiento::create([
             'nombre' => 'Egreso'
+        ]);
+        $egreso->categoriasMovimientos()->create([
+            'nombre' => 'Retiro de dinero'
         ]);
     }
 }

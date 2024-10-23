@@ -10,4 +10,9 @@ class TipoMovimiento extends Model
     use HasFactory;
 
     protected $table = 'tipos_movimientos';
+
+    public function categoriasMovimientos()
+    {
+        return $this->hasMany(CategoriaMovimiento::class, 'tipo_movimiento_id');
+    }
 }

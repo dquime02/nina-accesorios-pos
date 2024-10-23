@@ -8,4 +8,16 @@ use Illuminate\Database\Eloquent\Model;
 class CategoriaMovimiento extends Model
 {
     use HasFactory;
+
+    protected $table = 'categorias_movimientos';
+
+    public function tipoMovimiento()
+    {
+        return $this->belongsTo(TipoMovimiento::class, 'tipo_movimiento_id');
+    }
+
+    public function movimientosCuentas()
+    {
+        return $this->hasMany(MovimientoCuenta::class, 'categoria_movimiento_id');
+    }
 }
