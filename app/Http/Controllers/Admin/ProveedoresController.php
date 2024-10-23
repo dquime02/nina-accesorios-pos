@@ -11,6 +11,6 @@ class ProveedoresController extends Controller
 {
     public function index(): Response
     {
-        return Inertia::render('Clientes/Index');
+        return Inertia::render('Proveedores/ProveedoresIndex');
     }
 }

@@ -11,6 +11,6 @@ class CategoriasController extends Controller
 {
     public function index(): Response
     {
-        return Inertia::render('Clientes/Index');
+        return Inertia::render('Categorias/CategoriasIndex');
     }
 }

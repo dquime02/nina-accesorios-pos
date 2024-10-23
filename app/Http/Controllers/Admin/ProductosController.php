@@ -11,6 +11,6 @@ class ProductosController extends Controller
 {
     public function index(): Response
     {
-        return Inertia::render('Clientes/Index');
+        return Inertia::render('Productos/ProductosIndex');
     }
 }
