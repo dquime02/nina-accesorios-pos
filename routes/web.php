@@ -36,5 +36,11 @@ Route::middleware('auth')->group(function () {
         ->name('dashboard');
 });
 
-require __DIR__.'/admin-routes/users.php';
+require __DIR__.'/admin-routes/categorias.php';
 require __DIR__.'/admin-routes/clientes.php';
+require __DIR__.'/admin-routes/finanzas.php';
+require __DIR__.'/admin-routes/pos.php';
+require __DIR__.'/admin-routes/productos.php';
+require __DIR__.'/admin-routes/proveedores.php';
+require __DIR__.'/admin-routes/users.php';
+require __DIR__.'/admin-routes/ventas.php';

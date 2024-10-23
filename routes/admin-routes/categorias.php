@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoriasController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->group(function () {
-
+    Route::get('categorias', [CategoriasController::class, 'index'])
+        ->name('categorias');
 });

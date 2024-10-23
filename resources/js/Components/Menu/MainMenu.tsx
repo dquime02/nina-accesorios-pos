@@ -15,17 +15,17 @@ export default function MainMenu({ className }: MainMenuProps) {
       />
       <MainMenuItem
         text="Punto de venta"
-        link="clientes"
+        link="pos"
         icon={<ShoppingCart size={20} />}
       />
       <MainMenuItem
         text="Ventas"
-        link="clientes"
+        link="ventas"
         icon={<FilePlus size={20} />}
       />
       <MainMenuItem
         text="Productos"
-        link="clientes"
+        link="productos"
         icon={<Gem size={20} />}
       />
       <MainMenuItem
@@ -35,17 +35,17 @@ export default function MainMenu({ className }: MainMenuProps) {
       />
       <MainMenuItem
         text="Proveedores"
-        link="clientes"
+        link="proveedores"
         icon={<Bus size={20} />}
       />
       <MainMenuItem
         text="Categorías"
-        link="clientes"
+        link="categorias"
         icon={<Layers2 size={20} />}
       />
       <MainMenuItem
         text="Finanzas"
-        link="clientes"
+        link="finanzas"
         icon={<AlignEndHorizontal size={20} />}
       />
     </div>
