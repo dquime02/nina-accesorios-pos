@@ -9,6 +9,7 @@ import TextInput from '@/Components/Form/TextInput';
 import TrashedMessage from '@/Components/Messages/TrashedMessage';
 import { Cliente } from '@/types';
 import FieldGroup from '@/Components/Form/FieldGroup';
+import PageTitle from '@/Components/Title/PageTitle';
 
 const ClientesEdit = () => {
   const { cliente } = usePage<{ cliente: Cliente }>().props;
@@ -39,7 +40,7 @@ const ClientesEdit = () => {
     <div>
       <Head title={data.nombre} />
 
-      <h1 className="mb-8 text-3xl font-bold">
+      <PageTitle>
         <Link
           href={route('clientes')}
           className="text-indigo-600 hover:text-indigo-700"
@@ -48,7 +49,7 @@ const ClientesEdit = () => {
         </Link>
         <span className="mx-2 font-medium text-indigo-600">/</span>
         {data.nombre}
-      </h1>
+      </PageTitle>
 
       {cliente.deleted_at && (
         <TrashedMessage

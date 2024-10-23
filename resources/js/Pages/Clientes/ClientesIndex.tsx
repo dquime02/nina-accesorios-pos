@@ -4,6 +4,7 @@ import Pagination from '@/Components/Pagination/Pagination';
 import { Cliente, PaginatedData } from '@/types';
 import Table from '@/Components/Table/Table';
 import { Trash2 } from 'lucide-react';
+import PageTitle from '@/Components/Title/PageTitle';
 
 function ClientesIndex() {
   const { clientes } = usePage<{
@@ -17,7 +18,7 @@ function ClientesIndex() {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Clientes</h1>
+      <PageTitle>Clientes</PageTitle>
       <div className="flex items-center justify-between mb-6">
         {/* TODO: POR PONER ALGO */}
         <div></div>

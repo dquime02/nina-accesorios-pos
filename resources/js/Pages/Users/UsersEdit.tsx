@@ -9,6 +9,7 @@ import TextInput from '@/Components/Form/TextInput';
 import TrashedMessage from '@/Components/Messages/TrashedMessage';
 import { User } from '@/types';
 import FieldGroup from '@/Components/Form/FieldGroup';
+import PageTitle from '@/Components/Title/PageTitle';
 
 const UsersEdit = () => {
   const { user } = usePage<{
@@ -44,8 +45,8 @@ const UsersEdit = () => {
   return (
     <div>
       <Head title={`${data.nombre} ${data.apellido_paterno}`} />
-      <div className="flex justify-start max-w-lg mb-8">
-        <h1 className="text-3xl font-bold">
+      <div className="flex justify-start max-w-lg">
+        <PageTitle>
           <Link
             href={route('users')}
             className="text-indigo-600 hover:text-indigo-700"
@@ -54,7 +55,7 @@ const UsersEdit = () => {
           </Link>
           <span className="mx-2 font-medium text-indigo-600">/</span>
           {data.nombre} {data.apellido_paterno}
-        </h1>
+        </PageTitle>
       </div>
 
       {user.deleted_at && (

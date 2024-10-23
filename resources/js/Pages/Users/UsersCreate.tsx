@@ -4,6 +4,7 @@ import MainLayout from '@/Layouts/MainLayout';
 import LoadingButton from '@/Components/Button/LoadingButton';
 import TextInput from '@/Components/Form/TextInput';
 import FieldGroup from '@/Components/Form/FieldGroup';
+import PageTitle from '@/Components/Title/PageTitle';
 
 const UsersCreate = () => {
   const { data, setData, errors, post, processing } = useForm({
@@ -22,7 +23,7 @@ const UsersCreate = () => {
   return (
     <div>
       <div>
-        <h1 className="mb-8 text-3xl font-bold">
+        <PageTitle>
           <Link
             href={route('users')}
             className="text-indigo-600 hover:text-indigo-700"
@@ -30,7 +31,7 @@ const UsersCreate = () => {
             Usuarios
           </Link>
           <span className="font-medium text-indigo-600"> /</span> Crear
-        </h1>
+        </PageTitle>
       </div>
 
       <div className="max-w-3xl overflow-hidden bg-white rounded shadow">

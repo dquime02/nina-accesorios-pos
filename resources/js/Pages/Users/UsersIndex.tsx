@@ -5,6 +5,7 @@ import Pagination from '@/Components/Pagination/Pagination';
 import { PaginatedData, User } from '@/types';
 import Table from '@/Components/Table/Table';
 import { Trash2 } from 'lucide-react';
+import PageTitle from '@/Components/Title/PageTitle';
 
 const UsersIndex = () => {
   const { users } = usePage<{ users: PaginatedData<User> }>().props;
@@ -17,7 +18,7 @@ const UsersIndex = () => {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold">Usuarios</h1>
+      <PageTitle>Usuarios</PageTitle>
       <div className="flex items-center justify-between mb-6">
         {/* TODO: POR PONER ALGO */}
         <div></div>
