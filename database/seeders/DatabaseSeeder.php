@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Clientes\Cliente;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -25,5 +24,10 @@ class DatabaseSeeder extends Seeder
         // User::factory(5)->create();
 
         // Cliente::factory(50)->create();
+
+        $this->call(EstatusProductoSeeder::class);
+        $this->call(EstatusProductoApartadoSeeder::class);
+        $this->call(EstatusVentaSeeder::class);
+        $this->call(TipoMovimientoSeeder::class);
     }
 }

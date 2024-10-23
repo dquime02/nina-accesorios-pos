@@ -16,7 +16,6 @@ return new class extends Migration
             $table->string('nombre', 25);
 
             $table->timestamps();
-            $table->softDeletes();
         });
     }
 

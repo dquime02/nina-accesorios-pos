@@ -8,4 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class EstatusProductoApartado extends Model
 {
     use HasFactory;
+
+    protected $table = 'estatus_productos_apartados';
 }
