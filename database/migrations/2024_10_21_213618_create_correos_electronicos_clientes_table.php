@@ -13,7 +13,16 @@ return new class extends Migration
     {
         Schema::create('correos_electronicos_clientes', function (Blueprint $table) {
             $table->id();
+
+            // FOREIGN KEYs
+            $table->unsignedBigInteger('cliente_id');
+            $table->foreign('cliente_id')->references('id')->on('clientes');
+
+            $table->unsignedBigInteger('correo_electronico_id');
+            $table->foreign('correo_electronico_id')->references('id')->on('correos_electronicos');
+
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

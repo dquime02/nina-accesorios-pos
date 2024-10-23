@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('estatus_productos_apartados', function (Blueprint $table) {
             $table->id();
+            $table->string('nombre', 25);
+
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -20,6 +20,7 @@ return new class extends Migration
             $table->timestamp('correo_verified_at')->nullable();
             $table->string('password')->nullable();
             $table->rememberToken();
+
             $table->timestamps();
             $table->softDeletes();
         });

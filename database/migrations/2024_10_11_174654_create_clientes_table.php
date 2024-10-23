@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('clientes', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre');
+            $table->string('nombre', 100);
+            $table->string('apellido_paterno', 50)->nullable();
+            $table->string('apellido_materno', 50)->nullable();
+
             $table->timestamps();
             $table->softDeletes();
         });

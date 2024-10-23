@@ -18,7 +18,25 @@ return new class extends Migration
             $table->float('precio')->nullable();
             $table->string('descripcion')->nullable();
             $table->integer('stock')->default(0);
-            $table->string('codigo_barras');
+            $table->string('codigo_barras')->nullable();
+
+            // FOREIGN KEYs
+            $table->unsignedBigInteger('estatus');
+            $table->foreign('estatus')->references('id')->on('estatus_productos');
+
+            $table->unsignedBigInteger('categoria_producto_id');
+            $table->foreign('categoria_producto_id')->references('id')->on('categorias_productos');
+
+            $table->unsignedBigInteger('proveedor_id')->nullable();
+            $table->foreign('proveedor_id')->references('id')->on('proveedores');
+
+            // Users
+            $table->unsignedBigInteger('usuario_creacion_id');
+            $table->foreign('usuario_creacion_id')->references('id')->on('users');
+
+            $table->unsignedBigInteger('usuario_modificacion_id');
+            $table->foreign('usuario_modificacion_id')->references('id')->on('users');
+
             $table->timestamps();
             $table->softDeletes();
         });

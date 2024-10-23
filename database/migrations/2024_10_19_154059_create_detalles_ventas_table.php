@@ -13,7 +13,19 @@ return new class extends Migration
     {
         Schema::create('detalles_ventas', function (Blueprint $table) {
             $table->id();
+            $table->float('costo');
+            $table->float('precio');
+            $table->int('cantidad');
+
+            // FOREIGN KEYs
+            $table->unsignedBigInteger('producto_id');
+            $table->foreign('producto_id')->references('id')->on('productos');
+
+            $table->unsignedBigInteger('venta_id')->nullable();
+            $table->foreign('venta_id')->references('id')->on('ventas');
+
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

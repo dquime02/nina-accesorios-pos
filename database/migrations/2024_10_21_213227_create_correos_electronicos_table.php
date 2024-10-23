@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('correos_electronicos', function (Blueprint $table) {
             $table->id();
+            $table->string('correo_electronico', 100);
+
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

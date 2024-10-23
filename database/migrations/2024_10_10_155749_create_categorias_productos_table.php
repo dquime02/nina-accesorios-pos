@@ -13,7 +13,14 @@ return new class extends Migration
     {
         Schema::create('categorias_productos', function (Blueprint $table) {
             $table->id();
+            $table->string('nombre', 25);
+            $table->string('descripcion')->nullable();
+
+            $table->unsignedBigInteger('categoria_padre_id')->nullable();
+            $table->foreign('categoria_padre_id')->references('id')->on('categorias_productos');
+
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

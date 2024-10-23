@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('cuentas', function (Blueprint $table) {
             $table->id();
+            $table->string('nombre');
+            $table->float('saldo');
+
             $table->timestamps();
         });
     }

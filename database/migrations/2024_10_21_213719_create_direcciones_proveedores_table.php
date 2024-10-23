@@ -13,7 +13,16 @@ return new class extends Migration
     {
         Schema::create('direcciones_proveedores', function (Blueprint $table) {
             $table->id();
+
+            // FOREIGN KEYs
+            $table->unsignedBigInteger('proveedor_id');
+            $table->foreign('proveedor_id')->references('id')->on('proveedores');
+
+            $table->unsignedBigInteger('direccion_id');
+            $table->foreign('direccion_id')->references('id')->on('direcciones');
+
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

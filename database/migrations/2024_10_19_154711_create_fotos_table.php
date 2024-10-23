@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('fotos', function (Blueprint $table) {
             $table->id();
+            $table->string('link');
+
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

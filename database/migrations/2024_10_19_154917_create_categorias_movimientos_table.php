@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('categorias_movimientos', function (Blueprint $table) {
             $table->id();
+            $table->string('nombre');
+
+            // FOREIGN KEYs
+            $table->unsignedBigInteger('tipo_movimiento_id');
+            $table->foreign('tipo_movimiento_id')->references('id')->on('tipos_movimientos');
+
             $table->timestamps();
         });
     }

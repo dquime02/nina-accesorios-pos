@@ -13,6 +13,14 @@ return new class extends Migration
     {
         Schema::create('movimientos_cuentas_ventas', function (Blueprint $table) {
             $table->id();
+
+            // FOREIGN KEYs
+            $table->unsignedBigInteger('venta_id');
+            $table->foreign('venta_id')->references('id')->on('ventas');
+
+            $table->unsignedBigInteger('movimiento_cuenta_id')->nullable();
+            $table->foreign('movimiento_cuenta_id')->references('id')->on('movimientos_cuentas');
+
             $table->timestamps();
         });
     }

@@ -13,7 +13,16 @@ return new class extends Migration
     {
         Schema::create('fotos_productos', function (Blueprint $table) {
             $table->id();
+
+            // FOREIGN KEYs
+            $table->unsignedBigInteger('producto_id');
+            $table->foreign('producto_id')->references('id')->on('productos');
+
+            $table->unsignedBigInteger('foto_id');
+            $table->foreign('foto_id')->references('id')->on('fotos');
+
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

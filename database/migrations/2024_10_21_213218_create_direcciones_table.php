@@ -13,7 +13,15 @@ return new class extends Migration
     {
         Schema::create('direcciones', function (Blueprint $table) {
             $table->id();
+            $table->string('calle', 100);
+            $table->string('colonia', 20);
+            $table->string('codigo_postal', 10);
+            $table->string('ciudad', 20);
+            $table->string('estado', 20);
+            $table->string('ubicacion');
+
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

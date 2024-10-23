@@ -13,7 +13,23 @@ return new class extends Migration
     {
         Schema::create('ventas', function (Blueprint $table) {
             $table->id();
+
+            // FOREIGN KEYs
+            $table->unsignedBigInteger('estatus');
+            $table->foreign('estatus')->references('id')->on('estatus_ventas');
+
+            $table->unsignedBigInteger('cliente_id')->nullable();
+            $table->foreign('cliente_id')->references('id')->on('clientes');
+
+            // Users
+            $table->unsignedBigInteger('usuario_creacion_id');
+            $table->foreign('usuario_creacion_id')->references('id')->on('users');
+
+            $table->unsignedBigInteger('usuario_modificacion_id')->nullable();
+            $table->foreign('usuario_modificacion_id')->references('id')->on('users');
+
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
