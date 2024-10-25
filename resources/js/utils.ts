@@ -7,4 +7,6 @@ export function fileSize(size: number) {
   );
 }
 
-export const isActive = (link: string): boolean => route().current(link + '*');
+export const isActiveMenu = (link: string): boolean => route().current(link + '*');
+export const isActiveLink = (link: string): boolean => route().current(link);
+
