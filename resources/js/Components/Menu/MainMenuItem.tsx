@@ -1,3 +1,4 @@
+import { isActive } from '@/utils';
 import { Link } from '@inertiajs/react';
 import classNames from 'classnames';
 
@@ -8,16 +9,14 @@ interface MainMenuItemProps {
 }
 
 export default function MainMenuItem({ icon, link, text }: MainMenuItemProps) {
-  const isActive = route().current(link + '*');
-
   const iconClasses = classNames({
-    'text-white': isActive,
-    'text-indigo-400 group-hover:text-white': !isActive
+    'text-white': isActive(link),
+    'text-indigo-400 group-hover:text-white': !isActive(link)
   });
 
   const textClasses = classNames({
-    'text-white': isActive,
-    'text-indigo-200 group-hover:text-white': !isActive
+    'text-white': isActive(link),
+    'text-indigo-200 group-hover:text-white': !isActive(link)
   });
 
   return (
