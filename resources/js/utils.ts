@@ -6,3 +6,5 @@ export function fileSize(size: number) {
     ['B', 'kB', 'MB', 'GB', 'TB'][i]
   );
 }
+
+export const isActive = (link: string) => route().current(link + '*');

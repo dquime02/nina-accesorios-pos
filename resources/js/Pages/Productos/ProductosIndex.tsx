@@ -1,16 +1,19 @@
 import MainLayout from "@/Layouts/MainLayout";
 import PageTitle from "@/Components/Title/PageTitle";
+import ProductosLayout from "@/Layouts/ProductosLayout";
 
 function ProductosIndex() {
   return (
     <main>
-      <PageTitle>Productos</PageTitle>
+      <section>
+        Table Productos
+      </section>
     </main>
   )
 }
 
 ProductosIndex.layout = (page: React.ReactNode) => (
-  <MainLayout title="Productos" children={page} />
+  <ProductosLayout title="Productos" pageTitle="Productos" children={page} />
 );
 
 export default ProductosIndex;

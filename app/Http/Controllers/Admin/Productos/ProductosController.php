@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\Admin\Productos;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -9,7 +9,7 @@ use Inertia\Response;
 
 class ProductosController extends Controller
 {
-    public function index(): Response
+    public function index()
     {
         return Inertia::render('Productos/ProductosIndex');
     }
