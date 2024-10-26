@@ -27,9 +27,7 @@ export default function ProductosLayout({ title, pageTitle, children }: Producto
 
         <TabMenu links={tabLinks} />
 
-        <section>
-          {children}
-        </section>
+        {children}
       </main>
     </MainLayout>
   )
