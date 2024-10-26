@@ -8,7 +8,7 @@ import SelectInput from "@/Components/Form/SelectInput";
 function ProductosIndex() {
   return (
     <section className="bg-white border rounded">
-      <div className="p-4 md:p-5 pb-3">
+      <div className="p-4 pb-3 md:p-5 md:pb-3">
         <h2 className="text-xl font-semibold mb-6">Todos los productos</h2>
 
         <div className="flex flex-col md:flex-row justify-between mb-3 gap-2 flex-wrap">
@@ -35,9 +35,9 @@ function ProductosIndex() {
           <PrimaryButton className="hidden md:flex gap-2 items-center"><Plus size={18} /> Agregar producto</PrimaryButton>
         </div>
 
-        <hr className="text-black mb-3" />
+        <hr className="mb-3" />
 
-        <div className="flex">
+        <div className="flex text-sm">
           <span className="hidden md:inline-block">Mostrar:</span>
 
           <div className="flex flex-wrap ml-0 md:ml-2 gap-5">
@@ -91,23 +91,23 @@ function ProductosIndex() {
           </table>
         </div>
 
-        <footer className="flex flex-col md:flex-row p-3 md:p-5 justify-between items-center">
+        <footer className="flex flex-col md:flex-row p-3 md:p-5 justify-between items-center text-sm">
           <div className="flex items-center gap-2">
             Mostrando
-            <div className="w-20">
+            <div className="max-w-20">
               <SelectInput options={[{value: '10', label: '10'}, {value: '20', label: '20'}]} />
             </div>
             por página
           </div>
 
-          <div>
-            <div className="flex items-center justify-center gap-2 text-sm">
+          <div className="flex gap-2 flex-col md:flex">
+            <div className="flex items-center justify-center gap-1">
               <button
                   className={`border rounded p-1`}
                   // onClick={() => tabla.firstPage()}
                   // disabled={!tabla.getCanPreviousPage()}
               >
-                  <ChevronsLeft />
+                  <ChevronsLeft size={18} />
               </button>
 
               <button
@@ -115,7 +115,7 @@ function ProductosIndex() {
                   // onClick={() => tabla.previousPage()}
                   // disabled={!tabla.getCanPreviousPage()}
               >
-                  <ChevronLeft />
+                  <ChevronLeft size={18} />
               </button>
 
               <button
@@ -123,7 +123,7 @@ function ProductosIndex() {
                   // onClick={() => tabla.nextPage()}
                   // disabled={!tabla.getCanNextPage()}
               >
-                  <ChevronRight />
+                  <ChevronRight size={18} />
               </button>
 
               <button
@@ -131,9 +131,11 @@ function ProductosIndex() {
                   // onClick={() => tabla.lastPage()}
                   // disabled={!tabla.getCanNextPage()}
               >
-                  <ChevronsRight />
+                  <ChevronsRight size={18} />
               </button>
+            </div>
 
+            <div className="flex items-center gap-2">
               <span className="flex items-center gap-1">
                   <div>Página</div>
 
@@ -144,7 +146,7 @@ function ProductosIndex() {
                   </strong>
               </span>
 
-              <span className="flex flex-row md:flex-row items-center gap-1">
+              <span className="flex flex-col md:flex-row items-center gap-1">
                   | Ir a la página:
                   <TextInput
                       type="number"
@@ -153,7 +155,7 @@ function ProductosIndex() {
                       //     const page = e.target.value ? Number(e.target.value) - 1 : 0
                       //     tabla.setPageIndex(page)
                       // }}
-                      className="border p-1 rounded w-16"
+                      className="border p-1 rounded max-w-16"
                   />
               </span>
             </div>
