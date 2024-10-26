@@ -4,7 +4,7 @@ import PageTitle from "@/Components/Title/PageTitle";
 function CategoriasIndex() {
   return (
     <main>
-      <PageTitle>Categorías</PageTitle>
+      Categorias
     </main>
   )
 }

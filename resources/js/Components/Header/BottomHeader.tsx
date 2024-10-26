@@ -2,15 +2,22 @@ import { useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import { PageProps } from '@/types';
 import { ChevronDown } from 'lucide-react';
+import PageTitle from '../Title/PageTitle';
 
-export default () => {
+interface BottomHeaderProps {
+  title?: string
+}
+
+export default ({ title }: BottomHeaderProps) => {
   const { auth } = usePage<PageProps>().props;
   const [menuOpened, setMenuOpened] = useState(false);
 
   return (
     <div className="flex items-center justify-between w-full p-4 text-sm bg-white border-b md:py-0 md:px-12 d:text-md">
       {/* TODO: POR PONER ALGO */}
-      <div className="mt-1 mr-4"></div>
+      <div>
+        <PageTitle>{title}</PageTitle>
+      </div>
 
       <div className="relative">
         <div
