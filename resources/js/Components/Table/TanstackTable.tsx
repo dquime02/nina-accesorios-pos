@@ -1,0 +1,111 @@
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Filter, Plus, Settings } from "lucide-react";
+
+import TextInput from "@/Components/Form/TextInput";
+import SelectInput from "@/Components/Form/SelectInput";
+
+export default function TanstackTable() {
+  return (
+    <div className="w-full">
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr>
+                <th className="p-2 border-t border-b text-left bg-gray-100">Nombre</th>
+                <th className="p-2 border-t border-b text-left bg-gray-100">Costo</th>
+                <th className="p-2 border-t border-b text-left bg-gray-100">Precio</th>
+                <th className="p-2 border-t border-b text-left bg-gray-100">Stock</th>
+                <th className="p-2 border-t border-b text-left bg-gray-100">Descripcion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="p-2 border-t border-b">Nombre</td>
+                <td className="p-2 border-t border-b">Costo</td>
+                <td className="p-2 border-t border-b">Precio</td>
+                <td className="p-2 border-t border-b">Stock</td>
+                <td className="p-2 border-t border-b">Descripcion</td>
+              </tr>
+              <tr>
+                <td className="p-2 border-t border-b">Nombre</td>
+                <td className="p-2 border-t border-b">Costo</td>
+                <td className="p-2 border-t border-b">Precio</td>
+                <td className="p-2 border-t border-b">Stock</td>
+                <td className="p-2 border-t border-b">Descripcion</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <footer className="flex flex-col md:flex-row p-3 md:p-5 justify-between items-center text-sm">
+          <div className="flex items-center gap-2">
+            Mostrando
+            <div className="max-w-20">
+              <SelectInput options={[{value: '10', label: '10'}, {value: '20', label: '20'}]} />
+            </div>
+            por página
+          </div>
+
+          <div className="flex gap-2 flex-col md:flex">
+            <div className="flex items-center justify-center gap-1">
+              <button
+                  className={`border rounded p-1`}
+                  // onClick={() => tabla.firstPage()}
+                  // disabled={!tabla.getCanPreviousPage()}
+              >
+                  <ChevronsLeft size={18} />
+              </button>
+
+              <button
+                  className={`border rounded p-1`}
+                  // onClick={() => tabla.previousPage()}
+                  // disabled={!tabla.getCanPreviousPage()}
+              >
+                  <ChevronLeft size={18} />
+              </button>
+
+              <button
+                  className={`border rounded p-1`}
+                  // onClick={() => tabla.nextPage()}
+                  // disabled={!tabla.getCanNextPage()}
+              >
+                  <ChevronRight size={18} />
+              </button>
+
+              <button
+                  className={`border rounded p-1 `}
+                  // onClick={() => tabla.lastPage()}
+                  // disabled={!tabla.getCanNextPage()}
+              >
+                  <ChevronsRight size={18} />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="flex items-center gap-1">
+                  <div>Página</div>
+
+                  <strong>
+                    1 de 10
+                      {/* {tabla.getState().pagination.pageIndex + 1} de{' '}
+                      {tabla.getPageCount().toLocaleString()} */}
+                  </strong>
+              </span>
+
+              <span className="flex flex-col md:flex-row items-center gap-1">
+                  | Ir a la página:
+                  <TextInput
+                      type="number"
+                      // defaultValue={tabla.getState().pagination.pageIndex + 1}
+                      // onChange={e => {
+                      //     const page = e.target.value ? Number(e.target.value) - 1 : 0
+                      //     tabla.setPageIndex(page)
+                      // }}
+                      className="border p-1 rounded max-w-16"
+                  />
+              </span>
+            </div>
+          </div>
+        </footer>
+      </div>
+  )
+}
