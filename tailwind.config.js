@@ -16,7 +16,7 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['"Cerebri Sans"', ...defaultTheme.fontFamily.sans]
+        sans: ['Roboto', '"Cerebri Sans"', ...defaultTheme.fontFamily.sans]
       }
     }
   },

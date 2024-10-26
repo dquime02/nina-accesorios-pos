@@ -1,6 +1,5 @@
-import MainLayout from "@/Layouts/MainLayout";
-import PageTitle from "@/Components/Title/PageTitle";
 import ProductosLayout from "@/Layouts/ProductosLayout";
+import TextInput from "@/Components/Form/TextInput";
 
 function ProductosIndex() {
   return (
@@ -12,9 +11,11 @@ function ProductosIndex() {
           <div className="flex gap-4">
             <search>
               <form>
-                <input type="search" className="h-full rounded-l min-w-96" />
+                <div className="flex">
+                  <TextInput type="search" className="h-full rounded-l rounded-r-none min-w-96" />
 
-                <button className="bg-blue-600 px-4 py-2 rounded-r text-white font-medium text-sm min-w-24">Buscar</button>
+                  <button className="bg-blue-600 px-4 py-2 rounded-r text-white font-medium text-sm min-w-24">Buscar</button>
+                </div>
               </form>
             </search>
 
@@ -29,22 +30,24 @@ function ProductosIndex() {
 
         <hr className="text-black mb-3" />
 
-        <div className="flex items gap-5">
+        <div className="flex">
           Mostrar:
 
-          <div className="flex gap-1">
-            <input type="radio" id="todos" name="estatus" />
-            <label htmlFor="todos">Todos</label>
-          </div>
+          <div className="flex ml-4 gap-5">
+            <div className="flex gap-1">
+              <input type="radio" id="todos" name="estatus" />
+              <label htmlFor="todos">Todos</label>
+            </div>
 
-          <div className="flex gap-1">
-            <input type="radio" id="disponible" name="estatus" />
-            <label htmlFor="disponible">Disponibles</label>
-          </div>
+            <div className="flex gap-1">
+              <input type="radio" id="disponible" name="estatus" />
+              <label htmlFor="disponible">Disponibles</label>
+            </div>
 
-          <div className="flex gap-1">
-            <input type="radio" id="no-disponible" name="estatus" />
-            <label htmlFor="no-disponible">No disponibles</label>
+            <div className="flex gap-1">
+              <input type="radio" id="no-disponible" name="estatus" />
+              <label htmlFor="no-disponible">No disponibles</label>
+            </div>
           </div>
         </div>
 
@@ -53,33 +56,38 @@ function ProductosIndex() {
       <table className="w-full mb-6">
         <thead>
           <tr>
-            <th className="py-2 border-t border-b">Nombre</th>
-            <th className="py-2 border-t border-b">Costo</th>
-            <th className="py-2 border-t border-b">Precio</th>
-            <th className="py-2 border-t border-b">Stock</th>
-            <th className="py-2 border-t border-b">Descripcion</th>
+            <th className="p-2 border-t border-b">Nombre</th>
+            <th className="p-2 border-t border-b">Costo</th>
+            <th className="p-2 border-t border-b">Precio</th>
+            <th className="p-2 border-t border-b">Stock</th>
+            <th className="p-2 border-t border-b">Descripcion</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td className="py-2 border-t border-b">Nombre</td>
-            <td className="py-2 border-t border-b">Costo</td>
-            <td className="py-2 border-t border-b">Precio</td>
-            <td className="py-2 border-t border-b">Stock</td>
-            <td className="py-2 border-t border-b">Descripcion</td>
+            <td className="p-2 border-t border-b">Nombre</td>
+            <td className="p-2 border-t border-b">Costo</td>
+            <td className="p-2 border-t border-b">Precio</td>
+            <td className="p-2 border-t border-b">Stock</td>
+            <td className="p-2 border-t border-b">Descripcion</td>
           </tr>
           <tr>
-            <td className="py-2 border-t border-b">Nombre</td>
-            <td className="py-2 border-t border-b">Costo</td>
-            <td className="py-2 border-t border-b">Precio</td>
-            <td className="py-2 border-t border-b">Stock</td>
-            <td className="py-2 border-t border-b">Descripcion</td>
+            <td className="p-2 border-t border-b">Nombre</td>
+            <td className="p-2 border-t border-b">Costo</td>
+            <td className="p-2 border-t border-b">Precio</td>
+            <td className="p-2 border-t border-b">Stock</td>
+            <td className="p-2 border-t border-b">Descripcion</td>
           </tr>
         </tbody>
       </table>
 
-      <footer>
-
+      <footer className="flex p-4 justify-between">
+        <div>
+          Mostrando 10 por página
+        </div>
+        <div>
+          flechas
+        </div>
       </footer>
     </section>
   )
