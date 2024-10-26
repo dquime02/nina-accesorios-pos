@@ -1,5 +1,8 @@
 import ProductosLayout from "@/Layouts/ProductosLayout";
 import TextInput from "@/Components/Form/TextInput";
+import PrimaryButton from "@/Components/Button/PrimaryButton";
+import OutlineButton from "@/Components/Button/OutlineButton";
+import { ChevronDown, Filter, Plus, Settings } from "lucide-react";
 
 function ProductosIndex() {
   return (
@@ -12,19 +15,23 @@ function ProductosIndex() {
             <search>
               <form>
                 <div className="flex">
-                  <TextInput type="search" className="h-full rounded-l rounded-r-none min-w-96" />
+                  <TextInput
+                    type="search"
+                    className="h-full rounded-r-none min-w-96"
+                    placeholder="Buscar..."
+                  />
 
-                  <button className="bg-blue-600 px-4 py-2 rounded-r text-white font-medium text-sm min-w-24">Buscar</button>
+                  <PrimaryButton className="rounded-l-none">Buscar</PrimaryButton>
                 </div>
               </form>
             </search>
 
-            <button className="border border-gray-300 px-4 py-2 rounded font-medium text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-800 min-w-24">Filtros</button>
+            <OutlineButton className="flex gap-2 items-center"><Filter size={18} /> Filtros <ChevronDown size={18} /></OutlineButton>
 
-            <button className="border border-gray-300 px-4 py-2 rounded font-medium text-sm text-gray-600 hover:bg-gray-50 hover:text-gray-800 min-w-24">Configuraciones</button>
+            <OutlineButton className="flex gap-2 items-center"><Settings size={18} /> Configuraciones</OutlineButton>
           </div>
           <div>
-            <button className="bg-blue-600 text-sm px-4 py-2 rounded text-white font-medium">Agregar producto</button>
+            <PrimaryButton className="flex gap-2 items-center"><Plus size={18} /> Agregar producto</PrimaryButton>
           </div>
         </div>
 
@@ -35,7 +42,7 @@ function ProductosIndex() {
 
           <div className="flex ml-4 gap-5">
             <div className="flex gap-1">
-              <input type="radio" id="todos" name="estatus" />
+              <input type="radio" id="todos" name="estatus" checked />
               <label htmlFor="todos">Todos</label>
             </div>
 
@@ -53,7 +60,7 @@ function ProductosIndex() {
 
       </div>
 
-      <table className="w-full mb-6">
+      <table className="w-full mb-5">
         <thead>
           <tr>
             <th className="p-2 border-t border-b">Nombre</th>
@@ -81,7 +88,7 @@ function ProductosIndex() {
         </tbody>
       </table>
 
-      <footer className="flex p-4 justify-between">
+      <footer className="flex p-5 pt-0 justify-between">
         <div>
           Mostrando 10 por página
         </div>

@@ -1,0 +1,24 @@
+import classNames from "classnames"
+
+interface PrimaryButtonProps extends React.ComponentProps<'button'> {
+  className?: string
+  disabled?: boolean
+  children: React.ReactNode
+}
+
+export default function PrimaryButton({ className, disabled, children, ...props }: PrimaryButtonProps) {
+  return (
+    <button
+      {...props}
+      disabled={disabled}
+      className={classNames(
+        "bg-blue-600 px-4 py-2 rounded text-white font-medium text-sm min-w-24",
+        className,
+        { "opacity-60": disabled },
+        { "hover:bg-blue-800": !disabled }
+      )}
+    >
+      {children}
+    </button>
+  )
+}

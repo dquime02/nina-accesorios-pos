@@ -11,7 +11,7 @@ export default function TabItem({ link, children }: TabItemProps) {
   return (
     <div className={classNames(
         'flex items-center justify-center w-full min-w-40 transition-colors duration-300 py-2 px-3 md:p-1 rounded', {
-          'bg-white font-medium' : isActiveLink(link),
+          'bg-white font-medium shadow' : isActiveLink(link),
           'text-gray-600' : !isActiveLink(link),
         }
       )}
