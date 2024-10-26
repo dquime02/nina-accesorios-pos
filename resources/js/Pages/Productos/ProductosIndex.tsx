@@ -8,19 +8,19 @@ import SelectInput from "@/Components/Form/SelectInput";
 function ProductosIndex() {
   return (
     <section className="bg-white border rounded">
-      <div className="p-5 pb-3">
+      <div className="p-4 md:p-5 pb-3">
         <h2 className="text-xl font-semibold mb-6">Todos los productos</h2>
 
-        <div className="flex justify-between mb-3">
+        <div className="flex flex-col md:flex-row justify-between mb-3 gap-2">
           <PrimaryButton className="flex md:hidden gap-2 items-center justify-center w-full"><Plus size={18} /> Agregar producto</PrimaryButton>
 
-          <div className="flex gap-4">
+          <div className="flex flex-col md:flex-row gap-2 md:gap-4">
             <search>
               <form>
                 <div className="flex">
                   <TextInput
                     type="search"
-                    className="h-full rounded-r-none min-w-96"
+                    className="h-full rounded-r-none w-full md:min-w-96"
                     placeholder="Buscar..."
                   />
 
@@ -29,9 +29,9 @@ function ProductosIndex() {
               </form>
             </search>
 
-            <OutlineButton className="flex gap-2 items-center"><Filter size={18} /> Filtros <ChevronDown size={18} /></OutlineButton>
+            <OutlineButton className="flex gap-2 items-center justify-center"><Filter size={18} /> Filtros <ChevronDown size={18} /></OutlineButton>
 
-            <OutlineButton className="flex gap-2 items-center"><Settings size={18} /> Configuraciones</OutlineButton>
+            <OutlineButton className="flex gap-2 items-center justify-center"><Settings size={18} /> Configuraciones</OutlineButton>
           </div>
 
           <div>
@@ -43,9 +43,9 @@ function ProductosIndex() {
         <hr className="text-black mb-3" />
 
         <div className="flex">
-          Mostrar:
+          <span className="hidden md:inline-block">Mostrar:</span>
 
-          <div className="flex ml-4 gap-5">
+          <div className="flex flex-wrap ml-0 md:ml-2 gap-5">
             <div className="flex gap-1">
               <input type="radio" id="todos" name="estatus" checked />
               <label htmlFor="todos">Todos</label>
@@ -65,36 +65,38 @@ function ProductosIndex() {
 
       </div>
 
-      <div className="w-full overflow-x-auto">
-        <table className="w-full">
-          <thead>
-            <tr>
-              <th className="p-2 border-t border-b text-left bg-gray-100">Nombre</th>
-              <th className="p-2 border-t border-b text-left bg-gray-100">Costo</th>
-              <th className="p-2 border-t border-b text-left bg-gray-100">Precio</th>
-              <th className="p-2 border-t border-b text-left bg-gray-100">Stock</th>
-              <th className="p-2 border-t border-b text-left bg-gray-100">Descripcion</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td className="p-2 border-t border-b">Nombre</td>
-              <td className="p-2 border-t border-b">Costo</td>
-              <td className="p-2 border-t border-b">Precio</td>
-              <td className="p-2 border-t border-b">Stock</td>
-              <td className="p-2 border-t border-b">Descripcion</td>
-            </tr>
-            <tr>
-              <td className="p-2 border-t border-b">Nombre</td>
-              <td className="p-2 border-t border-b">Costo</td>
-              <td className="p-2 border-t border-b">Precio</td>
-              <td className="p-2 border-t border-b">Stock</td>
-              <td className="p-2 border-t border-b">Descripcion</td>
-            </tr>
-          </tbody>
-        </table>
+      <div className="w-full">
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr>
+                <th className="p-2 border-t border-b text-left bg-gray-100">Nombre</th>
+                <th className="p-2 border-t border-b text-left bg-gray-100">Costo</th>
+                <th className="p-2 border-t border-b text-left bg-gray-100">Precio</th>
+                <th className="p-2 border-t border-b text-left bg-gray-100">Stock</th>
+                <th className="p-2 border-t border-b text-left bg-gray-100">Descripcion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="p-2 border-t border-b">Nombre</td>
+                <td className="p-2 border-t border-b">Costo</td>
+                <td className="p-2 border-t border-b">Precio</td>
+                <td className="p-2 border-t border-b">Stock</td>
+                <td className="p-2 border-t border-b">Descripcion</td>
+              </tr>
+              <tr>
+                <td className="p-2 border-t border-b">Nombre</td>
+                <td className="p-2 border-t border-b">Costo</td>
+                <td className="p-2 border-t border-b">Precio</td>
+                <td className="p-2 border-t border-b">Stock</td>
+                <td className="p-2 border-t border-b">Descripcion</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-        <footer className="flex p-5 justify-between items-center">
+        <footer className="flex flex-col md:flex-row p-3 md:p-5 justify-between items-center">
           <div className="flex items-center gap-2">
             Mostrando
             <div className="w-20">
