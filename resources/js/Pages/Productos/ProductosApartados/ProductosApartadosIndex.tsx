@@ -13,6 +13,6 @@ function ProductosIndex() {
 }
 
 ProductosIndex.layout = (page: React.ReactNode) => (
-  <ProductosLayout title="Productos Apartados" children={page} />
+  <ProductosLayout title="Productos" pageTitle="Productos Apartados" children={page} />
 );
 export default ProductosIndex;

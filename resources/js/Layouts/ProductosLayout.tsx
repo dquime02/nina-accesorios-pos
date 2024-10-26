@@ -4,10 +4,11 @@ import TabMenu, { TabElement } from "@/Components/Menu/TabMenu";
 
 interface ProductosLayoutProps {
   title?: string;
+  pageTitle: string
   children: React.ReactNode;
 }
 
-export default function ProductosLayout({ title, children }: ProductosLayoutProps) {
+export default function ProductosLayout({ title, pageTitle, children }: ProductosLayoutProps) {
   const tabLinks: TabElement[] = [
     {
       link: "productos",
@@ -21,11 +22,13 @@ export default function ProductosLayout({ title, children }: ProductosLayoutProp
 
   return (
     <MainLayout title={title}>
-      <section>
+      <main>
+        <PageTitle>{pageTitle}</PageTitle>
+
         <TabMenu links={tabLinks} />
 
         {children}
-      </section>
+      </main>
     </MainLayout>
   )
 }
