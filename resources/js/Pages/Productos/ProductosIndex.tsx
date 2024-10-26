@@ -2,7 +2,8 @@ import ProductosLayout from "@/Layouts/ProductosLayout";
 import TextInput from "@/Components/Form/TextInput";
 import PrimaryButton from "@/Components/Button/PrimaryButton";
 import OutlineButton from "@/Components/Button/OutlineButton";
-import { ChevronDown, Filter, Plus, Settings } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Filter, Plus, Settings } from "lucide-react";
+import SelectInput from "@/Components/Form/SelectInput";
 
 function ProductosIndex() {
   return (
@@ -11,6 +12,8 @@ function ProductosIndex() {
         <h2 className="text-xl font-semibold mb-6">Todos los productos</h2>
 
         <div className="flex justify-between mb-3">
+          <PrimaryButton className="flex md:hidden gap-2 items-center justify-center w-full"><Plus size={18} /> Agregar producto</PrimaryButton>
+
           <div className="flex gap-4">
             <search>
               <form>
@@ -30,8 +33,10 @@ function ProductosIndex() {
 
             <OutlineButton className="flex gap-2 items-center"><Settings size={18} /> Configuraciones</OutlineButton>
           </div>
+
           <div>
-            <PrimaryButton className="flex gap-2 items-center"><Plus size={18} /> Agregar producto</PrimaryButton>
+
+          <PrimaryButton className="hidden md:flex gap-2 items-center"><Plus size={18} /> Agregar producto</PrimaryButton>
           </div>
         </div>
 
@@ -60,42 +65,104 @@ function ProductosIndex() {
 
       </div>
 
-      <table className="w-full mb-5">
-        <thead>
-          <tr>
-            <th className="p-2 border-t border-b">Nombre</th>
-            <th className="p-2 border-t border-b">Costo</th>
-            <th className="p-2 border-t border-b">Precio</th>
-            <th className="p-2 border-t border-b">Stock</th>
-            <th className="p-2 border-t border-b">Descripcion</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td className="p-2 border-t border-b">Nombre</td>
-            <td className="p-2 border-t border-b">Costo</td>
-            <td className="p-2 border-t border-b">Precio</td>
-            <td className="p-2 border-t border-b">Stock</td>
-            <td className="p-2 border-t border-b">Descripcion</td>
-          </tr>
-          <tr>
-            <td className="p-2 border-t border-b">Nombre</td>
-            <td className="p-2 border-t border-b">Costo</td>
-            <td className="p-2 border-t border-b">Precio</td>
-            <td className="p-2 border-t border-b">Stock</td>
-            <td className="p-2 border-t border-b">Descripcion</td>
-          </tr>
-        </tbody>
-      </table>
+      <div className="w-full overflow-x-auto">
+        <table className="w-full">
+          <thead>
+            <tr>
+              <th className="p-2 border-t border-b text-left bg-gray-100">Nombre</th>
+              <th className="p-2 border-t border-b text-left bg-gray-100">Costo</th>
+              <th className="p-2 border-t border-b text-left bg-gray-100">Precio</th>
+              <th className="p-2 border-t border-b text-left bg-gray-100">Stock</th>
+              <th className="p-2 border-t border-b text-left bg-gray-100">Descripcion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td className="p-2 border-t border-b">Nombre</td>
+              <td className="p-2 border-t border-b">Costo</td>
+              <td className="p-2 border-t border-b">Precio</td>
+              <td className="p-2 border-t border-b">Stock</td>
+              <td className="p-2 border-t border-b">Descripcion</td>
+            </tr>
+            <tr>
+              <td className="p-2 border-t border-b">Nombre</td>
+              <td className="p-2 border-t border-b">Costo</td>
+              <td className="p-2 border-t border-b">Precio</td>
+              <td className="p-2 border-t border-b">Stock</td>
+              <td className="p-2 border-t border-b">Descripcion</td>
+            </tr>
+          </tbody>
+        </table>
 
-      <footer className="flex p-5 pt-0 justify-between">
-        <div>
-          Mostrando 10 por página
-        </div>
-        <div>
-          flechas
-        </div>
-      </footer>
+        <footer className="flex p-5 justify-between items-center">
+          <div className="flex items-center gap-2">
+            Mostrando
+            <div className="w-20">
+              <SelectInput options={[{value: '10', label: '10'}, {value: '20', label: '20'}]} />
+            </div>
+            por página
+          </div>
+
+          <div>
+            <div className="flex items-center justify-center gap-2">
+              <button
+                  className={`border rounded p-1`}
+                  // onClick={() => tabla.firstPage()}
+                  // disabled={!tabla.getCanPreviousPage()}
+              >
+                  <ChevronsLeft />
+              </button>
+
+              <button
+                  className={`border rounded p-1`}
+                  // onClick={() => tabla.previousPage()}
+                  // disabled={!tabla.getCanPreviousPage()}
+              >
+                  <ChevronLeft />
+              </button>
+
+              <button
+                  className={`border rounded p-1`}
+                  // onClick={() => tabla.nextPage()}
+                  // disabled={!tabla.getCanNextPage()}
+              >
+                  <ChevronRight />
+              </button>
+
+              <button
+                  className={`border rounded p-1 `}
+                  // onClick={() => tabla.lastPage()}
+                  // disabled={!tabla.getCanNextPage()}
+              >
+                  <ChevronsRight />
+              </button>
+
+              <span className="flex items-center gap-1">
+                  <div>Página</div>
+
+                  <strong>
+                    1 de 10
+                      {/* {tabla.getState().pagination.pageIndex + 1} de{' '}
+                      {tabla.getPageCount().toLocaleString()} */}
+                  </strong>
+              </span>
+
+              <span className="flex items-center gap-1">
+                  | Ir a la página:
+                  <TextInput
+                      type="number"
+                      // defaultValue={tabla.getState().pagination.pageIndex + 1}
+                      // onChange={e => {
+                      //     const page = e.target.value ? Number(e.target.value) - 1 : 0
+                      //     tabla.setPageIndex(page)
+                      // }}
+                      className="border p-1 rounded w-16"
+                  />
+              </span>
+            </div>
+          </div>
+        </footer>
+      </div>
     </section>
   )
 }
