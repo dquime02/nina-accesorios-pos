@@ -20,6 +20,15 @@ export interface Cliente {
   deleted_at: string;
 }
 
+export interface Producto {
+  id: number,
+  nombre: string
+  costo: number
+  precio?: number
+  stock: number
+  descripcion: string
+}
+
 export type PaginatedData<T> = {
   data: T[];
   links: {

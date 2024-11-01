@@ -11,6 +11,26 @@ class ProductosController extends Controller
 {
     public function index()
     {
-        return Inertia::render('Productos/ProductosIndex');
+        $productos = [
+            [
+                'id' => 1,
+                'nombre' => 'Collar',
+                'costo' => 50,
+                'precio' => 100,
+                'stock' => 1,
+                'descripcion' => 'Descripcion de prueba'
+            ],
+            [
+                'id' => 2,
+                'nombre' => 'Otro collar',
+                'costo' => 50,
+                'precio' => 100,
+                'stock' => 1,
+                'descripcion' => 'Descripcion de prueba 2'
+            ],
+        ];
+        return Inertia::render('Productos/ProductosIndex', [
+            'productos' => $productos
+        ]);
     }
 }
