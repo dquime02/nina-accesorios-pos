@@ -1,37 +1,71 @@
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Filter, Plus, Settings } from "lucide-react";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
 
 import TextInput from "@/Components/Form/TextInput";
 import SelectInput from "@/Components/Form/SelectInput";
+import { ColumnDef, flexRender, getCoreRowModel, RowData, useReactTable } from "@tanstack/react-table";
 
-export default function TanstackTable() {
+interface TanstackTableProps<T extends object> {
+  data: T[]
+  columns: ColumnDef<T>[]
+}
+
+export default function TanstackTable<T extends object>({ data, columns }: TanstackTableProps<T>) {
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel()
+  })
+
   return (
     <div className="w-full">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr>
-                <th className="p-2 border-t border-b text-left bg-gray-100">Nombre</th>
-                <th className="p-2 border-t border-b text-left bg-gray-100">Costo</th>
-                <th className="p-2 border-t border-b text-left bg-gray-100">Precio</th>
-                <th className="p-2 border-t border-b text-left bg-gray-100">Stock</th>
-                <th className="p-2 border-t border-b text-left bg-gray-100">Descripcion</th>
-              </tr>
+              {table.getHeaderGroups().map(headerGroup => (
+                <tr key={headerGroup.id}>
+                  {headerGroup.headers.map(header => (
+                    <th
+                      key={header.id}
+                      className="px-2 py-4 border-t border-b text-left bg-gray-100"
+                    >
+                      {flexRender(
+                        header.column.columnDef.header,
+                        header.getContext()
+                      )}
+                    </th>
+                  ))}
+                </tr>
+              ))}
             </thead>
             <tbody>
+              {data?.length === 0 && (
               <tr>
-                <td className="p-2 border-t border-b">Nombre</td>
-                <td className="p-2 border-t border-b">Costo</td>
-                <td className="p-2 border-t border-b">Precio</td>
-                <td className="p-2 border-t border-b">Stock</td>
-                <td className="p-2 border-t border-b">Descripcion</td>
+                <td
+                  className="px-6 py-24 border-b text-center"
+                  colSpan={columns.length}
+                >
+                  No se encontraron registros.
+                </td>
               </tr>
-              <tr>
-                <td className="p-2 border-t border-b">Nombre</td>
-                <td className="p-2 border-t border-b">Costo</td>
-                <td className="p-2 border-t border-b">Precio</td>
-                <td className="p-2 border-t border-b">Stock</td>
-                <td className="p-2 border-t border-b">Descripcion</td>
-              </tr>
+            )}
+            {data?.length > 0 && (
+              <>
+                {table.getRowModel().rows.map(row => (
+                  <tr
+                    key={row.id}
+                  >
+                    {row.getVisibleCells().map(cell => (
+                      <td
+                        key={cell.id}
+                        className="px-2 py-4 border-b"
+                      >
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </>
+            )}
             </tbody>
           </table>
         </div>
