@@ -5,6 +5,7 @@ import TableFilters from "@/Components/Table/TableFilters";
 import { ChevronRight } from "lucide-react";
 import { useMemo } from "react";
 import { Producto } from "@/types";
+import { Link } from "@inertiajs/react";
 
 interface ProductosIndexProps {
   productos: Producto[]
@@ -44,7 +45,7 @@ function ProductosIndex({ productos }: ProductosIndexProps) {
     {
       id: 'Acciones',
       cell: props => (
-        <button><ChevronRight /></button>
+        <Link href="#"><ChevronRight className="p-2  rounded-full hover:bg-gray-300" size={40} /></Link>
       )
     }
   ], [])
