@@ -3,10 +3,19 @@ import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-r
 import TextInput from "@/Components/Form/TextInput";
 import SelectInput from "@/Components/Form/SelectInput";
 import { ColumnDef, flexRender, getCoreRowModel, RowData, useReactTable } from "@tanstack/react-table";
+import classNames from "classnames";
+
+interface CustomMeta {
+  className?: string
+}
+
+export type CustomColumnDef<T> = ColumnDef<T, unknown> & {
+  meta?: CustomMeta
+}
 
 interface TanstackTableProps<T extends object> {
   data: T[]
-  columns: ColumnDef<T>[]
+  columns: CustomColumnDef<T>[]
 }
 
 export default function TanstackTable<T extends object>({ data, columns }: TanstackTableProps<T>) {
@@ -26,7 +35,7 @@ export default function TanstackTable<T extends object>({ data, columns }: Tanst
                   {headerGroup.headers.map(header => (
                     <th
                       key={header.id}
-                      className="px-2 py-4 border-t border-b text-left bg-gray-100"
+                      className={classNames("px-2 py-4 border-t border-b text-left bg-gray-100", (header.column.columnDef.meta as CustomMeta)?.className)}
                     >
                       {flexRender(
                         header.column.columnDef.header,
@@ -57,7 +66,7 @@ export default function TanstackTable<T extends object>({ data, columns }: Tanst
                     {row.getVisibleCells().map(cell => (
                       <td
                         key={cell.id}
-                        className="px-2 py-4 border-b"
+                        className={classNames("px-2 py-4 border-b", (cell.column.columnDef.meta as CustomMeta)?.className)}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>

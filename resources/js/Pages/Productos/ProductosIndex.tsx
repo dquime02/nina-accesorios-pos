@@ -1,10 +1,12 @@
 
 import ProductosLayout from "@/Layouts/ProductosLayout";
-import TanstackTable from "@/Components/Table/TanstackTable";
+import TanstackTable, { CustomColumnDef } from "@/Components/Table/TanstackTable";
 import TableFilters from "@/Components/Table/TableFilters";
-import { ColumnDef } from "@tanstack/react-table";
+import { ChevronRight } from "lucide-react";
+import { useMemo } from "react";
 
 interface Producto {
+  id: number,
   nombre: string
   costo: number
   precio?: number
@@ -14,6 +16,7 @@ interface Producto {
 
 const productos_data: Producto[] = [
   {
+    id: 1,
     nombre: 'Collar',
     costo: 50,
     precio: 100,
@@ -21,6 +24,7 @@ const productos_data: Producto[] = [
     descripcion: 'Descripcion de prueba'
   },
   {
+    id: 2,
     nombre: 'Otro collar',
     costo: 50,
     precio: 100,
@@ -30,7 +34,7 @@ const productos_data: Producto[] = [
 ]
 
 function ProductosIndex() {
-  const columns: ColumnDef<Producto>[] = [
+  const columns = useMemo<CustomColumnDef<Producto>[]>(() => [
     {
       header: 'Nombre',
       accessorKey: 'nombre',
@@ -41,17 +45,32 @@ function ProductosIndex() {
     },
     {
       header: 'Costo',
-      accessorKey: 'costo'
+      accessorKey: 'costo',
+      meta: {
+        className: 'string'
+      }
     },
     {
       header: 'Precio',
-      accessorKey: 'precio'
+      accessorKey: 'precio',
+      meta: {
+        className: 'text-center'
+      }
     },
     {
       header: 'Stock',
-      accessorKey: 'stock'
+      accessorKey: 'stock',
+      meta: {
+        className: 'text-center'
+      }
     },
-  ]
+    {
+      id: 'Acciones',
+      cell: props => (
+        <button><ChevronRight /></button>
+      )
+    }
+  ], [])
 
   return (
     <section className="bg-white border rounded">
