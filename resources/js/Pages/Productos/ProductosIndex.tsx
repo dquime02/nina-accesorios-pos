@@ -24,7 +24,7 @@ function ProductosIndex({ productos }: ProductosIndexProps) {
       header: 'Costo',
       accessorKey: 'costo',
       meta: {
-        className: 'string'
+        className: 'text-center'
       }
     },
     {
