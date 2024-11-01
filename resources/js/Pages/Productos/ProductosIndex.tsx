@@ -25,36 +25,38 @@ function ProductosIndex({ productos }: ProductosIndexProps) {
       header: 'Costo',
       accessorKey: 'costo',
       meta: {
-        className: 'text-center'
+        className: 'text-center justify-center'
       }
     },
     {
       header: 'Precio',
       accessorKey: 'precio',
       meta: {
-        className: 'text-center'
+        className: 'text-center justify-center'
       }
     },
     {
       header: 'Stock',
       accessorKey: 'stock',
       meta: {
-        className: 'text-center'
+        className: 'text-center justify-center'
       }
     },
     {
       id: 'Acciones',
-      cell: props => (
-        <Link href="#"><ChevronRight className="p-2  rounded-full hover:bg-gray-300" size={40} /></Link>
+      cell: () => (
+        <ChevronRight className="text-gray-500" />
       )
     }
   ], [])
+
+  const getRowDetails = (producto: Producto) => route('productos')
 
   return (
     <section className="bg-white border rounded">
       <TableFilters />
 
-      <TanstackTable data={productos} columns={columns} />
+      <TanstackTable data={productos} columns={columns} getRowDetailsUrl={getRowDetails} />
     </section>
   )
 }

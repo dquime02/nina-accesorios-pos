@@ -4,6 +4,7 @@ import TextInput from "@/Components/Form/TextInput";
 import SelectInput from "@/Components/Form/SelectInput";
 import { ColumnDef, flexRender, getCoreRowModel, useReactTable } from "@tanstack/react-table";
 import classNames from "classnames";
+import { Link } from "@inertiajs/react";
 
 interface CustomMeta {
   className?: string
@@ -16,9 +17,10 @@ export type CustomColumnDef<T> = ColumnDef<T, unknown> & {
 interface TanstackTableProps<T extends object> {
   data: T[]
   columns: CustomColumnDef<T>[]
+  getRowDetailsUrl?: (row: T) => string
 }
 
-export default function TanstackTable<T extends object>({ data, columns }: TanstackTableProps<T>) {
+export default function TanstackTable<T extends object>({ data, columns, getRowDetailsUrl }: TanstackTableProps<T>) {
   const table = useReactTable({
     data,
     columns,
@@ -35,7 +37,7 @@ export default function TanstackTable<T extends object>({ data, columns }: Tanst
                   {headerGroup.headers.map(header => (
                     <th
                       key={header.id}
-                      className={classNames("px-2 py-4 border-t border-b text-left bg-gray-100", (header.column.columnDef.meta as CustomMeta)?.className)}
+                      className={classNames("px-4 py-4 border-t border-b text-left bg-gray-100", (header.column.columnDef.meta as CustomMeta)?.className)}
                     >
                       {flexRender(
                         header.column.columnDef.header,
@@ -62,13 +64,19 @@ export default function TanstackTable<T extends object>({ data, columns }: Tanst
                 {table.getRowModel().rows.map(row => (
                   <tr
                     key={row.id}
+                    className="hover:bg-gray-100"
                   >
                     {row.getVisibleCells().map(cell => (
                       <td
                         key={cell.id}
-                        className={classNames("px-2 py-4 border-b", (cell.column.columnDef.meta as CustomMeta)?.className)}
+                        className=""
                       >
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        <Link
+                          href={getRowDetailsUrl?.(row.original) as string}
+                          className={classNames("flex items-center px-4 py-4", (cell.column.columnDef.meta as CustomMeta)?.className)}
+                        >
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </Link>
                       </td>
                     ))}
                   </tr>
@@ -76,6 +84,18 @@ export default function TanstackTable<T extends object>({ data, columns }: Tanst
               </>
             )}
             </tbody>
+            {data.length > 0 && (
+              <tfoot className='border-b'>
+                <tr>
+                  <td
+                    className='bg-gray-100 font-normal text-left text-sm px-6 py-4'
+                    colSpan={columns.length}
+                  >
+                    {data.length} resultados
+                  </td>
+                </tr>
+              </tfoot>
+              )}
           </table>
         </div>
 
