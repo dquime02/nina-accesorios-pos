@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Productos;
 
 use App\Http\Controllers\Controller;
+use App\Models\Productos\EstatusProducto;
 use App\Models\Productos\Producto;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -30,8 +31,12 @@ class ProductosController extends Controller
                 'descripcion' => 'Descripcion de prueba 2'
             ],
         ];
+
+        $estatus = EstatusProducto::all();
+
         return Inertia::render('Productos/ProductosIndex', [
-            'productos' => $productos
+            'productos' => $productos,
+            'estatus_productos' => $estatus
         ]);
     }
 

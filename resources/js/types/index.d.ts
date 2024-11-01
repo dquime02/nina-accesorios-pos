@@ -26,8 +26,16 @@ export interface Producto {
   costo: number
   precio?: number
   stock: number
-  descripcion: string
+  descripcion: string,
+  estatus_producto: EstatusProducto
 }
+
+export interface Estatus {
+  id: number,
+  nombre: string
+}
+
+export type EstatusProducto = Estatus
 
 export type PaginatedData<T> = {
   data: T[];

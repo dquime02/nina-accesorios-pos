@@ -1,17 +1,18 @@
 
+import { useMemo } from "react";
+import { ChevronRight } from "lucide-react";
+
 import ProductosLayout from "@/Layouts/ProductosLayout";
 import TanstackTable, { CustomColumnDef } from "@/Components/Table/TanstackTable";
 import TableFilters from "@/Components/Table/TableFilters";
-import { ChevronRight } from "lucide-react";
-import { useMemo } from "react";
-import { Producto } from "@/types";
-import { Link } from "@inertiajs/react";
+import { EstatusProducto, Producto } from "@/types";
 
 interface ProductosIndexProps {
   productos: Producto[]
+  estatus_productos: EstatusProducto[]
 }
 
-function ProductosIndex({ productos }: ProductosIndexProps) {
+function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
   const columns = useMemo<CustomColumnDef<Producto>[]>(() => [
     {
       header: 'Nombre',
@@ -52,7 +53,10 @@ function ProductosIndex({ productos }: ProductosIndexProps) {
 
   return (
     <section className="bg-white border rounded">
-      <TableFilters />
+      <TableFilters
+        titulo="Todos los productos"
+        estatus={estatus_productos}
+      />
 
       <TanstackTable
         data={productos}
