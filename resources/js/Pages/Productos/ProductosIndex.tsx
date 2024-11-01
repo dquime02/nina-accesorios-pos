@@ -50,13 +50,15 @@ function ProductosIndex({ productos }: ProductosIndexProps) {
     }
   ], [])
 
-  const getRowDetails = (producto: Producto) => route('productos')
-
   return (
     <section className="bg-white border rounded">
       <TableFilters />
 
-      <TanstackTable data={productos} columns={columns} getRowDetailsUrl={getRowDetails} />
+      <TanstackTable
+        data={productos}
+        columns={columns}
+        getRowDetailsUrl={row => route('productos.edit', row.id)}
+      />
     </section>
   )
 }

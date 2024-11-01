@@ -69,7 +69,7 @@ export default function TanstackTable<T extends object>({ data, columns, getRowD
                     {row.getVisibleCells().map(cell => (
                       <td
                         key={cell.id}
-                        className=""
+                        className="border-b"
                       >
                         <Link
                           href={getRowDetailsUrl?.(row.original) as string}

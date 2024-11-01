@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Productos;
 
 use App\Http\Controllers\Controller;
+use App\Models\Productos\Producto;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -32,5 +33,10 @@ class ProductosController extends Controller
         return Inertia::render('Productos/ProductosIndex', [
             'productos' => $productos
         ]);
+    }
+
+    public function edit($producto)
+    {
+        return Inertia::render('Dashboard/Index');
     }
 }
