@@ -4,10 +4,11 @@ import TextInput from "@/Components/Form/TextInput";
 import PrimaryButton from "@/Components/Button/PrimaryButton";
 import OutlineButton from "@/Components/Button/OutlineButton";
 import { Estatus } from "@/types";
+import SelectInput from "../Form/SelectInput";
 
 interface TableFiltersProps {
   titulo?: string
-  estatus: Estatus[]
+  estatus?: Estatus[]
 }
 
 export default function TableFilters({ titulo, estatus }: TableFiltersProps) {
@@ -31,7 +32,13 @@ export default function TableFilters({ titulo, estatus }: TableFiltersProps) {
 
           <OutlineButton className="gap-2"><Filter size={18} /> Filtros <ChevronDown size={18} /></OutlineButton>
 
-          <OutlineButton className="gap-2"><Settings size={18} /> Configuraciones</OutlineButton>
+          <div className="flex items-center gap-2">
+            Mostrando
+            <div className="max-w-20">
+              <SelectInput options={[{value: '10', label: '10'}, {value: '20', label: '20'}]} />
+            </div>
+            por página
+          </div>
         </div>
 
         <PrimaryButton className="gap-2"><Plus size={18} /> Agregar producto</PrimaryButton>
@@ -48,21 +55,12 @@ export default function TableFilters({ titulo, estatus }: TableFiltersProps) {
             <label htmlFor="todos">Todos</label>
           </div>
 
-          {estatus.map(estatu => (
+          {estatus && estatus.map(estatu => (
             <div key={estatu.id} className="flex gap-1">
               <input type="radio" id={estatu.nombre} value={estatu.id} name="estatus" />
               <label htmlFor={estatu.nombre}>{estatu.nombre}</label>
             </div>
           ))}
-          {/* <div className="flex gap-1">
-            <input type="radio" id="disponible" name="estatus" />
-            <label htmlFor="disponible">Disponibles</label>
-          </div>
-
-          <div className="flex gap-1">
-            <input type="radio" id="no-disponible" name="estatus" />
-            <label htmlFor="no-disponible">No disponibles</label>
-          </div> */}
         </div>
       </div>
 

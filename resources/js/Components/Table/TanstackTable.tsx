@@ -100,15 +100,7 @@ export default function TanstackTable<T extends object>({ data, columns, getRowD
         </div>
 
         <footer className="flex flex-col md:flex-row p-3 md:p-5 justify-between items-center text-sm">
-          <div className="flex items-center gap-2">
-            Mostrando
-            <div className="max-w-20">
-              <SelectInput options={[{value: '10', label: '10'}, {value: '20', label: '20'}]} />
-            </div>
-            por página
-          </div>
-
-          <div className="flex gap-2 flex-col md:flex">
+          <div className="flex gap-2 flex-col md:flex-row md:gap-4">
             <div className="flex items-center justify-center gap-1">
               <button
                   className={`border rounded p-1`}
