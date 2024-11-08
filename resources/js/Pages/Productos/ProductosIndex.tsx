@@ -1,11 +1,13 @@
 
 import { useMemo } from "react";
 import { ChevronRight } from "lucide-react";
+import { Table } from "antd";
+import { ColumnsType } from "antd/es/table";
+import { router } from "@inertiajs/react";
 
 import ProductosLayout from "@/Layouts/ProductosLayout";
-import TanstackTable, { CustomColumnDef } from "@/Components/Table/TanstackTable";
-import TableFilters from "@/Components/Table/TableFilters";
 import { EstatusProducto, Producto } from "@/types";
+import TextInput from "@/Components/Form/TextInput";
 
 interface ProductosIndexProps {
   productos: Producto[]
@@ -13,56 +15,73 @@ interface ProductosIndexProps {
 }
 
 function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
-  const columns = useMemo<CustomColumnDef<Producto>[]>(() => [
+
+
+  const cols = useMemo<ColumnsType<Producto>>(() => [
     {
-      header: 'Nombre',
-      accessorKey: 'nombre',
+      title: 'Nombre',
+      dataIndex: 'nombre',
+      key: 'nombre',
+      sorter: (a, b) => a.nombre.localeCompare(b.nombre)
     },
     {
-      header: 'Descripcion',
-      accessorKey: 'descripcion'
+      title: 'Descripción',
+      dataIndex: 'descripcion',
+      key: 'descripcion'
     },
     {
-      header: 'Costo',
-      accessorKey: 'costo',
-      meta: {
-        className: 'text-center justify-center'
-      }
+      title: 'Estatus',
+      key: 'estatus',
+      render: (row, producto) => (
+        <div>{producto.estatus_producto.nombre}</div>
+      ),
+      filters: estatus_productos.map(estatus => ({text: estatus.nombre, value: estatus.id})),
+      onFilter: (value, producto) => producto.estatus_producto.id == value
     },
     {
-      header: 'Precio',
-      accessorKey: 'precio',
-      meta: {
-        className: 'text-center justify-center'
-      }
+      title: 'Costo',
+      dataIndex: 'costo',
+      key: 'costo',
+      sorter: (a, b) => a.costo - b.costo
     },
     {
-      header: 'Stock',
-      accessorKey: 'stock',
-      meta: {
-        className: 'text-center justify-center'
-      }
+      title: 'Precio',
+      dataIndex: 'precio',
+      key: 'precio'
     },
     {
-      id: 'Acciones',
-      cell: () => (
-        <ChevronRight className="text-gray-500" />
-      )
+      title: 'Stock',
+      dataIndex: 'stock',
+      key: 'stock'
+    },
+    {
+      dataIndex: 'id',
+      key: 'acciones',
+      render: (row) => (<ChevronRight />)
     }
   ], [])
 
   return (
     <section className="bg-white border rounded">
-      <TableFilters
-        titulo="Todos los productos"
-        estatus={estatus_productos}
-      />
+      <div className="p-5">
+        <TextInput type="text" />
+      </div>
 
-      <TanstackTable
-        data={productos}
-        columns={columns}
-        getRowDetailsUrl={row => route('productos.edit', row.id)}
-      />
+      <div className="py-5 overflow-x-auto">
+        <Table
+          columns={cols}
+          dataSource={productos}
+          rowKey='id'
+          onRow={(record) => ({
+              onClick: e => router.get(route('productos.edit', record.id)),
+              className: 'hover:cursor-pointer'
+            })
+          }
+          onHeaderRow={r => ({
+            className: 'text-lg'
+          })}
+        />
+      </div>
     </section>
   )
 }

@@ -6,6 +6,44 @@ import { ColumnDef, flexRender, getCoreRowModel, useReactTable } from "@tanstack
 import classNames from "classnames";
 import { Link } from "@inertiajs/react";
 
+// const columns = useMemo<CustomColumnDef<Producto>[]>(() => [
+//   {
+//     header: 'Nombre',
+//     accessorKey: 'nombre',
+//   },
+//   {
+//     header: 'Descripcion',
+//     accessorKey: 'descripcion'
+//   },
+//   {
+//     header: 'Costo',
+//     accessorKey: 'costo',
+//     meta: {
+//       className: 'text-center justify-center'
+//     }
+//   },
+//   {
+//     header: 'Precio',
+//     accessorKey: 'precio',
+//     meta: {
+//       className: 'text-center justify-center'
+//     }
+//   },
+//   {
+//     header: 'Stock',
+//     accessorKey: 'stock',
+//     meta: {
+//       className: 'text-center justify-center'
+//     }
+//   },
+//   {
+//     id: 'Acciones',
+//     cell: () => (
+//       <ChevronRight className="text-gray-500" />
+//     )
+//   }
+// ], [])
+
 interface CustomMeta {
   className?: string
 }

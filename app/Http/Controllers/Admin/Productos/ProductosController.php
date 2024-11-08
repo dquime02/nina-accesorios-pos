@@ -17,18 +17,38 @@ class ProductosController extends Controller
             [
                 'id' => 1,
                 'nombre' => 'Collar',
-                'costo' => 50,
-                'precio' => 100,
+                'costo' => 100,
+                'precio' => 200,
                 'stock' => 1,
-                'descripcion' => 'Descripcion de prueba'
+                'descripcion' => 'Descripcion de prueba',
+                'estatus_producto' => [
+                    'id' => '1',
+                    'nombre' => 'Disponible'
+                ]
             ],
             [
                 'id' => 2,
                 'nombre' => 'Otro collar',
+                'costo' => 120,
+                'precio' => 230,
+                'stock' => 1,
+                'descripcion' => 'Descripcion de prueba 2',
+                'estatus_producto' => [
+                    'id' => '1',
+                    'nombre' => 'Disponible'
+                ]
+            ],
+            [
+                'id' => 3,
+                'nombre' => 'Anillo',
                 'costo' => 50,
                 'precio' => 100,
                 'stock' => 1,
-                'descripcion' => 'Descripcion de prueba 2'
+                'descripcion' => 'Descripcion de prueba 3',
+                'estatus_producto' => [
+                    'id' => '2',
+                    'nombre' => 'No disponible'
+                ]
             ],
         ];
 
