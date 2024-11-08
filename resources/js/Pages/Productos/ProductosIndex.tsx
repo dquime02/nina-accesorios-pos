@@ -1,5 +1,5 @@
 
-import { useMemo } from "react";
+import { ChangeEvent, useMemo, useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { Table } from "antd";
 import { ColumnsType } from "antd/es/table";
@@ -14,8 +14,13 @@ interface ProductosIndexProps {
   estatus_productos: EstatusProducto[]
 }
 
-function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
+function EstatusProductoComponent() {
 
+}
+
+function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
+  const [productosFiltered, setProductosFiltered] = useState<Producto[]>(productos);
+  const [query, setQuery] = useState('')
 
   const cols = useMemo<ColumnsType<Producto>>(() => [
     {
@@ -61,16 +66,30 @@ function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
     }
   ], [])
 
+  const handleBuscarInput = (e: ChangeEvent<HTMLInputElement>) => {
+    const query = e.target.value
+    setQuery(query)
+
+    const filtered = productos.filter(producto =>
+      producto.nombre.toLocaleLowerCase().includes(query)
+    )
+    setProductosFiltered(filtered)
+  }
+
   return (
     <section className="bg-white border rounded">
       <div className="p-5">
-        <TextInput type="text" />
+        <TextInput
+          type="text"
+          value={query}
+          onChange={handleBuscarInput}
+        />
       </div>
 
       <div className="py-5 overflow-x-auto">
         <Table
           columns={cols}
-          dataSource={productos}
+          dataSource={productosFiltered}
           rowKey='id'
           onRow={(record) => ({
               onClick: e => router.get(route('productos.edit', record.id)),
