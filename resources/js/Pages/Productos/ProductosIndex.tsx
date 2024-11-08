@@ -1,7 +1,7 @@
 
 import { ChangeEvent, useMemo, useState } from "react";
 import { ChevronRight } from "lucide-react";
-import { Table } from "antd";
+import { Table, Tag } from "antd";
 import { ColumnsType } from "antd/es/table";
 import { router } from "@inertiajs/react";
 
@@ -14,8 +14,23 @@ interface ProductosIndexProps {
   estatus_productos: EstatusProducto[]
 }
 
-function EstatusProductoComponent() {
+interface EstatusProductoComponentProps {
+  estatus_producto: EstatusProducto
+}
 
+function EstatusProductoComponent({ estatus_producto }: EstatusProductoComponentProps) {
+  type colorsType = {
+    [key: string]: string
+  }
+
+  const colors: colorsType = {
+    'Disponible': 'blue',
+    'No disponible': 'red',
+  }
+
+  return (
+    <Tag color={colors[estatus_producto.nombre]}>{estatus_producto.nombre}</Tag>
+  )
 }
 
 function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
@@ -38,10 +53,11 @@ function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
       title: 'Estatus',
       key: 'estatus',
       render: (row, producto) => (
-        <div>{producto.estatus_producto.nombre}</div>
+        <EstatusProductoComponent estatus_producto={producto.estatus_producto} />
       ),
       filters: estatus_productos.map(estatus => ({text: estatus.nombre, value: estatus.id})),
-      onFilter: (value, producto) => producto.estatus_producto.id == value
+      onFilter: (value, producto) => producto.estatus_producto.id == value,
+      sorter: (a, b) => a.estatus_producto.nombre.localeCompare(b.estatus_producto.nombre)
     },
     {
       title: 'Costo',
@@ -52,12 +68,14 @@ function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
     {
       title: 'Precio',
       dataIndex: 'precio',
-      key: 'precio'
+      key: 'precio',
+      sorter: (a, b) => a.costo - b.costo
     },
     {
       title: 'Stock',
       dataIndex: 'stock',
-      key: 'stock'
+      key: 'stock',
+      sorter: (a, b) => a.costo - b.costo
     },
     {
       dataIndex: 'id',
