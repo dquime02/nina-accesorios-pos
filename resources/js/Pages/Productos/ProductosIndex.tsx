@@ -69,13 +69,12 @@ function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
       title: 'Precio',
       dataIndex: 'precio',
       key: 'precio',
-      sorter: (a, b) => a.costo - b.costo
     },
     {
       title: 'Stock',
       dataIndex: 'stock',
       key: 'stock',
-      sorter: (a, b) => a.costo - b.costo
+      sorter: (a, b) => a.stock - b.stock
     },
     {
       dataIndex: 'id',
@@ -100,6 +99,7 @@ function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
         <TextInput
           type="text"
           value={query}
+          placeholder="Buscar..."
           onChange={handleBuscarInput}
         />
       </div>
