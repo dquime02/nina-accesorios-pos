@@ -37,7 +37,7 @@ function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
   const [productosFiltered, setProductosFiltered] = useState<Producto[]>(productos);
   const [query, setQuery] = useState('')
 
-  const cols = useMemo<ColumnsType<Producto>>(() => [
+  const columns = useMemo<ColumnsType<Producto>>(() => [
     {
       title: 'Nombre',
       dataIndex: 'nombre',
@@ -106,7 +106,7 @@ function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
 
       <div className="py-5 overflow-x-auto">
         <Table
-          columns={cols}
+          columns={columns}
           dataSource={productosFiltered}
           rowKey='id'
           onRow={(record) => ({
