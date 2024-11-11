@@ -13,16 +13,17 @@ return new class extends Migration
     {
         Schema::create('productos', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre');
+            $table->string('nombre', 50);
             $table->float('costo');
             $table->float('precio')->nullable();
             $table->string('descripcion')->nullable();
             $table->integer('stock')->default(0);
-            $table->string('codigo_barras')->nullable();
+            $table->string('codigo_barras', 20)->nullable();
+            $table->string('sku', 20)->nullable();
 
             // FOREIGN KEYs
-            $table->unsignedBigInteger('estatus');
-            $table->foreign('estatus')->references('id')->on('estatus_productos');
+            $table->unsignedBigInteger('estatus_producto_id');
+            $table->foreign('estatus_producto_id')->references('id')->on('estatus_productos');
 
             $table->unsignedBigInteger('categoria_producto_id');
             $table->foreign('categoria_producto_id')->references('id')->on('categorias_productos');

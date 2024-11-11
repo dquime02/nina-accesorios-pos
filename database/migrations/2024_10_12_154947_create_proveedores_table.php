@@ -15,6 +15,13 @@ return new class extends Migration
             $table->id();
             $table->string('nombre', 100);
 
+            // Users
+            $table->unsignedBigInteger('usuario_creacion_id');
+            $table->foreign('usuario_creacion_id')->references('id')->on('users');
+
+            $table->unsignedBigInteger('usuario_modificacion_id');
+            $table->foreign('usuario_modificacion_id')->references('id')->on('users');
+
             $table->timestamps();
             $table->softDeletes();
         });
