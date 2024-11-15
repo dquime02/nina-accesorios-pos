@@ -9,4 +9,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('categorias/crear', [CategoriasController::class, 'create'])
         ->name('categorias.create');
+
+    Route::get('categorias/{categoria}/editar', [CategoriasController::class, 'edit'])
+        ->name('categorias.edit');
 });

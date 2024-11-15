@@ -24,4 +24,14 @@ class CategoriasController extends Controller
     {
         return Inertia::render('Categorias/CategoriasCreate');
     }
+
+    public function store($request)
+    {
+
+    }
+
+    public function edit(CategoriaProducto $categoria)
+    {
+        return Inertia::render('Categorias/CategoriasCreate');
+    }
 }

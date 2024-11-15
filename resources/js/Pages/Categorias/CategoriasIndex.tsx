@@ -7,6 +7,7 @@ import { ColumnsType } from "antd/es/table";
 import TextInput from "@/Components/Form/TextInput";
 import { Link, router } from "@inertiajs/react";
 import { ChevronRight } from "lucide-react";
+import TableSearch from "@/Components/Table/TableSearch";
 
 interface CategoriasIndexProps {
   categorias_productos: CategoriaProducto[]
@@ -21,11 +22,6 @@ function mostrarNombreCategoria(categoria: CategoriaProducto): string {
 }
 
 function CategoriasIndex({ categorias_productos }: CategoriasIndexProps) {
-  const [categoriasFiltered, setCategoriasFiltered] = useState<CategoriaProducto[]>(categorias_productos);
-  const [query, setQuery] = useState<string>('')
-
-  console.log(categorias_productos)
-
   const columns = useMemo<ColumnsType<CategoriaProducto>>(() => [
     {
       title: 'Nombre',
@@ -47,15 +43,12 @@ function CategoriasIndex({ categorias_productos }: CategoriasIndexProps) {
     }
   ], [])
 
-  const handleBuscarInput = (e: ChangeEvent<HTMLInputElement>) => {
-    const query: string = e.target.value
-    setQuery(query)
-
-    const filtered: CategoriaProducto[] = categorias_productos.filter(categoria =>
+  const filterFunction = (query: string): CategoriaProducto[] => (
+    categorias_productos.filter(categoria =>
       categoria.nombre.toLocaleLowerCase().includes(query)
     )
-    setCategoriasFiltered(filtered)
-  }
+  )
+
 
   return (
     <main>
@@ -72,32 +65,12 @@ function CategoriasIndex({ categorias_productos }: CategoriasIndexProps) {
           </Link>
         </div>
 
-        <div>
-          <div className="px-5">
-            <TextInput
-              type="text"
-              value={query}
-              placeholder="Buscar..."
-              onChange={handleBuscarInput}
-            />
-          </div>
-
-          <div className="py-5">
-            <Table
-              columns={columns}
-              dataSource={categoriasFiltered}
-              rowKey='id'
-              onRow={(record) => ({
-                onClick: e => router.get(route('productos.edit', record.id)),
-                className: 'hover:cursor-pointer'
-                })
-              }
-              onHeaderRow={r => ({
-                className: 'text-lg'
-              })}
-            />
-          </div>
-        </div>
+        <TableSearch
+          data={categorias_productos}
+          columns={columns}
+          detailsRoute={(record: CategoriaProducto) => route('categorias.edit', record.id)}
+          filterFunction={filterFunction}
+        />
       </section>
     </main>
   )
