@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
 
             // FOREIGN KEYs
-            $table->unsignedBigInteger('estatus');
-            $table->foreign('estatus')->references('id')->on('estatus_ventas');
+            $table->unsignedBigInteger('estatus_id');
+            $table->foreign('estatus_id')->references('id')->on('estatus_ventas');
 
             $table->unsignedBigInteger('cliente_id')->nullable();
             $table->foreign('cliente_id')->references('id')->on('clientes');

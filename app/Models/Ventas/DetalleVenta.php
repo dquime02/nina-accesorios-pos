@@ -15,6 +15,11 @@ class DetalleVenta extends Model
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
     // RELACIONES
+    public function venta()
+    {
+        return $this->belongsTo(Venta::class, 'venta_id');
+    }
+
     public function producto()
     {
         return $this->belongsTo(Producto::class, 'producto_id');
