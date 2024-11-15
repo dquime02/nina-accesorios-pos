@@ -2,6 +2,7 @@
 
 namespace App\Models\Ventas;
 
+use App\Models\Cuentas\MovimientoCuenta;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -16,5 +17,10 @@ class MovimientoCuentaVenta extends Model
     public function venta()
     {
         return $this->belongsTo(Venta::class, 'venta_id');
+    }
+
+    public function movimientoCuenta()
+    {
+        return $this->belongsTo(MovimientoCuenta::class, 'movimiento_cuenta_id');
     }
 }
