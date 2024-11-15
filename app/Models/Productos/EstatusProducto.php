@@ -14,8 +14,6 @@ class EstatusProducto extends Model
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
     // RELACIONES
-    // belongsTo ...
-
     public function productos()
     {
         return $this->hasMany(Producto::class, 'estatus_producto_id');
