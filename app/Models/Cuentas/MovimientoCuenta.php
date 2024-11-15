@@ -10,6 +10,13 @@ class MovimientoCuenta extends Model
     use HasFactory;
 
     protected $table = 'movimientos_cuentas';
+    protected $guarded = ['id', 'created_at', 'updated_at'];
+
+    // RELACIONES
+    public function cuenta()
+    {
+        return $this->belongsTo(Cuenta::class, 'cuenta_id');
+    }
 
     public function categoriaMovimiento()
     {
