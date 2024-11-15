@@ -5,13 +5,14 @@ namespace App\Models\Productos;
 use App\Models\Proveedores\Proveedor;
 use App\Models\User;
 use App\Models\Ventas\DetalleVenta;
+use App\Traits\UsuarioCreacionModificacion;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Producto extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, UsuarioCreacionModificacion;
 
     protected $table = 'productos';
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
@@ -30,16 +31,6 @@ class Producto extends Model
     public function proveedor()
     {
         return $this->belongsTo(Proveedor::class, 'proveedor_id');
-    }
-
-    public function usuarioCreacion()
-    {
-        return $this->belongsTo(User::class, 'usuario_creacion_id');
-    }
-
-    public function usuarioModificacion()
-    {
-        return $this->belongsTo(User::class, 'usuario_modificacion_id');
     }
 
     public function productosApartados()

@@ -6,8 +6,8 @@ use App\Models\Contacto\CorreoElectronico;
 use App\Models\Contacto\Direccion;
 use App\Models\Contacto\Telefono;
 use App\Models\Productos\ProductoApartado;
-use App\Models\User;
 use App\Models\Ventas\Venta;
+use App\Traits\UsuarioCreacionModificacion;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -15,22 +15,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Cliente extends Model
 {
     /** @use HasFactory<\Database\Factories\ClienteFactory> */
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, UsuarioCreacionModificacion;
 
     protected $table = 'clientes';
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
     // RELACIONES
-    public function usuarioCreacion()
-    {
-        return $this->belongsTo(User::class, 'usuario_creacion_id');
-    }
-
-    public function usuarioModificacion()
-    {
-        return $this->belongsTo(User::class, 'usuario_modificacion_id');
-    }
-
     public function ventas()
     {
         return $this->hasMany(Venta::class, 'cliente_id');

@@ -3,14 +3,14 @@
 namespace App\Models\Ventas;
 
 use App\Models\Clientes\Cliente;
-use App\Models\User;
+use App\Traits\UsuarioCreacionModificacion;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Venta extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, UsuarioCreacionModificacion;
 
     protected $table = 'clientes';
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
@@ -24,16 +24,6 @@ class Venta extends Model
     public function cliente()
     {
         return $this->belongsTo(Cliente::class, 'cliente_id');
-    }
-
-    public function usuarioCreacion()
-    {
-        return $this->belongsTo(User::class, 'usuario_creacion_id');
-    }
-
-    public function usuarioModificacion()
-    {
-        return $this->belongsTo(User::class, 'usuario_modificacion_id');
     }
 
     public function movimientosCuentasVentas()

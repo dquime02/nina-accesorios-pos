@@ -7,28 +7,19 @@ use App\Models\Contacto\Direccion;
 use App\Models\Contacto\Telefono;
 use App\Models\Productos\Producto;
 use App\Models\User;
+use App\Traits\UsuarioCreacionModificacion;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Proveedor extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, UsuarioCreacionModificacion;
 
     protected $table = 'provedores';
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
     // RELACIONES
-    public function usuarioCreacion()
-    {
-        return $this->belongsTo(User::class, 'usuario_creacion_id');
-    }
-
-    public function usuarioModificacion()
-    {
-        return $this->belongsTo(User::class, 'usuario_modificacion_id');
-    }
-
     public function productos()
     {
         return $this->hasMany(Producto::class, 'estatus_producto_id');

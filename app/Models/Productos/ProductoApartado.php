@@ -4,13 +4,14 @@ namespace App\Models\Productos;
 
 use App\Models\Clientes\Cliente;
 use App\Models\User;
+use App\Traits\UsuarioCreacionModificacion;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ProductoApartado extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, UsuarioCreacionModificacion;
 
     protected $table = 'productos_apartados';
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
@@ -29,16 +30,6 @@ class ProductoApartado extends Model
     public function estatus()
     {
         return $this->belongsTo(EstatusProductoApartado::class, 'estatus_id');
-    }
-
-    public function usuarioCreacion()
-    {
-        return $this->belongsTo(User::class, 'usuario_creacion_id');
-    }
-
-    public function usuarioModificacion()
-    {
-        return $this->belongsTo(User::class, 'usuario_modificacion_id');
     }
 
     // has ...
