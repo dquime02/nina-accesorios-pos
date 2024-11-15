@@ -6,4 +6,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth')->group(function () {
     Route::get('categorias', [CategoriasController::class, 'index'])
         ->name('categorias');
+
+    Route::get('categorias/crear', [CategoriasController::class, 'create'])
+        ->name('categorias.create');
 });

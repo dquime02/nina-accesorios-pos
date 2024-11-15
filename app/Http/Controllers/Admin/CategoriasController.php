@@ -19,4 +19,9 @@ class CategoriasController extends Controller
             'categorias_productos' => $categorias_productos
         ]);
     }
+
+    public function create()
+    {
+        return Inertia::render('Categorias/CategoriasCreate');
+    }
 }

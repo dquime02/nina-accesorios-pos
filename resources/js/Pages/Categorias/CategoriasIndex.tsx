@@ -5,7 +5,7 @@ import { ChangeEvent, useMemo, useState } from "react";
 import { Table } from "antd";
 import { ColumnsType } from "antd/es/table";
 import TextInput from "@/Components/Form/TextInput";
-import { router } from "@inertiajs/react";
+import { Link, router } from "@inertiajs/react";
 import { ChevronRight } from "lucide-react";
 
 interface CategoriasIndexProps {
@@ -62,29 +62,41 @@ function CategoriasIndex({ categorias_productos }: CategoriasIndexProps) {
       <PageTitle>Categorías</PageTitle>
 
       <section className="bg-white border rounded">
-        <div className="p-5">
-          <TextInput
-            type="text"
-            value={query}
-            placeholder="Buscar..."
-            onChange={handleBuscarInput}
-          />
+
+        <div className="flex p-5 justify-end">
+          <Link
+            href={route('categorias.create')}
+            className="btn-indigo focus:outline-none"
+          >
+            Crear categoria
+          </Link>
         </div>
 
-        <div className="py-5">
-          <Table
-            columns={columns}
-            dataSource={categoriasFiltered}
-            rowKey='id'
-            onRow={(record) => ({
-              onClick: e => router.get(route('productos.edit', record.id)),
-              className: 'hover:cursor-pointer'
-              })
-            }
-            onHeaderRow={r => ({
-              className: 'text-lg'
-            })}
-          />
+        <div>
+          <div className="px-5">
+            <TextInput
+              type="text"
+              value={query}
+              placeholder="Buscar..."
+              onChange={handleBuscarInput}
+            />
+          </div>
+
+          <div className="py-5">
+            <Table
+              columns={columns}
+              dataSource={categoriasFiltered}
+              rowKey='id'
+              onRow={(record) => ({
+                onClick: e => router.get(route('productos.edit', record.id)),
+                className: 'hover:cursor-pointer'
+                })
+              }
+              onHeaderRow={r => ({
+                className: 'text-lg'
+              })}
+            />
+          </div>
         </div>
       </section>
     </main>
