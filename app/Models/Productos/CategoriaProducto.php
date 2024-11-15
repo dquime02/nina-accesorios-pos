@@ -4,13 +4,16 @@ namespace App\Models\Productos;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class CategoriaProducto extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
 
     protected $table = 'categorias_productos';
+    protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
+    // RELACIONES
     public function categoriaProductoPadre()
     {
         return $this->belongsTo(CategoriaProducto::class, 'categoria_padre_id');
