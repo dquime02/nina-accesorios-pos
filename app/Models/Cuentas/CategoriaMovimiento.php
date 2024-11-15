@@ -10,7 +10,9 @@ class CategoriaMovimiento extends Model
     use HasFactory;
 
     protected $table = 'categorias_movimientos';
+    protected $guarded = ['id', 'created_at', 'updated_at'];
 
+    // RELACIONES
     public function tipoMovimiento()
     {
         return $this->belongsTo(TipoMovimiento::class, 'tipo_movimiento_id');
