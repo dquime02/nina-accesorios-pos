@@ -1,6 +1,6 @@
 import Table, { ColumnsType } from "antd/es/table"
 import { ChangeEvent, useState } from "react";
-import TextInput from "../Form/TextInput";
+import TextInput from "@/Components/Form/TextInput";
 import { router } from "@inertiajs/react";
 
 interface TableSearchProps<T> {
