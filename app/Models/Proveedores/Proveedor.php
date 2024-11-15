@@ -34,6 +34,11 @@ class Proveedor extends Model
         return $this->hasMany(Producto::class, 'estatus_producto_id');
     }
 
+    public function paginasWeb()
+    {
+        return $this->hasMany(PaginaWeb::class, 'proveedor_id');
+    }
+
     public function telefonos()
     {
         return $this->hasManyThrough(
