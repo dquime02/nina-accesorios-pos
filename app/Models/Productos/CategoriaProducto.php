@@ -13,6 +13,17 @@ class CategoriaProducto extends Model
     protected $table = 'categorias_productos';
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
+    public function loadPadres()
+    {
+        $categoria = $this;
+
+        while ($categoria->categoriaProductoPadre) {
+            $categoria->load('categoriaProductoPadre');
+
+            $categoria = $categoria->categoriaProductoPadre;
+        }
+    }
+
     // RELACIONES
     public function categoriaProductoPadre()
     {

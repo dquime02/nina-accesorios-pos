@@ -11,6 +11,7 @@ import { mostrarNombreCategoria } from "@/utils";
 
 function CategoriasIndex() {
   const { categorias_productos } = usePage<{ categorias_productos: CategoriaProducto[] }>().props;
+  console.log(categorias_productos)
 
   const columns = useMemo<ColumnsType<CategoriaProducto>>(() => [
     {

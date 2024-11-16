@@ -13,7 +13,10 @@ class CategoriasController extends Controller
     public function index(): Response
     {
         $categorias_productos = CategoriaProducto::all();
-        $categorias_productos->load('categoriaProductoPadre');
+
+        foreach($categorias_productos as $categoria) {
+            $categoria->loadPadres();
+        }
 
         return Inertia::render('Categorias/CategoriasIndex', [
             'categorias_productos' => $categorias_productos
@@ -22,6 +25,12 @@ class CategoriasController extends Controller
 
     public function create()
     {
+        $categorias_productos = CategoriaProducto::all();
+
+        foreach($categorias_productos as $categoria) {
+            $categoria->loadPadres();
+        }
+
         return Inertia::render('Categorias/CategoriasCreate');
     }
 
@@ -32,6 +41,8 @@ class CategoriasController extends Controller
 
     public function edit(CategoriaProducto $categoria)
     {
-        return Inertia::render('Categorias/CategoriasCreate');
+        return Inertia::render('Categorias/CategoriasCreate', [
+            'categoria' => $categoria
+        ]);
     }
 }
