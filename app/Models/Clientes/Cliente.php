@@ -2,9 +2,9 @@
 
 namespace App\Models\Clientes;
 
-use App\Models\Contacto\CorreoElectronico;
-use App\Models\Contacto\Direccion;
-use App\Models\Contacto\Telefono;
+use App\Models\Contactos\CorreoElectronico;
+use App\Models\Contactos\Direccion;
+use App\Models\Contactos\Telefono;
 use App\Models\Productos\ProductoApartado;
 use App\Models\Ventas\Venta;
 use App\Traits\UsuarioCreacionModificacion;

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\Contacto;
+namespace App\Models\Contactos;
 
 use App\Models\Clientes\Cliente;
 use App\Models\Clientes\DireccionCliente;

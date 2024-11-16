@@ -1,19 +1,19 @@
 <?php
 
-namespace App\Models\Contacto;
+namespace App\Models\Contactos;
 
 use App\Models\Clientes\Cliente;
-use App\Models\Clientes\CorreoElectronicoCliente;
-use App\Models\Proveedores\CorreoElectronicoProveedor;
+use App\Models\Clientes\TelefonoCliente;
+use App\Models\Proveedores\TelefonoProveedor;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class CorreoElectronico extends Model
+class Telefono extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $table = 'correos_electronicos';
+    protected $table = 'telefonos';
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
     // RELACIONES
@@ -21,8 +21,8 @@ class CorreoElectronico extends Model
     {
         return $this->hasOneThrough(
             Cliente::class,
-            CorreoElectronicoCliente::class,
-            'correo_electronico_id',
+            TelefonoCliente::class,
+            'telefono_id',
             'id',
             'id',
             'cliente_id'
@@ -33,8 +33,8 @@ class CorreoElectronico extends Model
     {
         return $this->hasOneThrough(
             Cliente::class,
-            CorreoElectronicoProveedor::class,
-            'correo_electronico_id',
+            TelefonoProveedor::class,
+            'telefono_id',
             'id',
             'id',
             'proveedor_id'

@@ -2,7 +2,7 @@
 
 namespace App\Models\Clientes;
 
-use App\Models\Contacto\Direccion;
+use App\Models\Contactos\Direccion;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;

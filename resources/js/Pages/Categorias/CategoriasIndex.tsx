@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Link } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import { ColumnsType } from "antd/es/table";
 import { ChevronRight } from "lucide-react";
 
@@ -9,11 +9,9 @@ import { CategoriaProducto } from "@/types";
 import TableSearch from "@/Components/Table/TableSearch";
 import { mostrarNombreCategoria } from "@/utils";
 
-interface CategoriasIndexProps {
-  categorias_productos: CategoriaProducto[]
-}
+function CategoriasIndex() {
+  const { categorias_productos } = usePage<{ categorias_productos: CategoriaProducto[] }>().props;
 
-function CategoriasIndex({ categorias_productos }: CategoriasIndexProps) {
   const columns = useMemo<ColumnsType<CategoriaProducto>>(() => [
     {
       title: 'Nombre',
@@ -57,7 +55,7 @@ function CategoriasIndex({ categorias_productos }: CategoriasIndexProps) {
           </Link>
         </div>
 
-        <TableSearch
+        <TableSearch<CategoriaProducto>
           data={categorias_productos}
           columns={columns}
           detailsRoute={(record: CategoriaProducto) => route('categorias.edit', record.id)}
