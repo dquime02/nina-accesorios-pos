@@ -31,9 +31,9 @@ class CategoriasController extends Controller
         ]);
     }
 
-    public function store($request)
+    public function store(Request $request)
     {
-
+        dd($request);
     }
 
     public function edit(CategoriaProducto $categoria)
