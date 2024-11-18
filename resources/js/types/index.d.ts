@@ -20,31 +20,10 @@ export interface Cliente {
   deleted_at: string;
 }
 
-export interface Producto {
-  id: number,
-  nombre: string
-  costo: number
-  precio?: number
-  stock: number
-  descripcion: string,
-  estatus_producto: EstatusProducto
-  categoria_producto: CategoriaProducto
-}
-
-export interface CategoriaProducto {
-  id: number
-  nombre: string
-  descripcion?: string
-  categoria_producto_padre_id?: number
-  categoria_producto_padre? : CategoriaProducto
-}
-
 export interface Estatus {
   id: number,
   nombre: string
 }
-
-export type EstatusProducto = Estatus
 
 export type PaginatedData<T> = {
   data: T[];
