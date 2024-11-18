@@ -24,6 +24,19 @@ class CategoriaProducto extends Model
         }
     }
 
+    public function getNombreCompletoAttribute()
+    {
+        $nombres = [];
+        $categoriaActual = $this;
+
+        while ($categoriaActual) {
+            array_unshift($nombres, $categoriaActual->nombre);
+            $categoriaActual = $categoriaActual->categoriaProductoPadre;
+        }
+
+        return implode(' / ', $nombres);
+    }
+
     // RELACIONES
     public function categoriaProductoPadre()
     {

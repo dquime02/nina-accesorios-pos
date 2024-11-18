@@ -7,16 +7,22 @@ export interface Producto {
   precio?: number
   stock: number
   descripcion: string,
-  estatus_producto: EstatusProducto
-  categoria_producto: CategoriaProducto
+  sku?: string
+  estatus: EstatusProducto
+  categoria: CategoriaProducto
 }
 
 export interface CategoriaProducto {
   id: number
   nombre: string
   descripcion?: string
-  categoria_producto_padre_id?: number
-  categoria_producto_padre? : CategoriaProducto
+  categoria_padre_id?: number
+  categoria_padre? : CategoriaProducto
+}
+
+export interface CategoriasLista {
+  id: number
+  nombre_completo: string
 }
 
 export type EstatusProducto = Estatus
