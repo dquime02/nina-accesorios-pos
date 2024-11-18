@@ -15,6 +15,7 @@ export interface Producto {
 export interface CategoriaProducto {
   id: number
   nombre: string
+  nombre_completo: string
   descripcion?: string
   categoria_padre_id?: number
   categoria_padre? : CategoriaProducto

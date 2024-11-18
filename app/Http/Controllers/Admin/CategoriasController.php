@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\Productos\CategoriaProductoCollection;
 use App\Http\Resources\Productos\CategoriasListaCollection;
 use App\Models\Productos\CategoriaProducto;
 use Illuminate\Http\Request;
@@ -15,12 +16,8 @@ class CategoriasController extends Controller
     {
         $categorias_productos = CategoriaProducto::all();
 
-        foreach($categorias_productos as $categoria) {
-            $categoria->loadPadres();
-        }
-
         return Inertia::render('Categorias/CategoriasIndex', [
-            'categorias_productos' => $categorias_productos
+            'categorias_productos' => new CategoriaProductoCollection($categorias_productos)
         ]);
     }
 
