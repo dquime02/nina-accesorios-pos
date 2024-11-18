@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Productos\CategoriaStoreRequest;
 use App\Http\Resources\Productos\CategoriaProductoCollection;
 use App\Http\Resources\Productos\CategoriaProductoResource;
 use App\Http\Resources\Productos\CategoriasListaCollection;
 use App\Models\Productos\CategoriaProducto;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -31,9 +33,13 @@ class CategoriasController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(CategoriaStoreRequest $request)
     {
-        dd($request);
+        $categoria = CategoriaProducto::create(
+            $request->validated()
+        );
+
+        return Redirect::route('categorias')->with('success', 'Categoría creada exitosamente.');
     }
 
     public function edit(CategoriaProducto $categoria)
