@@ -19,6 +19,8 @@ export interface CategoriaProducto {
   descripcion?: string
   categoria_padre_id?: number
   categoria_padre? : CategoriaProducto
+  created_at: Date
+  updated_at: Date
 }
 
 export interface CategoriasLista {

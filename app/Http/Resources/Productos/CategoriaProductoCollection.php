@@ -18,7 +18,9 @@ class CategoriaProductoCollection extends ResourceCollection
             'id' => $categoria->id,
             'nombre' => $categoria->nombre,
             'nombre_completo' => $categoria->nombreCompleto,
-            'descripcion' => $categoria->descripcion
+            'descripcion' => $categoria->descripcion,
+            'created_at' => $categoria->created_at,
+            'updated_at' => $categoria->updated_at
         ]);
     }
 }
