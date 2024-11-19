@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Proveedores\Proveedor;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -11,6 +13,42 @@ class ProveedoresController extends Controller
 {
     public function index(): Response
     {
-        return Inertia::render('Proveedores/ProveedoresIndex');
+        return Inertia::render('Proveedores/ProveedoresIndex', [
+            'proveedores' => []
+        ]);
+    }
+
+    public function create()
+    {
+
+    }
+
+    public function store(Request $request)
+    {
+
+    }
+
+    public function edit(Proveedor $proveedor)
+    {
+
+    }
+
+    public function update(Proveedor $proveedor, Request $request)
+    {
+
+    }
+
+    public function destroy(Proveedor $proveedor)
+    {
+        $proveedor->delete();
+
+        return Redirect::route('categorias')->with('success', 'Proveedor eliminado correctamente.');
+    }
+
+    public function restore(Proveedor $proveedor)
+    {
+        $proveedor->restore();
+
+        return Redirect::back()->with('success', 'Proveedor restaurado correctamente.');
     }
 }

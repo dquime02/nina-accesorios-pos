@@ -38,7 +38,7 @@ function CategoriasCreate() {
   }, [data.nombre, data.categoria_padre_id])
 
   return (
-    <div>
+    <main>
       <PageTitleRouter
         url={route('categorias')}
         titulo_url="Categorías"
@@ -101,7 +101,7 @@ function CategoriasCreate() {
           </div>
         </form>
       </Container>
-    </div>
+    </main>
   )
 }
 

@@ -47,7 +47,7 @@ function CategoriasEdit() {
   }, [data.nombre, data.categoria_padre_id])
 
   return (
-    <div>
+    <main>
       <PageTitleRouter
         url={route('categorias')}
         titulo_url="Categorías"
@@ -114,7 +114,7 @@ function CategoriasEdit() {
           </div>
         </form>
       </Container>
-    </div>
+    </main>
   )
 }
 
