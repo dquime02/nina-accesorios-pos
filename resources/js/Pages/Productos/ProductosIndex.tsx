@@ -6,7 +6,7 @@ import { ColumnsType } from "antd/es/table";
 import { router } from "@inertiajs/react";
 
 import ProductosLayout from "@/Layouts/ProductosLayout";
-import { EstatusProducto, Producto } from "@/types";
+import { EstatusProducto, Producto } from "@/types/productos";
 import TextInput from "@/Components/Form/TextInput";
 
 interface ProductosIndexProps {
@@ -53,11 +53,11 @@ function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
       title: 'Estatus',
       key: 'estatus',
       render: (row, producto) => (
-        <EstatusProductoComponent estatus_producto={producto.estatus_producto} />
+        <EstatusProductoComponent estatus_producto={producto.estatus} />
       ),
       filters: estatus_productos.map(estatus => ({text: estatus.nombre, value: estatus.id})),
-      onFilter: (value, producto) => producto.estatus_producto.id == value,
-      sorter: (a, b) => a.estatus_producto.nombre.localeCompare(b.estatus_producto.nombre)
+      onFilter: (value, producto) => producto.estatus.id == value,
+      sorter: (a, b) => a.estatus.nombre.localeCompare(b.estatus.nombre)
     },
     {
       title: 'Costo',

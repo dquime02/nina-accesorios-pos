@@ -25,6 +25,15 @@ export interface Estatus {
   nombre: string
 }
 
+export interface TimeStamps {
+  created_at: Date
+  updated_at: Date
+}
+
+export interface AllTimeStamps extends TimeStamps {
+  deteled_at: Date
+}
+
 export type PaginatedData<T> = {
   data: T[];
   links: {

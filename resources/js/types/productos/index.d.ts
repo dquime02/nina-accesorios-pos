@@ -1,6 +1,6 @@
-import { Estatus } from '@/types'
+import { AllTimeStamps, Estatus } from '@/types'
 
-export interface Producto {
+export interface Producto extends AllTimeStamps {
   id: number,
   nombre: string
   costo: number
@@ -12,16 +12,13 @@ export interface Producto {
   categoria: CategoriaProducto
 }
 
-export interface CategoriaProducto {
+export interface CategoriaProducto extends AllTimeStamps {
   id: number
   nombre: string
   nombre_completo: string
   descripcion?: string
   categoria_padre_id?: number
   categoria_padre? : CategoriaProducto
-  created_at: Date
-  updated_at: Date
-  deleted_at: Date
 }
 
 export interface CategoriasLista {
