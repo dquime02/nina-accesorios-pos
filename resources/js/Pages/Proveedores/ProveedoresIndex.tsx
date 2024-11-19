@@ -2,16 +2,17 @@ import { Link, usePage } from "@inertiajs/react";
 
 import MainLayout from "@/Layouts/MainLayout";
 import PageTitle from "@/Components/Title/PageTitle";
-import { Proveedor } from "@/types/proveedores";
+import { ProveedorIndex } from "@/types/proveedores";
 import TableSearch from "@/Components/Table/TableSearch";
 import { useMemo } from "react";
 import { ColumnsType } from "antd/es/table";
 import { ChevronRight } from "lucide-react";
 
 function ProveedoresIndex() {
-  const { proveedores } = usePage<{ proveedores: Proveedor[] }>().props
+  const { proveedores } = usePage<{ proveedores: ProveedorIndex[] }>().props
+  console.log(proveedores)
 
-  const columns = useMemo<ColumnsType<Proveedor>>(() => [
+  const columns = useMemo<ColumnsType<ProveedorIndex>>(() => [
     {
       title: 'Nombre',
       dataIndex: 'nombre'
@@ -23,7 +24,7 @@ function ProveedoresIndex() {
     }
   ], [])
 
-  const filterFunction = (query: string): Proveedor[] => (
+  const filterFunction = (query: string): ProveedorIndex[] => (
     proveedores.filter(proveedor =>
       proveedor.nombre.toLocaleLowerCase().includes(query)
     )
@@ -43,10 +44,10 @@ function ProveedoresIndex() {
           </Link>
         </div>
 
-        <TableSearch
+        <TableSearch<ProveedorIndex>
           data={proveedores}
           columns={columns}
-          detailsRoute={(record: Proveedor) => route('proveedores.edit', record.id)}
+          detailsRoute={(record: ProveedorIndex) => route('proveedores.edit', record.id)}
           filterFunction={filterFunction}
         />
       </section>

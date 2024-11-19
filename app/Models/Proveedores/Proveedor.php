@@ -16,7 +16,7 @@ class Proveedor extends Model
 {
     use HasFactory, SoftDeletes, UsuarioCreacionModificacion;
 
-    protected $table = 'provedores';
+    protected $table = 'proveedores';
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
     // RELACIONES

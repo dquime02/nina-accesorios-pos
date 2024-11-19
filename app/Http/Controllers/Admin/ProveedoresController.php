@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\Proveedores\ProveedoresIndexCollection;
 use App\Models\Proveedores\Proveedor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
@@ -13,8 +14,10 @@ class ProveedoresController extends Controller
 {
     public function index(): Response
     {
+        $proveedores = Proveedor::all();
+
         return Inertia::render('Proveedores/ProveedoresIndex', [
-            'proveedores' => []
+            'proveedores' => new ProveedoresIndexCollection($proveedores)
         ]);
     }
 

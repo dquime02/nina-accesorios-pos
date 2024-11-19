@@ -5,7 +5,7 @@ import { ChevronRight } from "lucide-react";
 
 import MainLayout from "@/Layouts/MainLayout";
 import PageTitle from "@/Components/Title/PageTitle";
-import { CategoriaProducto, CategoriaProductoIndex } from "@/types/productos";
+import { CategoriaProductoIndex } from "@/types/productos";
 import TableSearch from "@/Components/Table/TableSearch";
 
 function CategoriasIndex() {
