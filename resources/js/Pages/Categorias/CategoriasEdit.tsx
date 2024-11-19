@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useForm, usePage } from "@inertiajs/react";
+import { router, useForm, usePage } from "@inertiajs/react";
 
 import MainLayout from "@/Layouts/MainLayout";
 import { CategoriaProducto, CategoriasLista } from "@/types/productos";
@@ -9,6 +9,8 @@ import TextInput from "@/Components/Form/TextInput";
 import SelectInput from "@/Components/Form/SelectInput";
 import LoadingButton from "@/Components/Button/LoadingButton";
 import Container from "@/Components/Container/Container";
+import TrashedMessage from "@/Components/Messages/TrashedMessage";
+import DeleteButton from "@/Components/Button/DeleteButton";
 
 function CategoriasEdit() {
   const { categoria, categorias_productos } = usePage<{
@@ -29,9 +31,21 @@ function CategoriasEdit() {
     put(route('categorias.update', categoria.id));
   }
 
+  function destroy() {
+    if (confirm('¿Está seguro que desea elmininar este usuario?')) {
+      router.delete(route('categorias.destroy', categoria.id));
+    }
+  }
+
+  function restore() {
+    if (confirm('¿Está seguro que desea restaurar este usuario?')) {
+      router.put(route('categorias.restore', categoria.id));
+    }
+  }
+
   useEffect(() => {
-    if (data.categoria_padre_id) {
-      const seleccionado = categorias_productos.find(categoria => categoria.id == data.categoria_padre_id)
+    const seleccionado = categorias_productos.find(categoria => categoria.id == data.categoria_padre_id)
+    if (data.categoria_padre_id && seleccionado?.nombre_completo) {
       setNombreCompleto(`${seleccionado?.nombre_completo} / ${data.nombre}`)
       return
     }
@@ -47,10 +61,18 @@ function CategoriasEdit() {
         titulo={categoria.nombre}
       />
 
+      {categoria.deleted_at && (
+        <TrashedMessage
+          message="Este usuario ha sido eliminado."
+          onRestore={restore}
+        />
+      )}
+
       <Container>
         <div className="p-8 pb-0" >
           Nombre completo de categoría: <span className="font-semibold">{nombreCompleto}</span>
         </div>
+
         <form onSubmit={handleSubmit}>
           <div className="grid gap-8 p-8 lg:grid-cols-1">
             <FieldGroup
@@ -92,13 +114,16 @@ function CategoriasEdit() {
             </FieldGroup>
           </div>
 
-          <div className="flex items-center justify-end px-8 py-4 bg-gray-100 border-t border-gray-200">
+          <div className="flex items-center px-8 py-4 bg-gray-100 border-t border-gray-200">
+            {!categoria.deleted_at && (
+                <DeleteButton onDelete={destroy}>Eliminar usuario</DeleteButton>
+            )}
             <LoadingButton
               loading={processing}
               type="submit"
-              className="btn-indigo"
+              className="ml-auto btn-indigo"
             >
-              Editar categoría
+              Actualizar categoría
             </LoadingButton>
           </div>
         </form>

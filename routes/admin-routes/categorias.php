@@ -19,6 +19,9 @@ Route::middleware('auth')->group(function () {
     Route::put('categorias/{categoria}', [CategoriasController::class, 'update'])
         ->name('categorias.update');
 
-    Route::get('categorias/{categoria}', [CategoriasController::class, 'destroy'])
-        ->name('categorias.update');
+    Route::delete('categorias/{categoria}', [CategoriasController::class, 'destroy'])
+        ->name('categorias.destroy');
+
+    Route::get('categorias/{categoria}/restore', [CategoriasController::class, 'restore'])
+        ->name('categorias.restore');
 });

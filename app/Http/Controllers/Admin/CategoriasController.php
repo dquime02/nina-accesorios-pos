@@ -66,6 +66,13 @@ class CategoriasController extends Controller
     {
         $categoria->delete();
 
-        return Redirect::back()->with('success', 'Categoría eliminada exitosamente.');
+        return Redirect::route('categorias')->with('success', 'Categoría eliminada correctamente.');
+    }
+
+    public function restore(CategoriaProducto $categoria)
+    {
+        $categoria->restore();
+
+        return Redirect::back()->with('success', 'Categoría restaurado correctamente.');
     }
 }
