@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Productos\CategoriaStoreRequest;
 use App\Http\Requests\Productos\CategoriaUpdateRequest;
-use App\Http\Resources\Productos\CategoriaProductoCollection;
+use App\Http\Resources\Productos\CategoriaIndexCollection;
 use App\Http\Resources\Productos\CategoriaProductoResource;
 use App\Http\Resources\Productos\CategoriasListaCollection;
 use App\Models\Productos\CategoriaProducto;
@@ -21,7 +21,7 @@ class CategoriasController extends Controller
         $categorias_productos = CategoriaProducto::all();
 
         return Inertia::render('Categorias/CategoriasIndex', [
-            'categorias_productos' => new CategoriaProductoCollection($categorias_productos)
+            'categorias_productos' => new CategoriaIndexCollection($categorias_productos)
         ]);
     }
 

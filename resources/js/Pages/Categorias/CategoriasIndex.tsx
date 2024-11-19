@@ -5,14 +5,14 @@ import { ChevronRight } from "lucide-react";
 
 import MainLayout from "@/Layouts/MainLayout";
 import PageTitle from "@/Components/Title/PageTitle";
-import { CategoriaProducto } from "@/types/productos";
+import { CategoriaProducto, CategoriaProductoIndex } from "@/types/productos";
 import TableSearch from "@/Components/Table/TableSearch";
 
 function CategoriasIndex() {
-  const { categorias_productos } = usePage<{ categorias_productos: CategoriaProducto[] }>().props;
+  const { categorias_productos } = usePage<{ categorias_productos: CategoriaProductoIndex[] }>().props;
   console.log(categorias_productos)
 
-  const columns = useMemo<ColumnsType<CategoriaProducto>>(() => [
+  const columns = useMemo<ColumnsType<CategoriaProductoIndex>>(() => [
     {
       title: 'Nombre',
       dataIndex: 'nombre',
@@ -33,7 +33,7 @@ function CategoriasIndex() {
     }
   ], [])
 
-  const filterFunction = (query: string): CategoriaProducto[] => (
+  const filterFunction = (query: string): CategoriaProductoIndex[] => (
     categorias_productos.filter(categoria =>
       categoria.nombre.toLocaleLowerCase().includes(query)
     )
@@ -55,10 +55,10 @@ function CategoriasIndex() {
           </Link>
         </div>
 
-        <TableSearch<CategoriaProducto>
+        <TableSearch<CategoriaProductoIndex>
           data={categorias_productos}
           columns={columns}
-          detailsRoute={(record: CategoriaProducto) => route('categorias.edit', record.id)}
+          detailsRoute={(record: CategoriaProductoIndex) => route('categorias.edit', record.id)}
           filterFunction={filterFunction}
         />
       </section>

@@ -21,6 +21,13 @@ export interface CategoriaProducto extends AllTimeStamps {
   categoria_padre? : CategoriaProducto
 }
 
+export interface CategoriaProductoIndex {
+  id: number
+  nombre: string
+  nombre_completo: string
+  descripcion?: string
+}
+
 export interface CategoriasLista {
   id: number
   nombre_completo: string
