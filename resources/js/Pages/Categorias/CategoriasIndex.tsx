@@ -42,14 +42,14 @@ function CategoriasIndex() {
 
   return (
     <main>
-      <PageTitle>Categorías</PageTitle>
 
       <section className="bg-white border rounded">
+        <div className="flex p-5 justify-between items-center">
+          <PageTitle className="mb-0">Categorías</PageTitle>
 
-        <div className="flex p-5 justify-end">
           <Link
             href={route('categorias.create')}
-            className="btn-indigo focus:outline-none"
+            className="btn-indigo focus:outline-none inline-block"
           >
             Crear categoria
           </Link>
