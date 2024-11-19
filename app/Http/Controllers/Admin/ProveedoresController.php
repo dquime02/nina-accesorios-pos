@@ -29,7 +29,12 @@ class ProveedoresController extends Controller
 
     public function store(ProveedorStoreRequest $request)
     {
+        dd($request);
+        // $proveedor = Proveedor::create(
+        //     $request->validated()
+        // );
 
+        return Redirect::route('categorias')->with('success', 'Categoría creada exitosamente.');
     }
 
     public function edit(Proveedor $proveedor)

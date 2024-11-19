@@ -7,7 +7,7 @@ export interface Proveedor extends AllTimeStamps {
   telefonos: TelefonoProveedor[]
   correos_electronicos: CorreoElectronico[]
   direcciones: DireccionProveedor[]
-  paginas_web: PaginaWeb[]
+  paginas_web: PaginaWebProveedor[]
 }
 
 export interface ProveedorIndex {
@@ -15,10 +15,18 @@ export interface ProveedorIndex {
   nombre: string
 }
 
-export interface PaginaWeb {
+export interface PaginaWebProveedor {
+  id: number
   link: string
   descripcion?: string
   proveedor_id: number
+}
+
+export interface PaginaWebProveedorForm {
+  id?: number
+  link: string
+  descripcion?: string
+  proveedor_id?: number
 }
 
 export type TelefonoProveedor = Telefono
