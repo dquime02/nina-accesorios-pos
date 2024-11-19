@@ -42,7 +42,6 @@ function CategoriasIndex() {
 
   return (
     <main>
-
       <section className="bg-white border rounded">
         <div className="flex p-5 justify-between items-center">
           <PageTitle className="mb-0">Categorías</PageTitle>

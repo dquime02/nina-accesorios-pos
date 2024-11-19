@@ -28,7 +28,7 @@ export default function MainLayout({ title, children }: MainLayoutProps) {
              * [Read more](https://inertiajs.com/pages#scroll-regions)
              */}
             <div
-              className="w-full max-w-7xl p-4 overflow-hidden overflow-y-auto md:p-6"
+              className="w-full mx-auto p-4 overflow-hidden overflow-y-auto md:p-6"
               scroll-region="true"
             >
               <FlashMessages />
