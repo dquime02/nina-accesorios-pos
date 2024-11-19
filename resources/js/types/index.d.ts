@@ -31,7 +31,7 @@ export interface TimeStamps {
 }
 
 export interface AllTimeStamps extends TimeStamps {
-  deteled_at: Date
+  deleted_at: Date
 }
 
 export type PaginatedData<T> = {
