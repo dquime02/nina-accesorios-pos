@@ -16,7 +16,7 @@ function CategoriasIndex() {
     {
       title: 'Nombre',
       dataIndex: 'nombre',
-      sorter: (a, b) => a.nombre.localeCompare(b.nombre),
+      sorter: (a, b) => a.nombre_completo.localeCompare(b.nombre_completo),
       render: (value, record) => (
         <div>{record.nombre_completo}</div>
       )

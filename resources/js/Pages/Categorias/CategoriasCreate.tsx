@@ -9,6 +9,7 @@ import FieldGroup from "@/Components/Form/FieldGroup";
 import TextInput from "@/Components/Form/TextInput";
 import SelectInput from "@/Components/Form/SelectInput";
 import { useEffect, useState } from "react";
+import Container from "@/Components/Container/Container";
 
 function CategoriasCreate() {
   const { categorias_productos } = usePage<{ categorias_productos: CategoriasLista[] }>().props
@@ -44,7 +45,7 @@ function CategoriasCreate() {
         titulo="Crear"
       />
 
-      <div className="max-w-4xl overflow-hidden bg-white rounded shadow">
+      <Container>
         <div className="p-8 pb-0" >
           Nombre completo de categoría: <span className="font-semibold">{nombreCompleto}</span>
         </div>
@@ -99,7 +100,7 @@ function CategoriasCreate() {
             </LoadingButton>
           </div>
         </form>
-      </div>
+      </Container>
     </div>
   )
 }

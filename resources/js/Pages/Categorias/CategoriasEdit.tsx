@@ -8,6 +8,7 @@ import FieldGroup from "@/Components/Form/FieldGroup";
 import TextInput from "@/Components/Form/TextInput";
 import SelectInput from "@/Components/Form/SelectInput";
 import LoadingButton from "@/Components/Button/LoadingButton";
+import Container from "@/Components/Container/Container";
 
 function CategoriasEdit() {
   const { categoria, categorias_productos } = usePage<{
@@ -46,7 +47,7 @@ function CategoriasEdit() {
         titulo={categoria.nombre}
       />
 
-<div className="max-w-4xl overflow-hidden bg-white rounded shadow">
+      <Container>
         <div className="p-8 pb-0" >
           Nombre completo de categoría: <span className="font-semibold">{nombreCompleto}</span>
         </div>
@@ -101,7 +102,7 @@ function CategoriasEdit() {
             </LoadingButton>
           </div>
         </form>
-      </div>
+      </Container>
     </div>
   )
 }
