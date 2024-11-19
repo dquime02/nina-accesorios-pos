@@ -52,6 +52,21 @@ function ProveedoresCreate() {
     setData('telefonos', telefonos)
   }
 
+  function handleCorreoInput(index: number, value: string) {
+    const correosNuevos = [...data.correos_electronicos]
+    correosNuevos[index] = { correo_electronico: value }
+    setData('correos_electronicos', correosNuevos)
+  }
+
+  function agregarCorreo() {
+    setData('correos_electronicos', [...data.correos_electronicos, { correo_electronico: '' }])
+  }
+
+  function eliminarCorreo(index: number) {
+    const correo = data.correos_electronicos.filter((_, i) => i !== index)
+    setData('correos_electronicos', correo)
+  }
+
   return (
     <main>
       <PageTitleRouter
@@ -108,7 +123,7 @@ function ProveedoresCreate() {
               )}
             </FieldGroup>
 
-            {/* <FieldGroup
+            <FieldGroup
               label="Correos electrónicos"
               name="correos_electronicos"
               error={errors.correos_electronicos}
@@ -120,24 +135,25 @@ function ProveedoresCreate() {
                       key={index}
                       error={errors.correos_electronicos}
                       value={correo.correo_electronico}
-                      onChange={(e) => handleTelefonoInput(index, e.target.value)}
+                      type="email"
+                      onChange={(e) => handleCorreoInput(index, e.target.value)}
                     />
 
-                    <DangerButton type="button" onClick={() => eliminarTelefono(index)}><Trash2 /></DangerButton>
+                    <DangerButton type="button" onClick={() => eliminarCorreo(index)}><Trash2 /></DangerButton>
                   </div>
                 )
               })}
 
               {data.correos_electronicos.length < 2 && (
                 <OutlineButton
-                  onClick={agregarTelefono}
+                  onClick={agregarCorreo}
                   className="w-full"
                   type="button"
                 >
                   Agregar correo
                 </OutlineButton>
               )}
-            </FieldGroup> */}
+            </FieldGroup>
           </div>
 
           <div className="flex items-center justify-end px-8 py-4 bg-gray-100 border-t border-gray-200">
