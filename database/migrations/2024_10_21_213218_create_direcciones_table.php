@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('codigo_postal', 10);
             $table->string('ciudad', 20);
             $table->string('estado', 20);
-            $table->string('ubicacion');
+            $table->string('ubicacion')->nullable();
 
             $table->timestamps();
             $table->softDeletes();

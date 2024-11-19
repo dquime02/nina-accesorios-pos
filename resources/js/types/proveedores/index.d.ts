@@ -1,11 +1,26 @@
-import { AllTimeStamps } from ".."
+import { AllTimeStamps } from "@/types"
+import { CorreoElectronico, Direccion, Telefono } from "@/types/contactos"
 
 export interface Proveedor extends AllTimeStamps {
   id: number
   nombre: string
+  telefonos: TelefonoProveedor[]
+  correos_electronicos: CorreoElectronico[]
+  direcciones: DireccionProveedor[]
+  paginas_web: PaginaWeb[]
 }
 
 export interface ProveedorIndex {
   id: number
   nombre: string
 }
+
+export interface PaginaWeb {
+  link: string
+  descripcion?: string
+  proveedor_id: number
+}
+
+export type TelefonoProveedor = Telefono
+export type CorreoElectronicoProveedor = CorreoElectronico
+export type DireccionProveedor = Direccion
