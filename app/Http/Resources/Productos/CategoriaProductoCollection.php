@@ -14,13 +14,6 @@ class CategoriaProductoCollection extends ResourceCollection
      */
     public function toArray(Request $request)
     {
-        return $this->collection->map(fn ($categoria) => [
-            'id' => $categoria->id,
-            'nombre' => $categoria->nombre,
-            'nombre_completo' => $categoria->nombreCompleto,
-            'descripcion' => $categoria->descripcion,
-            'created_at' => $categoria->created_at,
-            'updated_at' => $categoria->updated_at
-        ]);
+        return $this->collection->map(fn ($categoria) => new CategoriaProductoResource($categoria));
     }
 }

@@ -19,6 +19,7 @@ class CategoriaProductoResource extends JsonResource
             'nombre' => $this->nombre,
             'nombre_completo' => $this->nombreCompleto,
             'descripcion' => $this->descripcion,
+            'categoria_padre_id' => $this->categoria_padre_id,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at
         ];

@@ -44,7 +44,7 @@ function CategoriasCreate() {
         titulo="Crear"
       />
 
-      <div className="max-w-3xl overflow-hidden bg-white rounded shadow">
+      <div className="max-w-4xl overflow-hidden bg-white rounded shadow">
         <div className="p-8 pb-0" >
           Nombre completo de categoría: <span className="font-semibold">{nombreCompleto}</span>
         </div>
