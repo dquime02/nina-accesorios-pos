@@ -2,6 +2,7 @@ import Table, { ColumnsType } from "antd/es/table"
 import { ChangeEvent, useState } from "react";
 import TextInput from "@/Components/Form/TextInput";
 import { router } from "@inertiajs/react";
+import { Empty } from "antd";
 
 interface TableSearchProps<T> {
   data: T[]
@@ -39,6 +40,7 @@ export default function TableSearch<T>({ data, columns, detailsRoute, filterFunc
               columns={columns}
               dataSource={dataFiltered}
               rowKey='id'
+              locale={{ emptyText: <Empty description='Sin registros' /> }}
               onRow={(record) => ({
                 onClick: e => router.get(detailsRoute(record)),
                 className: 'hover:cursor-pointer'
