@@ -9,7 +9,6 @@ import TextInput from "@/Components/Form/TextInput";
 import SelectInput from "@/Components/Form/SelectInput";
 import LoadingButton from "@/Components/Button/LoadingButton";
 import Container from "@/Components/Container/Container";
-import TrashedMessage from "@/Components/Messages/TrashedMessage";
 import DeleteButton from "@/Components/Button/DeleteButton";
 
 function CategoriasEdit() {
@@ -37,12 +36,6 @@ function CategoriasEdit() {
     }
   }
 
-  function restore() {
-    if (confirm('¿Está seguro que desea restaurar este usuario?')) {
-      router.put(route('categorias.restore', categoria.id));
-    }
-  }
-
   useEffect(() => {
     const seleccionado = categorias_productos.find(categoria => categoria.id == data.categoria_padre_id)
     if (data.categoria_padre_id && seleccionado?.nombre_completo) {
@@ -60,13 +53,6 @@ function CategoriasEdit() {
         titulo_url="Categorías"
         titulo={categoria.nombre}
       />
-
-      {categoria.deleted_at && (
-        <TrashedMessage
-          message="Este usuario ha sido eliminado."
-          onRestore={restore}
-        />
-      )}
 
       <Container>
         <div className="p-8 pb-0" >
