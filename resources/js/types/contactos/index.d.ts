@@ -1,14 +1,16 @@
-export interface Telefono {
+import { AllTimeStamps } from "@/types"
+
+export interface Telefono extends AllTimeStamps {
   id: number
   telefono: string
 }
 
-export interface CorreoElectronico {
+export interface CorreoElectronico extends AllTimeStamps {
   id: number
   correo_electronico: string
 }
 
-export interface Direccion {
+export interface Direccion extends AllTimeStamps {
   id: number
   calle: string
   colonia: string
