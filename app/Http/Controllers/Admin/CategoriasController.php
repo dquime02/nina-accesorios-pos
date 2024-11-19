@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Productos\CategoriaStoreRequest;
+use App\Http\Requests\Productos\CategoriaUpdateRequest;
 use App\Http\Resources\Productos\CategoriaProductoCollection;
 use App\Http\Resources\Productos\CategoriaProductoResource;
 use App\Http\Resources\Productos\CategoriasListaCollection;
@@ -50,5 +51,21 @@ class CategoriasController extends Controller
             'categoria' => new CategoriaProductoResource($categoria),
             'categorias_productos' => new CategoriasListaCollection($categorias_productos)
         ]);
+    }
+
+    public function update(CategoriaProducto $categoria, CategoriaUpdateRequest $request)
+    {
+        $categoria->update(
+            $request->validated()
+        );
+
+        return Redirect::back()->with('success', 'Categoria actualizada correctamente.');
+    }
+
+    public function destroy(CategoriaProducto $categoria)
+    {
+        $categoria->delete();
+
+        return Redirect::back()->with('success', 'Categoría eliminada exitosamente.');
     }
 }
