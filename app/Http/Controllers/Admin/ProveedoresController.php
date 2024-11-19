@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Proveedores\ProveedorStoreRequest;
 use App\Http\Resources\Proveedores\ProveedoresIndexCollection;
 use App\Models\Proveedores\Proveedor;
 use Illuminate\Http\Request;
@@ -23,10 +24,10 @@ class ProveedoresController extends Controller
 
     public function create()
     {
-
+        return Inertia::render('Proveedores/ProveedoresCreate');
     }
 
-    public function store(Request $request)
+    public function store(ProveedorStoreRequest $request)
     {
 
     }
