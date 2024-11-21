@@ -2,10 +2,8 @@ import { useForm } from "@inertiajs/react";
 import { Trash2 } from "lucide-react";
 
 import DangerButton from "@/Components/Button/DangerButton";
-import DeleteButton from "@/Components/Button/DeleteButton";
 import LoadingButton from "@/Components/Button/LoadingButton";
 import OutlineButton from "@/Components/Button/OutlineButton";
-import PrimaryButton from "@/Components/Button/PrimaryButton";
 import Container from "@/Components/Container/Container";
 import FieldGroup from "@/Components/Form/FieldGroup";
 import TextInput from "@/Components/Form/TextInput";
@@ -65,6 +63,24 @@ function ProveedoresCreate() {
   function eliminarCorreo(index: number) {
     const correo = data.correos_electronicos.filter((_, i) => i !== index)
     setData('correos_electronicos', correo)
+  }
+
+  function handlePaginaInput(index: number, field: keyof PaginaWebProveedorForm, value: string) {
+    const nuevasPaginas = [...data.paginas_web]
+    nuevasPaginas[index][field] = value
+    setData('paginas_web', nuevasPaginas)
+  }
+
+  function agregarPagina() {
+    setData('paginas_web', [...data.paginas_web, {
+      link: '',
+      descripcion: ''
+    }])
+  }
+
+  function eliminarPagina(index: number) {
+    const paginas = data.paginas_web.filter((_, i) => i !== index)
+    setData('paginas_web', paginas)
   }
 
   function handleDireccionInput(index: number, field: keyof DireccionForm, value: string) {
@@ -242,6 +258,48 @@ function ProveedoresCreate() {
                   type="button"
                 >
                   Agregar dirección
+                </OutlineButton>
+              )}
+            </FieldGroup>
+
+            <FieldGroup
+              label="Páginas web"
+              name="paginas_web"
+            >
+              {data.paginas_web.map((pagina, index) => {
+                return (
+                  <div key={index} className="p-4 border rounded">
+                    <div className="flex justify-end items-center mb-2">
+                      <DangerButton onClick={() => eliminarPagina(index)}><Trash2 /></DangerButton>
+                    </div>
+
+                    <div className="grid gap-4 grid-cols-1">
+                      <FieldGroup label="Link">
+                        <TextInput
+                          type="url"
+                          value={pagina.link}
+                          onChange={(e) => handlePaginaInput(index, "link", e.target.value)}
+                        />
+                      </FieldGroup>
+
+                      <FieldGroup label="Descripción">
+                        <TextInput
+                          value={pagina.descripcion}
+                          onChange={(e) => handlePaginaInput(index, "descripcion", e.target.value)}
+                        />
+                      </FieldGroup>
+                    </div>
+                  </div>
+                )
+              })}
+
+              {data.paginas_web.length < 2 && (
+                <OutlineButton
+                  onClick={agregarPagina}
+                  className="w-full"
+                  type="button"
+                >
+                  Agregar página
                 </OutlineButton>
               )}
             </FieldGroup>

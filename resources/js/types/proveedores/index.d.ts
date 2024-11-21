@@ -23,10 +23,10 @@ export interface PaginaWebProveedor {
 }
 
 export interface PaginaWebProveedorForm {
-  id?: number
+  id?: number | string
   link: string
   descripcion?: string
-  proveedor_id?: number
+  proveedor_id?: number | string
 }
 
 export type TelefonoProveedor = Telefono
