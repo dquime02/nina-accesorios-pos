@@ -131,6 +131,7 @@ function ProveedoresCreate() {
                 value={data.nombre}
                 error={errors.nombre}
                 onChange={e => setData('nombre', e.target.value)}
+                required
               />
             </FieldGroup>
 
@@ -150,6 +151,7 @@ function ProveedoresCreate() {
                         value={telefono.telefono}
                         type="tel"
                         onChange={(e) => handleTelefonoInput(index, e.target.value)}
+                        required
                       />
                       <DangerButton type="button" onClick={() => eliminarTelefono(index)}><Trash2 /></DangerButton>
                     </div>
@@ -183,8 +185,9 @@ function ProveedoresCreate() {
                         key={index}
                         error={errorsTyped[`correos_electronicos.${index}.correo_electronico`]}
                         value={correo.correo_electronico}
-                        // type="email"
+                        type="email"
                         onChange={(e) => handleCorreoInput(index, e.target.value)}
+                        required
                       />
 
                       <DangerButton type="button" onClick={() => eliminarCorreo(index)}><Trash2 /></DangerButton>
@@ -217,45 +220,69 @@ function ProveedoresCreate() {
                     </div>
 
                     <div className="grid gap-4 grid-cols-1">
-                      <FieldGroup label="Calle">
+                      <FieldGroup
+                        label="Calle"
+                        error={errorsTyped[`direcciones.${index}.calle`]}
+                      >
                         <TextInput
                           value={direccion.calle}
                           onChange={(e) => handleDireccionInput(index, "calle", e.target.value)}
+                          error={errorsTyped[`direcciones.${index}.calle`]}
                         />
                       </FieldGroup>
 
-                      <FieldGroup label="Colonia">
+                      <FieldGroup
+                        label="Colonia"
+                        error={errorsTyped[`direcciones.${index}.colonia`]}
+                        >
                         <TextInput
                           value={direccion.colonia}
                           onChange={(e) => handleDireccionInput(index, "colonia", e.target.value)}
+                          error={errorsTyped[`direcciones.${index}.colonia`]}
                         />
                       </FieldGroup>
 
-                      <FieldGroup label="Código Postal">
+                      <FieldGroup
+                        label="Código Postal"
+                        error={errorsTyped[`direcciones.${index}.codigo_postal`]}
+                        >
                         <TextInput
                           value={direccion.codigo_postal}
                           onChange={(e) => handleDireccionInput(index, "codigo_postal", e.target.value)}
+                          error={errorsTyped[`direcciones.${index}.codigo_postal`]}
                         />
                       </FieldGroup>
 
-                      <FieldGroup label="Ciudad">
+                      <FieldGroup
+                        label="Ciudad"
+                        error={errorsTyped[`direcciones.${index}.ciudad`]}
+                        >
                         <TextInput
                           value={direccion.ciudad}
                           onChange={(e) => handleDireccionInput(index, "ciudad", e.target.value)}
+                          error={errorsTyped[`direcciones.${index}.ciudad`]}
                         />
                       </FieldGroup>
 
-                      <FieldGroup label="Estado">
+                      <FieldGroup
+                        label="Estado"
+                        error={errorsTyped[`direcciones.${index}.estado`]}
+                        >
                         <TextInput
                           value={direccion.estado}
                           onChange={(e) => handleDireccionInput(index, "estado", e.target.value)}
+                          error={errorsTyped[`direcciones.${index}.estado`]}
                         />
                       </FieldGroup>
 
-                      <FieldGroup label="Ubicación">
+                      <FieldGroup
+                        label="Ubicación"
+                        error={errorsTyped[`direcciones.${index}.ubicacion`]}
+                        >
                         <TextInput
                           value={direccion.ubicacion}
                           onChange={(e) => handleDireccionInput(index, "ubicacion", e.target.value)}
+                          error={errorsTyped[`direcciones.${index}.ubicacion`]}
                         />
                       </FieldGroup>
                     </div>

@@ -13,10 +13,10 @@ export interface CorreoElectronico extends AllTimeStamps {
 export interface Direccion extends AllTimeStamps {
   id: number
   calle: string
-  colonia: string
-  codigo_postal: string
-  ciudad: string
-  estado: string
+  colonia?: string
+  codigo_postal?: string
+  ciudad?: string
+  estado?: string
   ubicacion?: string
 }
 
@@ -33,9 +33,9 @@ export interface CorreoElectronicoForm {
 export interface DireccionForm {
   id?: number | string
   calle: string
-  colonia: string
-  codigo_postal: string
-  ciudad: string
-  estado: string
+  colonia?: string
+  codigo_postal?: string
+  ciudad?: string
+  estado?: string
   ubicacion?: string
 }

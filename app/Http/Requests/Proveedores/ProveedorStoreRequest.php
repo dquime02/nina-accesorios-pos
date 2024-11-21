@@ -16,6 +16,7 @@ class ProveedorStoreRequest extends FormRequest
 
     /**
      * Get the validation rules that apply to the request.
+     * HACE REFERENCIA AL TYPE ProveedorCreateFormProps
      *
      * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
      */
@@ -23,12 +24,27 @@ class ProveedorStoreRequest extends FormRequest
     {
         return [
             'nombre'=> ['required', 'max:100'],
+            // TELEFONOS
             'telefonos' => ['nullable', 'array'],
             'telefonos.*' => ['required', 'array'],
             'telefonos.*.telefono' => ['required', 'string', 'digits:10'],
+            // CORREOS ELECTRÓNICOS
             'correos_electronicos' => ['nullable', 'array'],
             'correos_electronicos.*' => ['required', 'array'],
             'correos_electronicos.*.correo_electronico' => ['required', 'string', 'email'],
+            // DIRECCIONES
+            'direcciones' => ['nullable', 'array'],
+            'direcciones.*' => ['required', 'array'],
+            'direcciones.*.calle' => ['required', 'string', 'max:100'],
+            'direcciones.*.colonia' => ['nullable', 'max:30'],
+            'direcciones.*.codigo_postal' => ['nullable', 'max:10'],
+            'direcciones.*.ciudad' => ['nullable', 'max:30'],
+            'direcciones.*.estado' => ['nullable', 'max:30'],
+            'direcciones.*.ubicacion' => ['nullable', 'url'],
+            // PAGINAS WEB
+            // 'paginas_web' => ['nullable', 'array'],
+            // 'paginas_web.*' => ['required', 'array'],
+            // 'paginas_web.*.link' => ['required', 'array'],
         ];
     }
 
