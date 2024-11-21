@@ -21,6 +21,10 @@ interface ProveedorCreateFormProps {
   paginas_web: PaginaWebProveedorForm[]
 }
 
+type FormErrors = {
+  [key: string]: string; // Para manejar claves dinámicas como 'telefonos.0.telefono'
+};
+
 function ProveedoresCreate() {
   const { data, setData, errors, post, processing } = useForm<ProveedorCreateFormProps>({
     nombre: '',
@@ -29,6 +33,7 @@ function ProveedoresCreate() {
     direcciones: [],
     paginas_web: [],
   })
+  const errorsTyped = errors as FormErrors;
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -132,21 +137,23 @@ function ProveedoresCreate() {
             <FieldGroup
               label="Telefonos"
               name="telefonos"
-              error={errors.telefonos}
             >
               {data.telefonos.map((telefono, index) => {
                 return (
-                  <div key={index} className="flex gap-2">
-                    <TextInput
+                  <FieldGroup
                       key={index}
-                      error={errors.telefonos}
-                      value={telefono.telefono}
-                      type="tel"
-                      onChange={(e) => handleTelefonoInput(index, e.target.value)}
-                    />
-
-                    <DangerButton type="button" onClick={() => eliminarTelefono(index)}><Trash2 /></DangerButton>
-                  </div>
+                      error={errorsTyped[`telefonos.${index}.telefono`]}
+                    >
+                      <div key={index} className="flex gap-2">
+                          <TextInput
+                            error={errorsTyped[`telefonos.${index}.telefono`]}
+                            value={telefono.telefono}
+                            type="tel"
+                            onChange={(e) => handleTelefonoInput(index, e.target.value)}
+                          />
+                          <DangerButton type="button" onClick={() => eliminarTelefono(index)}><Trash2 /></DangerButton>
+                      </div>
+                    </FieldGroup>
                 )
               })}
 

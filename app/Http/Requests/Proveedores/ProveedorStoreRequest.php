@@ -22,7 +22,10 @@ class ProveedorStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'nombre'=> ['required', 'max:100'],
+            'telefonos' => ['nullable', 'array'],
+            'telefonos.*' => ['required', 'array'],
+            'telefonos.*.telefono' => ['required', 'string', 'digits:10']
         ];
     }
 }
