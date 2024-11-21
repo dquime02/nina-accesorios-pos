@@ -141,19 +141,19 @@ function ProveedoresCreate() {
               {data.telefonos.map((telefono, index) => {
                 return (
                   <FieldGroup
-                      key={index}
-                      error={errorsTyped[`telefonos.${index}.telefono`]}
-                    >
-                      <div key={index} className="flex gap-2">
-                          <TextInput
-                            error={errorsTyped[`telefonos.${index}.telefono`]}
-                            value={telefono.telefono}
-                            type="tel"
-                            onChange={(e) => handleTelefonoInput(index, e.target.value)}
-                          />
-                          <DangerButton type="button" onClick={() => eliminarTelefono(index)}><Trash2 /></DangerButton>
-                      </div>
-                    </FieldGroup>
+                    key={index}
+                    error={errorsTyped[`telefonos.${index}.telefono`]}
+                  >
+                    <div key={index} className="flex gap-2">
+                      <TextInput
+                        error={errorsTyped[`telefonos.${index}.telefono`]}
+                        value={telefono.telefono}
+                        type="tel"
+                        onChange={(e) => handleTelefonoInput(index, e.target.value)}
+                      />
+                      <DangerButton type="button" onClick={() => eliminarTelefono(index)}><Trash2 /></DangerButton>
+                    </div>
+                  </FieldGroup>
                 )
               })}
 
