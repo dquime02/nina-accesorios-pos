@@ -42,9 +42,10 @@ class ProveedorStoreRequest extends FormRequest
             'direcciones.*.estado' => ['nullable', 'max:30'],
             'direcciones.*.ubicacion' => ['nullable', 'url'],
             // PAGINAS WEB
-            // 'paginas_web' => ['nullable', 'array'],
-            // 'paginas_web.*' => ['required', 'array'],
-            // 'paginas_web.*.link' => ['required', 'array'],
+            'paginas_web' => ['nullable', 'array'],
+            'paginas_web.*' => ['required', 'array'],
+            'paginas_web.*.url' => ['required', 'url'],
+            'paginas_web.*.descripcion' => ['nullable', 'string'],
         ];
     }
 
@@ -63,6 +64,7 @@ class ProveedorStoreRequest extends FormRequest
             'correos_electronicos.*.correo_electronico.email' => 'El campo correo electrónico debe ser un correo válido.',
             // DIRECCIONES
             // PAGINAS WEB
+            'paginas_web.*.url.required' => 'El campo url es requerido.',
         ];
     }
 }
