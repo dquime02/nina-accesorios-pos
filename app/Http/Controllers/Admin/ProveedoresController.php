@@ -29,7 +29,7 @@ class ProveedoresController extends Controller
 
     public function store(ProveedorStoreRequest $request)
     {
-        dd($request);
+        dd($request->validated());
         // $proveedor = Proveedor::create(
         //     $request->validated()
         // );

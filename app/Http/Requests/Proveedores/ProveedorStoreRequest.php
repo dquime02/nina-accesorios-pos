@@ -28,4 +28,15 @@ class ProveedorStoreRequest extends FormRequest
             'telefonos.*.telefono' => ['required', 'string', 'digits:10']
         ];
     }
+
+    public function messages()
+    {
+        return [
+            'nombre.required' => 'El campo nombre es requerido.',
+            'nombre.max' => 'El límite de carácteres para el campo nombre es de 100 carácteres.',
+            'telefonos.array' => 'Teléfonos debe ser un array.',
+            'telefonos.*.telefono.required' => 'El campo teléfono es obligatorio.',
+            'telefonos.*.telefono.digits' => 'El teléfono debe de ser un número válido de 10 carácteres.',
+        ];
+    }
 }
