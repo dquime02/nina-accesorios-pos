@@ -67,6 +67,28 @@ function ProveedoresCreate() {
     setData('correos_electronicos', correo)
   }
 
+  function handleDireccionInput(index: number, field: keyof DireccionForm, value: string) {
+    const nuevasDirecciones = [...data.direcciones]
+    nuevasDirecciones[index][field] = value
+    setData('direcciones', nuevasDirecciones)
+  }
+
+  function agregarDireccion() {
+    setData('direcciones', [...data.direcciones, {
+      calle: '',
+      colonia: '',
+      codigo_postal: '',
+      ciudad: '',
+      estado: '',
+      ubicacion: '',
+    }])
+  }
+
+  function eliminarDireccion(index: number) {
+    const direccion = data.direcciones.filter((_, i) => i !== index)
+    setData('direcciones', direccion)
+  }
+
   return (
     <main>
       <PageTitleRouter
@@ -98,7 +120,7 @@ function ProveedoresCreate() {
             >
               {data.telefonos.map((telefono, index) => {
                 return (
-                  <div className="flex gap-2">
+                  <div key={index} className="flex gap-2">
                     <TextInput
                       key={index}
                       error={errors.telefonos}
@@ -130,7 +152,7 @@ function ProveedoresCreate() {
             >
               {data.correos_electronicos.map((correo, index) => {
                 return (
-                  <div className="flex gap-2">
+                  <div key={index} className="flex gap-2">
                     <TextInput
                       key={index}
                       error={errors.correos_electronicos}
@@ -151,6 +173,75 @@ function ProveedoresCreate() {
                   type="button"
                 >
                   Agregar correo
+                </OutlineButton>
+              )}
+            </FieldGroup>
+
+            <FieldGroup
+              label="Dirección"
+              name="direcciones"
+            >
+              {data.direcciones.map((direccion, index) => {
+                return (
+                  <div key={index} className="p-4 border rounded">
+                    <div className="flex justify-end items-center mb-2">
+                      <DangerButton onClick={() => eliminarDireccion(index)}><Trash2 /></DangerButton>
+                    </div>
+
+                    <div className="grid gap-4 grid-cols-1">
+                      <FieldGroup label="Calle">
+                        <TextInput
+                          value={direccion.calle}
+                          onChange={(e) => handleDireccionInput(index, "calle", e.target.value)}
+                        />
+                      </FieldGroup>
+
+                      <FieldGroup label="Colonia">
+                        <TextInput
+                          value={direccion.colonia}
+                          onChange={(e) => handleDireccionInput(index, "colonia", e.target.value)}
+                        />
+                      </FieldGroup>
+
+                      <FieldGroup label="Código Postal">
+                        <TextInput
+                          value={direccion.codigo_postal}
+                          onChange={(e) => handleDireccionInput(index, "codigo_postal", e.target.value)}
+                        />
+                      </FieldGroup>
+
+                      <FieldGroup label="Ciudad">
+                        <TextInput
+                          value={direccion.ciudad}
+                          onChange={(e) => handleDireccionInput(index, "ciudad", e.target.value)}
+                        />
+                      </FieldGroup>
+
+                      <FieldGroup label="Estado">
+                        <TextInput
+                          value={direccion.estado}
+                          onChange={(e) => handleDireccionInput(index, "estado", e.target.value)}
+                        />
+                      </FieldGroup>
+
+                      <FieldGroup label="Ubicación">
+                        <TextInput
+                          value={direccion.ubicacion}
+                          onChange={(e) => handleDireccionInput(index, "ubicacion", e.target.value)}
+                        />
+                      </FieldGroup>
+                    </div>
+                  </div>
+                )
+              })}
+
+              {data.direcciones.length < 1 && (
+                <OutlineButton
+                  onClick={agregarDireccion}
+                  className="w-full"
+                  type="button"
+                >
+                  Agregar dirección
                 </OutlineButton>
               )}
             </FieldGroup>

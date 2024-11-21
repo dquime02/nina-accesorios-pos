@@ -21,17 +21,17 @@ export interface Direccion extends AllTimeStamps {
 }
 
 export interface TelefonoForm {
-  id?: number
+  id?: number | string
   telefono: string
 }
 
 export interface CorreoElectronicoForm {
-  id?: number
+  id?: number | string
   correo_electronico: string
 }
 
 export interface DireccionForm {
-  id?: number
+  id?: number | string
   calle: string
   colonia: string
   codigo_postal: string
