@@ -171,21 +171,26 @@ function ProveedoresCreate() {
             <FieldGroup
               label="Correos electrónicos"
               name="correos_electronicos"
-              error={errors.correos_electronicos}
             >
               {data.correos_electronicos.map((correo, index) => {
                 return (
-                  <div key={index} className="flex gap-2">
-                    <TextInput
-                      key={index}
-                      error={errors.correos_electronicos}
-                      value={correo.correo_electronico}
-                      type="email"
-                      onChange={(e) => handleCorreoInput(index, e.target.value)}
-                    />
+                  <FieldGroup
+                    key={index}
+                    error={errorsTyped[`correos_electronicos.${index}.correo_electronico`]}
+                  >
+                    <div className="flex gap-2">
+                      <TextInput
+                        key={index}
+                        error={errorsTyped[`correos_electronicos.${index}.correo_electronico`]}
+                        value={correo.correo_electronico}
+                        // type="email"
+                        onChange={(e) => handleCorreoInput(index, e.target.value)}
+                      />
 
-                    <DangerButton type="button" onClick={() => eliminarCorreo(index)}><Trash2 /></DangerButton>
-                  </div>
+                      <DangerButton type="button" onClick={() => eliminarCorreo(index)}><Trash2 /></DangerButton>
+                    </div>
+                  </FieldGroup>
+
                 )
               })}
 
