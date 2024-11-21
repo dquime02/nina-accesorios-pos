@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('paginas_web', function (Blueprint $table) {
             $table->id();
 
-            $table->string('link');
+            $table->string('url');
             $table->string('descripcion')->nullable();
 
             // FOREIGN KEYs

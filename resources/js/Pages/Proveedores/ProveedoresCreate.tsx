@@ -78,7 +78,7 @@ function ProveedoresCreate() {
 
   function agregarPagina() {
     setData('paginas_web', [...data.paginas_web, {
-      link: '',
+      url: '',
       descripcion: ''
     }])
   }
@@ -313,11 +313,11 @@ function ProveedoresCreate() {
                     </div>
 
                     <div className="grid gap-4 grid-cols-1">
-                      <FieldGroup label="Link">
+                      <FieldGroup label="Url">
                         <TextInput
                           type="url"
-                          value={pagina.link}
-                          onChange={(e) => handlePaginaInput(index, "link", e.target.value)}
+                          value={pagina.url}
+                          onChange={(e) => handlePaginaInput(index, "url", e.target.value)}
                         />
                       </FieldGroup>
 

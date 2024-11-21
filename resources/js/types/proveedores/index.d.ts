@@ -17,16 +17,15 @@ export interface ProveedorIndex {
 
 export interface PaginaWebProveedor {
   id: number
-  link: string
+  url: string
   descripcion?: string
   proveedor_id: number
 }
 
 export interface PaginaWebProveedorForm {
   id?: number | string
-  link: string
+  url: string
   descripcion?: string
-  proveedor_id?: number | string
 }
 
 export type TelefonoProveedor = Telefono
