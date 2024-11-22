@@ -10,7 +10,6 @@ import { ChevronRight } from "lucide-react";
 
 function ProveedoresIndex() {
   const { proveedores } = usePage<{ proveedores: ProveedorIndex[] }>().props
-  console.log(proveedores)
 
   const columns = useMemo<ColumnsType<ProveedorIndex>>(() => [
     {

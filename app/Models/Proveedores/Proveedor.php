@@ -27,7 +27,7 @@ class Proveedor extends Model
 
     public function paginasWeb()
     {
-        return $this->hasMany(PaginaWeb::class, 'proveedor_id');
+        return $this->hasMany(PaginaWebProveedor::class, 'proveedor_id');
     }
 
     public function telefonos()
@@ -54,7 +54,7 @@ class Proveedor extends Model
         );
     }
 
-    public function correos_electronicos()
+    public function correosElectronicos()
     {
         return $this->hasManyThrough(
             CorreoElectronico::class,

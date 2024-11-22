@@ -5,8 +5,17 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Proveedores\ProveedorStoreRequest;
 use App\Http\Resources\Proveedores\ProveedoresIndexCollection;
+use App\Models\Contactos\CorreoElectronico;
+use App\Models\Contactos\Direccion;
+use App\Models\Contactos\Telefono;
+use App\Models\Proveedores\CorreoElectronicoProveedor;
+use App\Models\Proveedores\DireccionProveedor;
+use App\Models\Proveedores\PaginaWebProveedor;
 use App\Models\Proveedores\Proveedor;
+use App\Models\Proveedores\TelefonoProveedor;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -29,17 +38,82 @@ class ProveedoresController extends Controller
 
     public function store(ProveedorStoreRequest $request)
     {
-        dd($request->validated());
-        // $proveedor = Proveedor::create(
-        //     $request->validated()
-        // );
+        try {
+            DB::beginTransaction();
+            // throw new \Exception('test');
+            $validated = $request->validated();
+            $userId = $request->user()->id;
 
-        return Redirect::route('categorias')->with('success', 'Categoría creada exitosamente.');
+            $proveedor = Proveedor::create([
+                'nombre' => $validated['nombre'],
+                'usuario_creacion_id' => $userId,
+                'usuario_modificacion_id' => $userId
+            ]);
+
+            foreach ($validated['telefonos'] as $telefono) {
+                $nuevoTelefono = Telefono::create([
+                    'numero' => $telefono['numero']
+                ]);
+
+                $telefonoProveedor = TelefonoProveedor::create([
+                    'proveedor_id' => $proveedor->id,
+                    'telefono_id' => $nuevoTelefono->id,
+                ]);
+            }
+
+            foreach ($validated['correos_electronicos'] as $correo) {
+                $nuevoCorreo = CorreoElectronico::create([
+                    'correo_electronico' => $correo['correo_electronico']
+                ]);
+
+                $correoProveedor = CorreoElectronicoProveedor::create([
+                    'proveedor_id' => $proveedor->id,
+                    'correo_electronico_id' => $nuevoCorreo->id,
+                ]);
+            }
+
+            foreach ($validated['direcciones'] as $direccion) {
+                $nuevaDireccion = Direccion::create([
+                    'calle' => $direccion['calle'],
+                    'colonia' => $direccion['colonia'],
+                    'codigo_postal' => $direccion['codigo_postal'],
+                    'ciudad' => $direccion['ciudad'],
+                    'estado' => $direccion['estado'],
+                    'ubicacion' => $direccion['ubicacion'],
+                ]);
+
+                $direccionProveedor = DireccionProveedor::create([
+                    'proveedor_id' => $proveedor->id,
+                    'direccion_id' => $nuevaDireccion->id,
+                ]);
+            }
+
+            foreach ($validated['paginas_web'] as $pagina) {
+                $nuevaPagina = PaginaWebProveedor::create([
+                    'url' => $pagina['url'],
+                    'descripcion' => $pagina['descripcion'],
+                    'proveedor_id' => $proveedor->id,
+                ]);
+            }
+
+            DB::commit();
+
+            return Redirect::route('proveedores')->with('success', 'Categoría creada exitosamente.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+
+            return Redirect::route('proveedores')->with('error', 'Ha ocurrido un error: '.$e->getMessage());
+        }
     }
 
     public function edit(Proveedor $proveedor)
     {
+        $proveedor->load('telefonos', 'correosElectronicos', 'direcciones', 'paginasWeb');
 
+        return Inertia::render('Proveedores/ProveedoresEdit', [
+            'proveedor' => $proveedor
+        ]);
     }
 
     public function update(Proveedor $proveedor, Request $request)
