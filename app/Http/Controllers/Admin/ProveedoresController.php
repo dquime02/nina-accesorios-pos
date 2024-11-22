@@ -102,7 +102,7 @@ class ProveedoresController extends Controller
             DB::rollBack();
             Log::error($e->getMessage());
 
-            return Redirect::route('proveedores')->with('error', 'Ha ocurrido un error: '.$e->getMessage());
+            return Redirect::back()->with('error', 'Ha ocurrido un error: '.$e->getMessage());
         }
     }
 
@@ -117,7 +117,8 @@ class ProveedoresController extends Controller
 
     public function update(Proveedor $proveedor, Request $request)
     {
-
+        dd($request);
+        return Redirect::back()->with('success', 'Listo.');
     }
 
     public function destroy(Proveedor $proveedor)

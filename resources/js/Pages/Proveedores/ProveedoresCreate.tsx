@@ -39,8 +39,10 @@ function ProveedoresCreate() {
   }
 
   function eliminarTelefono(index: number) {
-    const telefonos = data.telefonos.filter((_, i) => i !== index)
-    setData('telefonos', telefonos)
+    if (confirm('¿Desea eliminar este teléfono?')) {
+      const telefonos = data.telefonos.filter((_, i) => i !== index)
+      setData('telefonos', telefonos)
+    }
   }
 
   function handleCorreoInput(index: number, value: string) {
@@ -54,8 +56,10 @@ function ProveedoresCreate() {
   }
 
   function eliminarCorreo(index: number) {
-    const correo = data.correos_electronicos.filter((_, i) => i !== index)
-    setData('correos_electronicos', correo)
+    if (confirm('Desea eliminar este correo electrónico?')) {
+      const correo = data.correos_electronicos.filter((_, i) => i !== index)
+      setData('correos_electronicos', correo)
+    }
   }
 
   function handlePaginaInput(index: number, field: keyof PaginaWebProveedorForm, value: string) {
@@ -72,8 +76,10 @@ function ProveedoresCreate() {
   }
 
   function eliminarPagina(index: number) {
-    const paginas = data.paginas_web.filter((_, i) => i !== index)
-    setData('paginas_web', paginas)
+    if (confirm('¿Desea eliminar esta página web?')) {
+      const paginas = data.paginas_web.filter((_, i) => i !== index)
+      setData('paginas_web', paginas)
+    }
   }
 
   function handleDireccionInput(index: number, field: keyof DireccionForm, value: string) {
@@ -94,8 +100,10 @@ function ProveedoresCreate() {
   }
 
   function eliminarDireccion(index: number) {
-    const direccion = data.direcciones.filter((_, i) => i !== index)
-    setData('direcciones', direccion)
+    if (confirm('¿Desea eliminar esta dirección?')) {
+      const direccion = data.direcciones.filter((_, i) => i !== index)
+      setData('direcciones', direccion)
+    }
   }
 
   return (
