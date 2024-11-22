@@ -34,6 +34,7 @@ function ProveedoresCreate() {
     paginas_web: [],
   })
   const errorsTyped = errors as FormErrors;
+  console.log(errorsTyped)
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -313,18 +314,26 @@ function ProveedoresCreate() {
                     </div>
 
                     <div className="grid gap-4 grid-cols-1">
-                      <FieldGroup label="Url">
+                      <FieldGroup
+                        label="Url"
+                        error={errorsTyped[`paginas_web.${index}.url`]}
+                      >
                         <TextInput
                           type="url"
                           value={pagina.url}
                           onChange={(e) => handlePaginaInput(index, "url", e.target.value)}
+                          error={errorsTyped[`paginas_web.${index}.url`]}
                         />
                       </FieldGroup>
 
-                      <FieldGroup label="Descripción">
+                      <FieldGroup
+                        label="Descripción"
+                        error={errorsTyped[`paginas_web.${index}.descripcion`]}
+                      >
                         <TextInput
                           value={pagina.descripcion}
                           onChange={(e) => handlePaginaInput(index, "descripcion", e.target.value)}
+                          error={errorsTyped[`paginas_web.${index}.descripcion`]}
                         />
                       </FieldGroup>
                     </div>
