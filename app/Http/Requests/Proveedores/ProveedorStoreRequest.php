@@ -27,7 +27,7 @@ class ProveedorStoreRequest extends FormRequest
             // TELEFONOS
             'telefonos' => ['nullable', 'array'],
             'telefonos.*' => ['required', 'array'],
-            'telefonos.*.telefono' => ['required', 'string', 'digits:10'],
+            'telefonos.*.numero' => ['required', 'string', 'digits:10'],
             // CORREOS ELECTRÓNICOS
             'correos_electronicos' => ['nullable', 'array'],
             'correos_electronicos.*' => ['required', 'array'],
@@ -56,8 +56,8 @@ class ProveedorStoreRequest extends FormRequest
             'nombre.max' => 'El límite para el campo nombre es de 100 carácteres.',
             // TELEFONOS
             'telefonos.array' => 'Teléfonos debe ser un array.',
-            'telefonos.*.telefono.required' => 'El campo teléfono es requerido.',
-            'telefonos.*.telefono.digits' => 'El teléfono debe de ser un número válido de 10 carácteres.',
+            'telefonos.*.numero.required' => 'El campo número es requerido.',
+            'telefonos.*.numero.digits' => 'El número debe de ser un número válido de 10 carácteres.',
             // CORREOS ELECTRONICOS
             'correos_electronicos.array' => 'Correos electrónicos debe ser un array.',
             'correos_electronicos.*.correo_electronico.required' => 'El campo correo electrónico es requerido.',

@@ -43,12 +43,12 @@ function ProveedoresCreate() {
 
   function handleTelefonoInput(index: number, value: string) {
     const telefonosNuevos = [...data.telefonos]
-    telefonosNuevos[index] = { telefono: value }
+    telefonosNuevos[index] = { numero: value }
     setData('telefonos', telefonosNuevos)
   }
 
   function agregarTelefono() {
-    setData('telefonos', [...data.telefonos, { telefono: '' }])
+    setData('telefonos', [...data.telefonos, { numero: '' }])
   }
 
   function eliminarTelefono(index: number) {
@@ -144,12 +144,12 @@ function ProveedoresCreate() {
                 return (
                   <FieldGroup
                     key={index}
-                    error={errorsTyped[`telefonos.${index}.telefono`]}
+                    error={errorsTyped[`telefonos.${index}.numero`]}
                   >
                     <div key={index} className="flex gap-2">
                       <TextInput
-                        error={errorsTyped[`telefonos.${index}.telefono`]}
-                        value={telefono.telefono}
+                        error={errorsTyped[`telefonos.${index}.numero`]}
+                        value={telefono.numero}
                         type="tel"
                         onChange={(e) => handleTelefonoInput(index, e.target.value)}
                         required

@@ -2,7 +2,7 @@ import { AllTimeStamps } from "@/types"
 
 export interface Telefono extends AllTimeStamps {
   id: number
-  telefono: string
+  numero: string
 }
 
 export interface CorreoElectronico extends AllTimeStamps {
@@ -22,7 +22,7 @@ export interface Direccion extends AllTimeStamps {
 
 export interface TelefonoForm {
   id?: number | string
-  telefono: string
+  numero: string
 }
 
 export interface CorreoElectronicoForm {
