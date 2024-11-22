@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Proveedores\ProveedorStoreRequest;
+use App\Http\Requests\Proveedores\ProveedorUpdateRequest;
 use App\Http\Resources\Proveedores\ProveedoresIndexCollection;
 use App\Models\Contactos\CorreoElectronico;
 use App\Models\Contactos\Direccion;
@@ -115,10 +116,24 @@ class ProveedoresController extends Controller
         ]);
     }
 
-    public function update(Proveedor $proveedor, Request $request)
+    public function update(Proveedor $proveedor, ProveedorUpdateRequest $request)
     {
-        dd($request);
-        return Redirect::back()->with('success', 'Listo.');
+        try {
+            dd($request->validated());
+
+            DB::beginTransaction();
+            $validated = $request->validated();
+            $userId = $request->user()->id;
+
+            DB::commit();
+
+            return Redirect::route('proveedores')->with('success', 'El proveedor se ha editado correctamente.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+
+            return Redirect::back()->with('error', 'Ha ocurrido un error: '.$e->getMessage());
+        }
     }
 
     public function destroy(Proveedor $proveedor)
