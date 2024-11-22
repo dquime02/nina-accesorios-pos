@@ -40,7 +40,6 @@ class ProveedoresController extends Controller
     {
         try {
             DB::beginTransaction();
-            // throw new \Exception('test');
             $validated = $request->validated();
             $userId = $request->user()->id;
 

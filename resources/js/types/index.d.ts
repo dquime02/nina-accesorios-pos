@@ -25,6 +25,11 @@ export interface Estatus {
   nombre: string
 }
 
+// Para manejar claves dinámicas como 'telefonos.0.telefono'
+type FormErrors = {
+  [key: string]: string;
+};
+
 export interface TimeStamps {
   created_at: Date
   updated_at: Date

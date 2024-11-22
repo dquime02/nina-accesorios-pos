@@ -9,24 +9,12 @@ import FieldGroup from "@/Components/Form/FieldGroup";
 import TextInput from "@/Components/Form/TextInput";
 import PageTitleRouter from "@/Components/Title/PageTitleRouter";
 import MainLayout from "@/Layouts/MainLayout";
-import { CorreoElectronicoForm, DireccionForm, TelefonoForm } from "@/types/contactos";
-import { PaginaWebProveedorForm } from "@/types/proveedores";
-
-
-interface ProveedorCreateFormProps {
-  nombre: string
-  telefonos: TelefonoForm[]
-  correos_electronicos: CorreoElectronicoForm[]
-  direcciones: DireccionForm[]
-  paginas_web: PaginaWebProveedorForm[]
-}
-
-type FormErrors = {
-  [key: string]: string; // Para manejar claves dinámicas como 'telefonos.0.telefono'
-};
+import { DireccionForm } from "@/types/contactos";
+import { PaginaWebProveedorForm, ProveedorFormProps } from "@/types/proveedores";
+import { FormErrors } from "@/types";
 
 function ProveedoresCreate() {
-  const { data, setData, errors, post, processing } = useForm<ProveedorCreateFormProps>({
+  const { data, setData, errors, post, processing } = useForm<ProveedorFormProps>({
     nombre: '',
     telefonos: [],
     correos_electronicos: [],
@@ -34,7 +22,6 @@ function ProveedoresCreate() {
     paginas_web: [],
   })
   const errorsTyped = errors as FormErrors;
-  console.log(errorsTyped)
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
