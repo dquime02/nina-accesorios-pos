@@ -1,58 +1,56 @@
 import { Link, usePage } from '@inertiajs/react';
+
 import MainLayout from '@/Layouts/MainLayout';
-import Pagination from '@/Components/Pagination/Pagination';
-import { Cliente, PaginatedData } from '@/types';
-import Table from '@/Components/Table/Table';
-import { Trash2 } from 'lucide-react';
+import { ClienteIndex } from '@/types/clientes';
 import PageTitle from '@/Components/Title/PageTitle';
+import TableSearch from '@/Components/Table/TableSearch';
+import { ColumnsType } from 'antd/es/table';
+import { useMemo } from 'react';
+import { ChevronRight } from 'lucide-react';
 
 function ClientesIndex() {
-  const { clientes } = usePage<{
-    clientes: PaginatedData<Cliente>;
-  }>().props;
+  const { clientes } = usePage<{ clientes: ClienteIndex[] }>().props;
 
-  const {
-    data,
-    meta: { links }
-  } = clientes;
+  const columns = useMemo<ColumnsType<ClienteIndex>>(() => [
+    {
+      title: 'Nombre',
+      dataIndex: 'nombre'
+    },
+    {
+      dataIndex: 'id',
+      key: 'acciones',
+      render: (row) => (<div className="flex justify-end pr-8"><ChevronRight /></div>)
+    }
+  ], [])
+
+  const filterFunction = (query: string): ClienteIndex[] => (
+    clientes.filter(cliente =>
+      cliente.nombre.toLocaleLowerCase().includes(query)
+    )
+  )
 
   return (
-    <div>
-      <PageTitle>Clientes</PageTitle>
-      <div className="flex items-center justify-between mb-6">
-        {/* TODO: POR PONER ALGO */}
-        <div></div>
+    <main>
+      <section className="bg-white border rounded">
+        <div className="flex p-5 justify-between items-center">
+            <PageTitle className="mb-0">Clientes</PageTitle>
 
-        <Link
-          className="btn-indigo focus:outline-none"
-          href={route('clientes.create')}
-        >
-          <span>Crear</span>
-          <span className="hidden md:inline"> cliente</span>
-        </Link>
-      </div>
-      <Table
-        columns={[
-          {
-            label: 'Nombre',
-            name: 'nombre',
-            renderCell: row => (
-              <>
-                {row.nombre}
-                {row.deleted_at && (
-                  <Trash2 size={16} className="ml-2 text-gray-400" />
-                )}
-              </>
-            )
-          },
-          { label: 'Teléfono', name: 'telefono' },
-          { label: 'Correo electrónico', name: 'correo_electronico', colSpan: 2 }
-        ]}
-        rows={data}
-        getRowDetailsUrl={row => route('clientes.edit', row.id)}
-      />
-      <Pagination links={links} />
-    </div>
+            <Link
+              href={route('clientes')}
+              className="btn-indigo focus:outline-none inline-block"
+            >
+              Crear cliente
+            </Link>
+          </div>
+
+          <TableSearch<ClienteIndex>
+            data={clientes}
+            columns={columns}
+            detailsRoute={(record: ClienteIndex) => route('clientes')}
+            filterFunction={filterFunction}
+          />
+      </section>
+    </main>
   );
 }
 

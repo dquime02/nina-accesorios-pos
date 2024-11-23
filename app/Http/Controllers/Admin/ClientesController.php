@@ -19,11 +19,7 @@ class ClientesController extends Controller
     public function index(): Response
     {
         return Inertia::render('Clientes/ClientesIndex', [
-            'clientes' => new ClienteCollection(
-                Cliente::orderBy('nombre')
-                    ->paginate()
-                    ->appends(Request::all())
-            ),
+            'clientes' => Cliente::all(),
         ]);
     }
 
