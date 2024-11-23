@@ -1,4 +1,4 @@
-import { useForm, usePage } from "@inertiajs/react";
+import { router, useForm, usePage } from "@inertiajs/react";
 import { Trash2 } from "lucide-react";
 
 import MainLayout from "@/Layouts/MainLayout";
@@ -12,6 +12,7 @@ import { FormErrors } from "@/types";
 import { DireccionForm } from "@/types/contactos";
 import TextInput from "@/Components/Form/TextInput";
 import DangerButton from "@/Components/Button/DangerButton";
+import DeleteButton from "@/Components/Button/DeleteButton";
 
 function ProveedoresEdit() {
   const { proveedor } = usePage<{ proveedor: Proveedor }>().props
@@ -28,6 +29,12 @@ function ProveedoresEdit() {
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     put(route('proveedores.update', proveedor.id));
+  }
+
+  function destroy() {
+    if (confirm('¿Está seguro que desea elmininar este proveedor?')) {
+      router.delete(route('proveedores.destroy', proveedor.id));
+    }
   }
 
   function handleTelefonoInput(index: number, value: string) {
@@ -353,10 +360,13 @@ function ProveedoresEdit() {
           </div>
 
           <div className="flex items-center justify-end px-8 py-4 bg-gray-100 border-t border-gray-200">
+            {!proveedor.deleted_at && (
+                <DeleteButton onDelete={destroy}>Eliminar proveedor</DeleteButton>
+            )}
             <LoadingButton
               loading={processing}
               type="submit"
-              className="btn-indigo"
+              className="ml-auto btn-indigo"
             >
               Guardar Cambios
             </LoadingButton>

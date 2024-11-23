@@ -31,7 +31,7 @@ function CategoriasEdit() {
   }
 
   function destroy() {
-    if (confirm('¿Está seguro que desea elmininar este usuario?')) {
+    if (confirm('¿Está seguro que desea elmininar esta categoría?')) {
       router.delete(route('categorias.destroy', categoria.id));
     }
   }
@@ -102,7 +102,7 @@ function CategoriasEdit() {
 
           <div className="flex items-center px-8 py-4 bg-gray-100 border-t border-gray-200">
             {!categoria.deleted_at && (
-                <DeleteButton onDelete={destroy}>Eliminar usuario</DeleteButton>
+                <DeleteButton onDelete={destroy}>Eliminar categoría</DeleteButton>
             )}
             <LoadingButton
               loading={processing}

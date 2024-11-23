@@ -239,7 +239,6 @@ class ProveedoresController extends Controller
                 }
 
                 if ($pagina['id'] != 0) {
-                    // dd($pagina['id']);
                     $paginaModificacion = PaginaWebProveedor::find($pagina['id']);
                     $paginaModificacion->update([
                         'url' => $pagina['url'],
@@ -261,9 +260,16 @@ class ProveedoresController extends Controller
 
     public function destroy(Proveedor $proveedor)
     {
-        $proveedor->delete();
+        try {
+            $proveedor->delete();
 
-        return Redirect::route('categorias')->with('success', 'Proveedor eliminado correctamente.');
+            return Redirect::route('proveedores')->with('success', 'Proveedor eliminado correctamente.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+
+            return Redirect::back()->with('error', 'Ha ocurrido un error: '.$e->getMessage());
+        }
     }
 
     public function restore(Proveedor $proveedor)
