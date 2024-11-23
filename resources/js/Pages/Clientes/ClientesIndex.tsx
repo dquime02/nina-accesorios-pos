@@ -46,7 +46,7 @@ function ClientesIndex() {
           <TableSearch<ClienteIndex>
             data={clientes}
             columns={columns}
-            detailsRoute={(record: ClienteIndex) => route('clientes')}
+            detailsRoute={(record: ClienteIndex) => route('clientes.edit', record.id)}
             filterFunction={filterFunction}
           />
       </section>
