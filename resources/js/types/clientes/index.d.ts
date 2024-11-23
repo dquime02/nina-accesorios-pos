@@ -10,8 +10,9 @@ export interface Cliente extends AllTimeStamps {
 }
 
 export interface ClienteIndex {
-  id: number;
-  nombre: string;
+  id: number
+  nombre: string
+  nombre_completo: string
 }
 
 export type TelefonoCliente = Telefono

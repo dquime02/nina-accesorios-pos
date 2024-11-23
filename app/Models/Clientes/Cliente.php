@@ -20,6 +20,11 @@ class Cliente extends Model
     protected $table = 'clientes';
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
+    public function getNombreCompletoAttribute()
+    {
+        return $this->nombre.' '.$this->apellido_paterno.' '.$this->apellido_materno;
+    }
+
     // RELACIONES
     public function ventas()
     {

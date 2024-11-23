@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+import { ChevronRight } from 'lucide-react';
 import { Link, usePage } from '@inertiajs/react';
 
 import MainLayout from '@/Layouts/MainLayout';
@@ -5,8 +7,6 @@ import { ClienteIndex } from '@/types/clientes';
 import PageTitle from '@/Components/Title/PageTitle';
 import TableSearch from '@/Components/Table/TableSearch';
 import { ColumnsType } from 'antd/es/table';
-import { useMemo } from 'react';
-import { ChevronRight } from 'lucide-react';
 
 function ClientesIndex() {
   const { clientes } = usePage<{ clientes: ClienteIndex[] }>().props;
@@ -14,7 +14,7 @@ function ClientesIndex() {
   const columns = useMemo<ColumnsType<ClienteIndex>>(() => [
     {
       title: 'Nombre',
-      dataIndex: 'nombre'
+      dataIndex: 'nombre_completo'
     },
     {
       dataIndex: 'id',

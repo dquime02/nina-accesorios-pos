@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ClientesStoreRequest;
 use App\Http\Requests\ClientesUpdateRequest;
-use App\Http\Resources\ClienteCollection;
-use App\Http\Resources\ClienteResource;
+use App\Http\Resources\Clientes\ClienteIndexCollection;
+use App\Http\Resources\Clientes\ClienteResource;
 use App\Models\Clientes\Cliente;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Redirect;
@@ -18,8 +18,10 @@ class ClientesController extends Controller
 {
     public function index(): Response
     {
+        $clientes = Cliente::all();
+
         return Inertia::render('Clientes/ClientesIndex', [
-            'clientes' => Cliente::all(),
+            'clientes' => new ClienteIndexCollection($clientes),
         ]);
     }
 
