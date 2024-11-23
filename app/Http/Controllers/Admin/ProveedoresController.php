@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Proveedores\ProveedorStoreRequest;
 use App\Http\Requests\Proveedores\ProveedorUpdateRequest;
 use App\Http\Resources\Proveedores\ProveedoresIndexCollection;
+use App\Http\Resources\Proveedores\ProveedorResource;
 use App\Models\Contactos\CorreoElectronico;
 use App\Models\Contactos\Direccion;
 use App\Models\Contactos\Telefono;
@@ -111,7 +112,7 @@ class ProveedoresController extends Controller
         $proveedor->load('telefonos', 'correosElectronicos', 'direcciones', 'paginasWeb');
 
         return Inertia::render('Proveedores/ProveedoresEdit', [
-            'proveedor' => $proveedor
+            'proveedor' => new ProveedorResource($proveedor)
         ]);
     }
 

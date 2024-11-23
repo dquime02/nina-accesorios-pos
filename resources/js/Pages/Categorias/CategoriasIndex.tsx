@@ -10,7 +10,6 @@ import TableSearch from "@/Components/Table/TableSearch";
 
 function CategoriasIndex() {
   const { categorias_productos } = usePage<{ categorias_productos: CategoriaProductoIndex[] }>().props;
-  console.log(categorias_productos)
 
   const columns = useMemo<ColumnsType<CategoriaProductoIndex>>(() => [
     {
