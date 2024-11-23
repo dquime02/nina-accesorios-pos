@@ -47,7 +47,6 @@ class ProveedoresController extends Controller
             $proveedor = Proveedor::create([
                 'nombre' => $validated['nombre'],
                 'usuario_creacion_id' => $userId,
-                'usuario_modificacion_id' => $userId
             ]);
 
             foreach ($validated['telefonos'] as $telefono) {
@@ -119,11 +118,135 @@ class ProveedoresController extends Controller
     public function update(Proveedor $proveedor, ProveedorUpdateRequest $request)
     {
         try {
-            dd($request->validated());
+            // dd($request->validated());
 
             DB::beginTransaction();
             $validated = $request->validated();
             $userId = $request->user()->id;
+
+            $proveedor->nombre = $validated['nombre'];
+            $proveedor->usuario_modificacion_id = $userId;
+            $proveedor->save();
+
+            // ELIMINAR TELÉFONOS
+            $telefonosActuales = $proveedor->telefonos->pluck('id')->toArray();
+            $idsTelefonosRequest = collect($validated['telefonos'])->pluck('id')->toArray();
+            $idsAEliminar = array_diff($telefonosActuales, $idsTelefonosRequest);
+            Telefono::whereIn('id', $idsAEliminar)->delete();
+            TelefonoProveedor::whereIn('telefono_id', $idsAEliminar)->delete();
+
+            // CREAR, MODIFICAR TELÉFONOS
+            foreach ($validated['telefonos'] as $telefono) {
+                if ($telefono['id'] == 0) {
+                    $nuevoTelefono = Telefono::create([
+                        'numero' => $telefono['numero']
+                    ]);
+
+                    $telefonoProveedor = TelefonoProveedor::create([
+                        'proveedor_id' => $proveedor->id,
+                        'telefono_id' => $nuevoTelefono->id,
+                    ]);
+                }
+
+                if ($telefono['id'] != 0) {
+                    $telefonoModificacion = Telefono::find($telefono['id']);
+                    $telefonoModificacion->update([
+                        'numero' => $telefono['numero']
+                    ]);
+                }
+            }
+
+            // ELIMINAR CORREOS
+            $correosActuales = $proveedor->correosElectronicos->pluck('id')->toArray();
+            $idsCorreosRequest = collect($validated['correos_electronicos'])->pluck('id')->toArray();
+            $idsAEliminar = array_diff($correosActuales, $idsCorreosRequest);
+            CorreoElectronico::whereIn('id', $idsAEliminar)->delete();
+            CorreoElectronicoProveedor::whereIn('correo_electronico_id', $idsAEliminar)->delete();
+
+            // CREAR, MODIFICAR CORREOS
+            foreach ($validated['correos_electronicos'] as $correo) {
+                if ($correo['id'] == 0) {
+                    $nuevoCorreo = CorreoElectronico::create([
+                        'correo_electronico' => $correo['correo_electronico']
+                    ]);
+
+                    $correoProveedor = CorreoElectronicoProveedor::create([
+                        'proveedor_id' => $proveedor->id,
+                        'correo_electronico_id' => $nuevoCorreo->id,
+                    ]);
+                }
+
+                if ($correo['id'] != 0) {
+                    $correoModificacion = CorreoElectronico::find($correo['id']);
+                    $correoModificacion->update([
+                        'correo_electronico' => $correo['correo_electronico']
+                    ]);
+                }
+            }
+
+            // ELIMINAR DIRECCIONES
+            $direccionesActuales = $proveedor->direcciones->pluck('id')->toArray();
+            $idsDireccionesRequest = collect($validated['direcciones'])->pluck('id')->toArray();
+            $idsAEliminar = array_diff($direccionesActuales, $idsDireccionesRequest);
+            Direccion::whereIn('id', $idsAEliminar)->delete();
+            DireccionProveedor::whereIn('direccion_id', $idsAEliminar)->delete();
+
+            // CREAR, MODIFICAR DIRECCIONES
+            foreach ($validated['direcciones'] as $direccion) {
+                if ($direccion['id'] == 0) {
+                    $nuevaDireccion = Direccion::create([
+                        'calle' => $direccion['calle'],
+                        'colonia' => $direccion['colonia'],
+                        'codigo_postal' => $direccion['codigo_postal'],
+                        'ciudad' => $direccion['ciudad'],
+                        'estado' => $direccion['estado'],
+                        'ubicacion' => $direccion['ubicacion'],
+                    ]);
+
+                    $direccionProveedor = DireccionProveedor::create([
+                        'proveedor_id' => $proveedor->id,
+                        'direccion_id' => $nuevaDireccion->id,
+                    ]);
+                }
+
+                if ($direccion['id'] != 0) {
+                    $direccionModificacion = Direccion::find($direccion['id']);
+                    $direccionModificacion->update([
+                        'calle' => $direccion['calle'],
+                        'colonia' => $direccion['colonia'],
+                        'codigo_postal' => $direccion['codigo_postal'],
+                        'ciudad' => $direccion['ciudad'],
+                        'estado' => $direccion['estado'],
+                        'ubicacion' => $direccion['ubicacion'],
+                    ]);
+                }
+            }
+
+            // ELIMINAR PAGINAS
+            $paginasActuales = $proveedor->paginasWeb->pluck('id')->toArray();
+            $idsPaginasRequest = collect($validated['paginas_web'])->pluck('id')->toArray();
+            $idsAEliminar = array_diff($paginasActuales, $idsPaginasRequest);
+            PaginaWebProveedor::whereIn('id', $idsAEliminar)->delete();
+
+            // CREAR, MODIFICAR PAGINAS
+            foreach ($validated['paginas_web'] as $pagina) {
+                if ($pagina['id'] == 0) {
+                    $nuevaPagina = PaginaWebProveedor::create([
+                        'url' => $pagina['url'],
+                        'descripcion' => $pagina['descripcion'],
+                        'proveedor_id' => $proveedor->id,
+                    ]);
+                }
+
+                if ($pagina['id'] != 0) {
+                    // dd($pagina['id']);
+                    $paginaModificacion = PaginaWebProveedor::find($pagina['id']);
+                    $paginaModificacion->update([
+                        'url' => $pagina['url'],
+                        'descripcion' => $pagina['descripcion'],
+                    ]);
+                }
+            }
 
             DB::commit();
 
