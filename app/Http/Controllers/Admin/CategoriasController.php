@@ -45,7 +45,7 @@ class CategoriasController extends Controller
 
     public function edit(CategoriaProducto $categoria)
     {
-        $categorias_productos = CategoriaProducto::all();
+        $categorias_productos = CategoriaProducto::where('id', '!=', $categoria->id)->get();
 
         return Inertia::render('Categorias/CategoriasEdit', [
             'categoria' => new CategoriaProductoResource($categoria),
