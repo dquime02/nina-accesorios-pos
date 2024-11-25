@@ -26,6 +26,19 @@ export interface ProductoIndex {
   categoria: string
 }
 
+export interface ProductoForm {
+  id?: number | string
+  nombre: string
+  costo: number | string
+  precio: number | string
+  stock: number | string
+  descripcion: string
+  sku: string
+  estatus_id: number | string
+  categoria_id: number | string
+  proveedor_id: number | string
+}
+
 export interface CategoriaProducto extends AllTimeStamps {
   id: number
   nombre: string

@@ -6,8 +6,9 @@ import Container from "@/Components/Container/Container";
 import FieldGroup from "@/Components/Form/FieldGroup";
 import TextInput from "@/Components/Form/TextInput";
 import LoadingButton from "@/Components/Button/LoadingButton";
-import { CategoriaProductoIndex, EstatusProducto } from "@/types/productos";
+import { CategoriasLista, EstatusProducto, ProductoForm } from "@/types/productos";
 import { ProveedorIndex } from "@/types/proveedores";
+import SelectInput from "@/Components/Form/SelectInput";
 
 function ProductosCreate() {
   const {
@@ -16,18 +17,19 @@ function ProductosCreate() {
     proveedores
   } = usePage<{
     estatus_productos: EstatusProducto[]
-    categorias_productos: CategoriaProductoIndex[]
+    categorias_productos: CategoriasLista[]
     proveedores: ProveedorIndex[]
   }>().props
-  console.log(estatus_productos)
   const opcionesEstatus = estatus_productos.map(estatus => ({ value: estatus.id, label: estatus.nombre }))
+  const opcionesCategorias = categorias_productos.map(categoria => ({ value: categoria.id, label: categoria.nombre_completo }))
+  const opcionesProveedores = proveedores.map(proveedor => ({ value: proveedor.id, label: proveedor.nombre }))
 
-  const { data, setData, errors, post, processing } = useForm({
+  const { data, setData, errors, post, processing } = useForm<ProductoForm>({
     nombre: '',
     costo: '',
     precio: '',
-    stock: '',
     descripcion: '',
+    stock: 0,
     sku: '',
     estatus_id: '',
     categoria_id: '',
@@ -50,7 +52,11 @@ function ProductosCreate() {
       <Container>
         <form onSubmit={handleSubmit}>
           <div className="grid gap-8 p-8 lg:grid-cols-1">
-            <FieldGroup label="Nombre" name="nombre" error={errors.nombre}>
+            <FieldGroup
+              label="Nombre"
+              name="nombre"
+              error={errors.nombre}
+            >
               <TextInput
                 name="nombre"
                 error={errors.nombre}
@@ -59,39 +65,109 @@ function ProductosCreate() {
               />
             </FieldGroup>
 
-            <FieldGroup label="Nombre" name="nombre" error={errors.nombre}>
+            <div className="grid gap-8 grid-cols-2">
+              <FieldGroup
+                label="Costo"
+                name="costo"
+                error={errors.costo}
+              >
+                <TextInput
+                  name="costo"
+                  error={errors.costo}
+                  value={data.costo}
+                  onChange={e => setData('costo', e.target.value)}
+                  type="number"
+                />
+              </FieldGroup>
+
+              <FieldGroup
+                label="Precio"
+                name="precio"
+                error={errors.precio}
+              >
+                <TextInput
+                  name="precio"
+                  error={errors.precio}
+                  value={data.precio}
+                  onChange={e => setData('precio', e.target.value)}
+                  type="number"
+                />
+              </FieldGroup>
+            </div>
+
+            <FieldGroup
+              label="Descripción"
+              name="descripcion"
+              error={errors.descripcion}
+            >
               <TextInput
-                name="nombre"
-                error={errors.nombre}
-                value={data.nombre}
-                onChange={e => setData('nombre', e.target.value)}
+                name="descripcion"
+                error={errors.descripcion}
+                value={data.descripcion}
+                onChange={e => setData('descripcion', e.target.value)}
               />
             </FieldGroup>
 
-            <FieldGroup label="Nombre" name="nombre" error={errors.nombre}>
+            <FieldGroup
+              label="Stock"
+              name="stock"
+              error={errors.stock}
+            >
               <TextInput
-                name="nombre"
-                error={errors.nombre}
-                value={data.nombre}
-                onChange={e => setData('nombre', e.target.value)}
+                name="stock"
+                error={errors.stock}
+                value={data.stock}
+                onChange={e => setData('stock', e.target.value)}
+                type="number"
               />
             </FieldGroup>
 
-            <FieldGroup label="Nombre" name="nombre" error={errors.nombre}>
+            <FieldGroup
+              label="SKU"
+              name="sku"
+              error={errors.sku}
+            >
               <TextInput
-                name="nombre"
-                error={errors.nombre}
-                value={data.nombre}
-                onChange={e => setData('nombre', e.target.value)}
+                name="sku"
+                error={errors.sku}
+                value={data.sku}
+                onChange={e => setData('sku', e.target.value)}
               />
             </FieldGroup>
 
-            <FieldGroup label="Nombre" name="nombre" error={errors.nombre}>
-              <TextInput
-                name="nombre"
-                error={errors.nombre}
-                value={data.nombre}
-                onChange={e => setData('nombre', e.target.value)}
+            <FieldGroup label="Categoría" name="categoria">
+              <SelectInput
+                name="categoria"
+                value={data.categoria_id}
+                onChange={e => setData('categoria_id', e.target.value)}
+                options={[
+                  { value: '', label: '--' },
+                  ...opcionesCategorias
+                ]}
+              />
+            </FieldGroup>
+
+            <FieldGroup label="Estatus" name="estatus">
+              <SelectInput
+                name="estatus"
+                value={data.estatus_id}
+                onChange={e => setData('estatus_id', e.target.value)}
+                options={[
+                  { value: '', label: '--' },
+                  ...opcionesEstatus
+                ]}
+              />
+            </FieldGroup>
+
+            <FieldGroup label="Proveedor" name="proveedor">
+              <SelectInput
+                name="proveedor"
+                value={data.proveedor_id}
+                onChange={e => setData('proveedor_id', e.target.value)}
+                options={[
+                  { value: '', label: '--' },
+                  ...opcionesProveedores
+                ]}
               />
             </FieldGroup>
           </div>
