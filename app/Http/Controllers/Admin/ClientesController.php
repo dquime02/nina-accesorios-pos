@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Clientes\ClientesStoreRequest;
-use App\Http\Requests\ClientesUpdateRequest;
+use App\Http\Requests\Clientes\ClientesUpdateRequest;
 use App\Http\Resources\Clientes\ClienteIndexCollection;
 use App\Http\Resources\Clientes\ClienteResource;
 use App\Models\Clientes\Cliente;
@@ -123,11 +123,121 @@ class ClientesController extends Controller
      */
     public function update(Cliente $cliente, ClientesUpdateRequest $request) : RedirectResponse
     {
-        $cliente->update(
-            $request->validated()
-        );
+        try {
+            DB::beginTransaction();
+            $validated = $request->validated();
+            $userId = $request->user()->id;
 
-        return Redirect::back()->with('success', 'El cliente se ha actualizado correctamente.');
+            $cliente->update([
+                'nombre' => $validated['nombre'],
+                'apellido_paterno' => $validated['apellido_paterno'],
+                'apellido_materno' => $validated['apellido_materno'],
+                'usuario_modificacion_id' => $userId,
+            ]);
+
+            // ELIMINAR TELÉFONOS
+            $telefonosActuales = $cliente->telefonos->pluck('id')->toArray();
+            $idsTelefonosRequest = collect($validated['telefonos'])->pluck('id')->toArray();
+            $idsAEliminar = array_diff($telefonosActuales, $idsTelefonosRequest);
+            Telefono::whereIn('id', $idsAEliminar)->delete();
+            TelefonoCliente::whereIn('telefono_id', $idsAEliminar)->delete();
+
+            // CREAR, MODIFICAR TELÉFONOS
+            foreach ($validated['telefonos'] as $telefono) {
+                if ($telefono['id'] == 0) {
+                    $nuevoTelefono = Telefono::create([
+                        'numero' => $telefono['numero']
+                    ]);
+
+                    $telefonoProveedor = TelefonoCliente::create([
+                        'cliente_id' => $cliente->id,
+                        'telefono_id' => $nuevoTelefono->id,
+                    ]);
+                }
+
+                if ($telefono['id'] != 0) {
+                    $telefonoModificacion = Telefono::find($telefono['id']);
+                    $telefonoModificacion->update([
+                        'numero' => $telefono['numero']
+                    ]);
+                }
+            }
+
+            // ELIMINAR CORREOS
+            $correosActuales = $cliente->correosElectronicos->pluck('id')->toArray();
+            $idsCorreosRequest = collect($validated['correos_electronicos'])->pluck('id')->toArray();
+            $idsAEliminar = array_diff($correosActuales, $idsCorreosRequest);
+            CorreoElectronico::whereIn('id', $idsAEliminar)->delete();
+            CorreoElectronicoCliente::whereIn('correo_electronico_id', $idsAEliminar)->delete();
+
+            // CREAR, MODIFICAR CORREOS
+            foreach ($validated['correos_electronicos'] as $correo) {
+                if ($correo['id'] == 0) {
+                    $nuevoCorreo = CorreoElectronico::create([
+                        'correo_electronico' => $correo['correo_electronico']
+                    ]);
+
+                    $correoProveedor = CorreoElectronicoCliente::create([
+                        'cliente_id' => $cliente->id,
+                        'correo_electronico_id' => $nuevoCorreo->id,
+                    ]);
+                }
+
+                if ($correo['id'] != 0) {
+                    $correoModificacion = CorreoElectronico::find($correo['id']);
+                    $correoModificacion->update([
+                        'correo_electronico' => $correo['correo_electronico']
+                    ]);
+                }
+            }
+
+            // ELIMINAR DIRECCIONES
+            $direccionesActuales = $cliente->direcciones->pluck('id')->toArray();
+            $idsDireccionesRequest = collect($validated['direcciones'])->pluck('id')->toArray();
+            $idsAEliminar = array_diff($direccionesActuales, $idsDireccionesRequest);
+            Direccion::whereIn('id', $idsAEliminar)->delete();
+            DireccionCliente::whereIn('direccion_id', $idsAEliminar)->delete();
+
+            // CREAR, MODIFICAR DIRECCIONES
+            foreach ($validated['direcciones'] as $direccion) {
+                if ($direccion['id'] == 0) {
+                    $nuevaDireccion = Direccion::create([
+                        'calle' => $direccion['calle'],
+                        'colonia' => $direccion['colonia'],
+                        'codigo_postal' => $direccion['codigo_postal'],
+                        'ciudad' => $direccion['ciudad'],
+                        'estado' => $direccion['estado'],
+                        'ubicacion' => $direccion['ubicacion'],
+                    ]);
+
+                    $direccionProveedor = DireccionCliente::create([
+                        'cliente_id' => $cliente->id,
+                        'direccion_id' => $nuevaDireccion->id,
+                    ]);
+                }
+
+                if ($direccion['id'] != 0) {
+                    $direccionModificacion = Direccion::find($direccion['id']);
+                    $direccionModificacion->update([
+                        'calle' => $direccion['calle'],
+                        'colonia' => $direccion['colonia'],
+                        'codigo_postal' => $direccion['codigo_postal'],
+                        'ciudad' => $direccion['ciudad'],
+                        'estado' => $direccion['estado'],
+                        'ubicacion' => $direccion['ubicacion'],
+                    ]);
+                }
+            }
+
+            DB::commit();
+
+            return Redirect::route('clientes')->with('success', 'El cliente se ha actualizado correctamente.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+
+            return Redirect::back()->with('error', 'Ha ocurrido un error: '.$e->getMessage());
+        }
     }
 
     /**
@@ -135,9 +245,16 @@ class ClientesController extends Controller
      */
     public function destroy(Cliente $cliente) : RedirectResponse
     {
-        $cliente->delete();
+        try {
+            $cliente->delete();
 
-        return Redirect::back()->with('success', 'El cliente se ha eliminado correctamente.');
+            return Redirect::route('clientes')->with('success', 'El cliente se ha eliminado correctamente.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+
+            return Redirect::back()->with('error', 'Ha ocurrido un error: '.$e->getMessage());
+        }
     }
 
     public function restore(Cliente $cliente): RedirectResponse

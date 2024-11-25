@@ -126,9 +126,10 @@ class ProveedoresController extends Controller
             $validated = $request->validated();
             $userId = $request->user()->id;
 
-            $proveedor->nombre = $validated['nombre'];
-            $proveedor->usuario_modificacion_id = $userId;
-            $proveedor->save();
+            $proveedor->update([
+                'nombre' => $validated['nombre'],
+                'usuario_modificacion_id' => $userId,
+            ]);
 
             // ELIMINAR TELÉFONOS
             $telefonosActuales = $proveedor->telefonos->pluck('id')->toArray();
