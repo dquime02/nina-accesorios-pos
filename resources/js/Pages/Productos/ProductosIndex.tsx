@@ -6,8 +6,7 @@ import { ColumnsType } from "antd/es/table";
 import { Link, router, usePage } from "@inertiajs/react";
 
 import ProductosLayout from "@/Layouts/ProductosLayout";
-import { EstatusProducto, Producto, ProductoIndex } from "@/types/productos";
-import TextInput from "@/Components/Form/TextInput";
+import { EstatusProducto, ProductoIndex } from "@/types/productos";
 import PageTitle from "@/Components/Title/PageTitle";
 import TableSearch from "@/Components/Table/TableSearch";
 
@@ -33,7 +32,7 @@ function EstatusProductoComponent({ estatus_producto }: EstatusProductoComponent
 function ProductosIndex() {
   const { productos, estatus_productos } = usePage<{
     productos: ProductoIndex[]
-    estatus_productos: EstatusProducto
+    estatus_productos: EstatusProducto[]
   }>().props;
 
   const columns = useMemo<ColumnsType<ProductoIndex>>(() => [
@@ -48,16 +47,16 @@ function ProductosIndex() {
       dataIndex: 'descripcion',
       key: 'descripcion'
     },
-    // {
-    //   title: 'Estatus',
-    //   key: 'estatus',
-    //   render: (row, producto) => (
-    //     <EstatusProductoComponent estatus_producto={producto.estatus} />
-    //   ),
-    //   filters: estatus_productos.map(estatus => ({text: estatus.nombre, value: estatus.id})),
-    //   onFilter: (value, producto) => producto.estatus.id == value,
-    //   sorter: (a, b) => a.estatus.nombre.localeCompare(b.estatus.nombre)
-    // },
+    {
+      title: 'Estatus',
+      key: 'estatus',
+      render: (row, producto) => (
+        <EstatusProductoComponent estatus_producto={producto.estatus} />
+      ),
+      filters: estatus_productos.map(estatus => ({text: estatus.nombre, value: estatus.id})),
+      onFilter: (value, producto) => producto.estatus.id == value,
+      sorter: (a, b) => a.estatus.nombre.localeCompare(b.estatus.nombre)
+    },
     {
       title: 'Costo',
       dataIndex: 'costo',

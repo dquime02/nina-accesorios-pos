@@ -55,7 +55,8 @@ class ProductosController extends Controller
         $estatus = EstatusProducto::all();
 
         return Inertia::render('Productos/ProductosIndex', [
-            'productos' => []
+            'productos' => [],
+            'estatus_productos' => $estatus
         ]);
     }
 
