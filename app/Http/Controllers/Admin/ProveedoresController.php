@@ -48,6 +48,7 @@ class ProveedoresController extends Controller
             $proveedor = Proveedor::create([
                 'nombre' => $validated['nombre'],
                 'usuario_creacion_id' => $userId,
+                'usuario_modificacion_id' => $userId,
             ]);
 
             foreach ($validated['telefonos'] as $telefono) {
