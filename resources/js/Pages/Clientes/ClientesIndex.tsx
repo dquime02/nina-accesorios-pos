@@ -33,22 +33,22 @@ function ClientesIndex() {
     <main>
       <section className="bg-white border rounded">
         <div className="flex p-5 justify-between items-center">
-            <PageTitle className="mb-0">Clientes</PageTitle>
+          <PageTitle className="mb-0">Clientes</PageTitle>
 
-            <Link
-              href={route('clientes')}
-              className="btn-indigo focus:outline-none inline-block"
-            >
-              Crear cliente
-            </Link>
-          </div>
+          <Link
+            href={route('clientes.create')}
+            className="btn-indigo focus:outline-none inline-block"
+          >
+            Crear cliente
+          </Link>
+        </div>
 
-          <TableSearch<ClienteIndex>
-            data={clientes}
-            columns={columns}
-            detailsRoute={(record: ClienteIndex) => route('clientes.edit', record.id)}
-            filterFunction={filterFunction}
-          />
+        <TableSearch<ClienteIndex>
+          data={clientes}
+          columns={columns}
+          detailsRoute={(record: ClienteIndex) => route('clientes.edit', record.id)}
+          filterFunction={filterFunction}
+        />
       </section>
     </main>
   );

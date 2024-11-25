@@ -15,6 +15,15 @@ export interface ClienteIndex {
   nombre_completo: string
 }
 
+interface ClienteFormProps {
+  nombre: string
+  apellido_paterno: string
+  apellido_materno: string
+  telefonos: TelefonoForm[]
+  correos_electronicos: CorreoElectronicoForm[]
+  direcciones: DireccionForm[]
+}
+
 export type TelefonoCliente = Telefono
 export type CorreoElectronicoCliente = CorreoElectronico
 export type DireccionCliente = Direccion
