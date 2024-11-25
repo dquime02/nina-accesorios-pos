@@ -31,7 +31,10 @@ function EstatusProductoComponent({ estatus_producto }: EstatusProductoComponent
 }
 
 function ProductosIndex() {
-  const { productos } = usePage<{ productos: ProductoIndex[] }>().props;
+  const { productos, estatus_productos } = usePage<{
+    productos: ProductoIndex[]
+    estatus_productos: EstatusProducto
+  }>().props;
 
   const columns = useMemo<ColumnsType<ProductoIndex>>(() => [
     {
@@ -91,12 +94,12 @@ function ProductosIndex() {
         <div className="flex p-5 justify-between items-center">
           <PageTitle className="mb-0">Productos</PageTitle>
 
-          {/* <Link
+          <Link
             href={route('productos.create')}
             className="btn-indigo focus:outline-none inline-block"
           >
             Crear producto
-          </Link> */}
+          </Link>
         </div>
 
         <TableSearch<ProductoIndex>

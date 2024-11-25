@@ -59,8 +59,34 @@ class ProductosController extends Controller
         ]);
     }
 
+    public function create() : Response
+    {
+        return Inertia::render('Productos/ProductosCreate');
+    }
+
+    public function store()
+    {
+
+    }
+
+
     public function edit($producto)
     {
         return Inertia::render('Dashboard/Index');
+    }
+
+    public function update()
+    {
+
+    }
+
+    public function destroy()
+    {
+
+    }
+
+    public function restore()
+    {
+
     }
 }
