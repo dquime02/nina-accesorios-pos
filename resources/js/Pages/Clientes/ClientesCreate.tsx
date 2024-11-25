@@ -88,7 +88,7 @@ function ClientesCreate() {
   }
 
   return (
-    <div>
+    <main>
       <PageTitleRouter
         url={route('clientes')}
         titulo_url="Clientes"
@@ -303,7 +303,7 @@ function ClientesCreate() {
           </div>
         </form>
       </Container>
-    </div>
+    </main>
   );
 };
 
