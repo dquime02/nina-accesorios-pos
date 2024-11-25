@@ -1,18 +1,15 @@
 
-import { ChangeEvent, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { ChevronRight } from "lucide-react";
 import { Table, Tag } from "antd";
 import { ColumnsType } from "antd/es/table";
-import { router } from "@inertiajs/react";
+import { Link, router, usePage } from "@inertiajs/react";
 
 import ProductosLayout from "@/Layouts/ProductosLayout";
-import { EstatusProducto, Producto } from "@/types/productos";
+import { EstatusProducto, Producto, ProductoIndex } from "@/types/productos";
 import TextInput from "@/Components/Form/TextInput";
-
-interface ProductosIndexProps {
-  productos: Producto[]
-  estatus_productos: EstatusProducto[]
-}
+import PageTitle from "@/Components/Title/PageTitle";
+import TableSearch from "@/Components/Table/TableSearch";
 
 interface EstatusProductoComponentProps {
   estatus_producto: EstatusProducto
@@ -33,11 +30,10 @@ function EstatusProductoComponent({ estatus_producto }: EstatusProductoComponent
   )
 }
 
-function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
-  const [productosFiltered, setProductosFiltered] = useState<Producto[]>(productos);
-  const [query, setQuery] = useState('')
+function ProductosIndex() {
+  const { productos } = usePage<{ productos: ProductoIndex[] }>().props;
 
-  const columns = useMemo<ColumnsType<Producto>>(() => [
+  const columns = useMemo<ColumnsType<ProductoIndex>>(() => [
     {
       title: 'Nombre',
       dataIndex: 'nombre',
@@ -49,16 +45,16 @@ function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
       dataIndex: 'descripcion',
       key: 'descripcion'
     },
-    {
-      title: 'Estatus',
-      key: 'estatus',
-      render: (row, producto) => (
-        <EstatusProductoComponent estatus_producto={producto.estatus} />
-      ),
-      filters: estatus_productos.map(estatus => ({text: estatus.nombre, value: estatus.id})),
-      onFilter: (value, producto) => producto.estatus.id == value,
-      sorter: (a, b) => a.estatus.nombre.localeCompare(b.estatus.nombre)
-    },
+    // {
+    //   title: 'Estatus',
+    //   key: 'estatus',
+    //   render: (row, producto) => (
+    //     <EstatusProductoComponent estatus_producto={producto.estatus} />
+    //   ),
+    //   filters: estatus_productos.map(estatus => ({text: estatus.nombre, value: estatus.id})),
+    //   onFilter: (value, producto) => producto.estatus.id == value,
+    //   sorter: (a, b) => a.estatus.nombre.localeCompare(b.estatus.nombre)
+    // },
     {
       title: 'Costo',
       dataIndex: 'costo',
@@ -83,48 +79,39 @@ function ProductosIndex({ productos, estatus_productos }: ProductosIndexProps) {
     }
   ], [])
 
-  const handleBuscarInput = (e: ChangeEvent<HTMLInputElement>) => {
-    const query = e.target.value
-    setQuery(query)
-
-    const filtered = productos.filter(producto =>
+  const filterFunction = (query: string): ProductoIndex[] => (
+    productos.filter(producto =>
       producto.nombre.toLocaleLowerCase().includes(query)
     )
-    setProductosFiltered(filtered)
-  }
+  )
 
   return (
-    <section className="bg-white border rounded">
-      <div className="p-5">
-        <TextInput
-          type="text"
-          value={query}
-          placeholder="Buscar..."
-          onChange={handleBuscarInput}
-        />
-      </div>
+    <main>
+      <section className="bg-white border rounded">
+        <div className="flex p-5 justify-between items-center">
+          <PageTitle className="mb-0">Productos</PageTitle>
 
-      <div className="py-5 overflow-x-auto">
-        <Table
+          {/* <Link
+            href={route('productos.create')}
+            className="btn-indigo focus:outline-none inline-block"
+          >
+            Crear producto
+          </Link> */}
+        </div>
+
+        <TableSearch<ProductoIndex>
+          data={productos}
           columns={columns}
-          dataSource={productosFiltered}
-          rowKey='id'
-          onRow={(record) => ({
-              onClick: e => router.get(route('productos.edit', record.id)),
-              className: 'hover:cursor-pointer'
-            })
-          }
-          onHeaderRow={r => ({
-            className: 'text-lg'
-          })}
+          detailsRoute={(record: ProductoIndex) => route('productos.edit', record.id)}
+          filterFunction={filterFunction}
         />
-      </div>
-    </section>
+      </section>
+    </main>
   )
 }
 
 ProductosIndex.layout = (page: React.ReactNode) => (
-  <ProductosLayout title="Productos" pageTitle="Productos" children={page} />
+  <ProductosLayout title="Productos" children={page} />
 );
 
 export default ProductosIndex;

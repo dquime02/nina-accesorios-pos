@@ -12,6 +12,18 @@ export interface Producto extends AllTimeStamps {
   categoria: CategoriaProducto
 }
 
+export interface ProductoIndex {
+  id: number,
+  nombre: string
+  costo: number
+  precio?: number
+  stock: number
+  descripcion: string,
+  sku?: string
+  estatus: string
+  categoria: string
+}
+
 export interface CategoriaProducto extends AllTimeStamps {
   id: number
   nombre: string
