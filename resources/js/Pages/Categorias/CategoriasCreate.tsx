@@ -2,7 +2,6 @@ import { useForm, usePage } from "@inertiajs/react";
 
 import MainLayout from "@/Layouts/MainLayout";
 import { CategoriasLista } from "@/types/productos";
-import PageTitle from "@/Components/Title/PageTitle";
 import PageTitleRouter from "@/Components/Title/PageTitleRouter";
 import LoadingButton from "@/Components/Button/LoadingButton";
 import FieldGroup from "@/Components/Form/FieldGroup";

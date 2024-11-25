@@ -62,7 +62,11 @@ class ProductosController extends Controller
 
     public function create() : Response
     {
-        return Inertia::render('Productos/ProductosCreate');
+        $estatus = EstatusProducto::all();
+
+        return Inertia::render('Productos/ProductosCreate', [
+            'estatus_productos' => $estatus
+        ]);
     }
 
     public function store()

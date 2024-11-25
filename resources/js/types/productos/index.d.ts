@@ -1,4 +1,5 @@
 import { AllTimeStamps, Estatus } from '@/types'
+import { Proveedor } from '@/types/proveedores'
 
 export interface Producto extends AllTimeStamps {
   id: number,
@@ -6,10 +7,11 @@ export interface Producto extends AllTimeStamps {
   costo: number
   precio?: number
   stock: number
-  descripcion: string,
+  descripcion: string
   sku?: string
   estatus: EstatusProducto
   categoria: CategoriaProducto
+  proveedor: Proveedor
 }
 
 export interface ProductoIndex {
@@ -18,7 +20,7 @@ export interface ProductoIndex {
   costo: number
   precio?: number
   stock: number
-  descripcion: string,
+  descripcion: string
   sku?: string
   estatus: EstatusProducto
   categoria: string
