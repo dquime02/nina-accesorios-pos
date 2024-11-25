@@ -4,6 +4,8 @@ import { CorreoElectronico, CorreoElectronicoForm, Direccion, DireccionForm, Tel
 export interface Cliente extends AllTimeStamps {
   id: number;
   nombre: string;
+  apellido_paterno: string
+  apellido_materno: string
   telefonos: TelefonoCliente[]
   correos_electronicos: CorreoElectronico[]
   direcciones: DireccionCliente[]

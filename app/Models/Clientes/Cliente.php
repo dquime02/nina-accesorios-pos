@@ -60,7 +60,7 @@ class Cliente extends Model
         );
     }
 
-    public function correos_electronicos()
+    public function correosElectronicos()
     {
         return $this->hasManyThrough(
             CorreoElectronico::class,
