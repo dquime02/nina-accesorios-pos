@@ -79,9 +79,20 @@ class ProductosController extends Controller
         }
     }
 
-    public function edit($producto)
+    public function edit(Producto $producto)
     {
-        return Inertia::render('Dashboard/Index');
+        $producto->load('estatus', 'categoria', 'proveedor');
+
+        $estatus = EstatusProducto::all();
+        $categorias = CategoriaProducto::all();
+        $proveedores = Proveedor::all();
+
+        return Inertia::render('Productos/ProductosEdit', [
+            'producto' => $producto,
+            'estatus_productos' => new EstatusListaCollection($estatus),
+            'categorias_productos' => new CategoriasListaCollection($categorias),
+            'proveedores' => new ProveedoresIndexCollection($proveedores),
+        ]);
     }
 
     public function update()
