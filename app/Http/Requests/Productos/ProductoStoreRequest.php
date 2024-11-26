@@ -35,10 +35,22 @@ class ProductoStoreRequest extends FormRequest
         ];
     }
 
-    // public function messages()
-    // {
-    //     return [
-    //         'nombre.required'
-    //     ];
-    // }
+    public function messages()
+    {
+        return [
+            'nombre.required' => 'El campo nombre es requerido.',
+            'nombre.max' => 'El límite para el campo nombre es de 100 carácteres.',
+            'costo.numeric' => 'El campo costo debe ser un número.',
+            'precio.numeric' => 'El campo precios debe ser un número.',
+            'stock.required' => 'El campo stock es requerido.',
+            'stock.numeric' => 'El campo nombre debe ser un número.',
+            'codigo_barras.max' => 'El límite para el campo código de barras es de 20 carácteres..',
+            'sku.max' => 'El límite para el campo SKU es de 20 carácteres.',
+            'estatus_id.required' => 'El campo estatus es requerido.',
+            'estatus_id.numeric' => 'El campo estatus debe ser un estatus válido.',
+            'categoria_id.required' => 'El campo categoria es requerido.',
+            'categoria_id.numeric' => 'El campo categoría debe ser una categoría válida.',
+            'proveedor_id.numeric' => 'El campo proveedor debe ser un proveedor válido.',
+        ];
+    }
 }
