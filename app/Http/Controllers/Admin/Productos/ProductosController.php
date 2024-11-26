@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Productos;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Productos\ProductoStoreRequest;
 use App\Http\Resources\EstatusListaCollection;
 use App\Http\Resources\Productos\CategoriasListaCollection;
 use App\Http\Resources\Proveedores\ProveedoresIndexCollection;
@@ -11,6 +12,9 @@ use App\Models\Productos\EstatusProducto;
 use App\Models\Productos\Producto;
 use App\Models\Proveedores\Proveedor;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -42,9 +46,37 @@ class ProductosController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(ProductoStoreRequest $request)
     {
+        try {
+            DB::beginTransaction();
+            $validated = $request->validated();
+            $userId = $request->user()->id;
 
+            $producto = Producto::create([
+                'nombre' => $validated['nombre'],
+                'costo' => $validated['costo'],
+                'precio' => $validated['precio'],
+                'descripcion' => $validated['descripcion'],
+                'stock' => $validated['stock'],
+                // 'codigo_barras' => $validated['codigo_barras'],
+                'sku' => $validated['sku'],
+                'estatus_producto_id' => $validated['estatus_id'],
+                'categoria_producto_id' => $validated['categoria_id'],
+                'proveedor_id' => $validated['proveedor_id'],
+                'usuario_creacion_id' => $userId,
+                'usuario_modificacion_id' => $userId,
+            ]);
+
+            DB::commit();
+
+            return Redirect::route('productos')->with('success', 'Producto creado exitosamente.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+
+            return Redirect::back()->with('error', 'Ha ocurrido un error: '.$e->getMessage());
+        }
     }
 
     public function edit($producto)

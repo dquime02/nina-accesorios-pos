@@ -6,7 +6,7 @@ import Container from "@/Components/Container/Container";
 import FieldGroup from "@/Components/Form/FieldGroup";
 import TextInput from "@/Components/Form/TextInput";
 import LoadingButton from "@/Components/Button/LoadingButton";
-import { CategoriasLista, EstatusProducto, EstatusProductoLista, ProductoForm } from "@/types/productos";
+import { CategoriasLista, EstatusProductoLista, ProductoForm } from "@/types/productos";
 import { ProveedorIndex } from "@/types/proveedores";
 import SelectInput from "@/Components/Form/SelectInput";
 
@@ -20,7 +20,6 @@ function ProductosCreate() {
     categorias_productos: CategoriasLista[]
     proveedores: ProveedorIndex[]
   }>().props
-  console.log(estatus_productos)
   const opcionesEstatus = estatus_productos.map(estatus => ({ value: estatus.id, label: estatus.nombre }))
   const opcionesCategorias = categorias_productos.map(categoria => ({ value: categoria.id, label: categoria.nombre_completo }))
   const opcionesProveedores = proveedores.map(proveedor => ({ value: proveedor.id, label: proveedor.nombre }))
@@ -136,9 +135,14 @@ function ProductosCreate() {
               />
             </FieldGroup>
 
-            <FieldGroup label="Categoría" name="categoria">
+            <FieldGroup
+              label="Categoría"
+              name="categoria"
+              error={errors.categoria_id}
+            >
               <SelectInput
                 name="categoria"
+                error={errors.categoria_id}
                 value={data.categoria_id}
                 onChange={e => setData('categoria_id', e.target.value)}
                 options={[
@@ -148,9 +152,14 @@ function ProductosCreate() {
               />
             </FieldGroup>
 
-            <FieldGroup label="Estatus" name="estatus">
+            <FieldGroup
+              label="Estatus"
+              name="estatus"
+              error={errors.estatus_id}
+            >
               <SelectInput
                 name="estatus"
+                error={errors.estatus_id}
                 value={data.estatus_id}
                 onChange={e => setData('estatus_id', e.target.value)}
                 options={[
@@ -160,9 +169,14 @@ function ProductosCreate() {
               />
             </FieldGroup>
 
-            <FieldGroup label="Proveedor" name="proveedor">
+            <FieldGroup
+              label="Proveedor"
+              name="proveedor"
+              error={errors.proveedor_id}
+            >
               <SelectInput
                 name="proveedor"
+                error={errors.proveedor_id}
                 value={data.proveedor_id}
                 onChange={e => setData('proveedor_id', e.target.value)}
                 options={[

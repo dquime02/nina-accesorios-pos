@@ -99,7 +99,7 @@ class ProveedoresController extends Controller
 
             DB::commit();
 
-            return Redirect::route('proveedores')->with('success', 'Categoría creada exitosamente.');
+            return Redirect::route('proveedores')->with('success', 'Proveedor creado exitosamente.');
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error($e->getMessage());

@@ -31,8 +31,9 @@ export interface ProductoForm {
   nombre: string
   costo: number | string
   precio: number | string
-  stock: number | string
   descripcion: string
+  stock: number | string
+  codigo_barras?: string
   sku: string
   estatus_id: number | string
   categoria_id: number | string
