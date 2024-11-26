@@ -10,7 +10,12 @@ export interface User {
   deleted_at: string;
 }
 
-export interface Estatus {
+export interface Estatus extends AllTimeStamps {
+  id: number,
+  nombre: string
+}
+
+export interface EstatusLista {
   id: number,
   nombre: string
 }

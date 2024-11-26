@@ -3,6 +3,9 @@
 namespace App\Http\Controllers\Admin\Productos;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\EstatusListaCollection;
+use App\Http\Resources\Productos\CategoriasListaCollection;
+use App\Http\Resources\Proveedores\ProveedoresIndexCollection;
 use App\Models\Productos\CategoriaProducto;
 use App\Models\Productos\EstatusProducto;
 use App\Models\Productos\Producto;
@@ -33,9 +36,9 @@ class ProductosController extends Controller
         $proveedores = Proveedor::all();
 
         return Inertia::render('Productos/ProductosCreate', [
-            'estatus_productos' => $estatus,
-            'categorias_productos' => $categorias,
-            'proveedores' => $proveedores,
+            'estatus_productos' => new EstatusListaCollection($estatus),
+            'categorias_productos' => new CategoriasListaCollection($categorias),
+            'proveedores' => new ProveedoresIndexCollection($proveedores),
         ]);
     }
 

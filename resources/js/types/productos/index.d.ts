@@ -1,4 +1,4 @@
-import { AllTimeStamps, Estatus } from '@/types'
+import { AllTimeStamps, Estatus, EstatusLista } from '@/types'
 import { Proveedor } from '@/types/proveedores'
 
 export interface Producto extends AllTimeStamps {
@@ -22,8 +22,8 @@ export interface ProductoIndex {
   stock: number
   descripcion: string
   sku?: string
-  estatus: EstatusProducto
-  categoria: string
+  estatus: EstatusProductoLista
+  categoria: CategoriasLista
 }
 
 export interface ProductoForm {
@@ -61,3 +61,4 @@ export interface CategoriasLista {
 }
 
 export type EstatusProducto = Estatus
+export type EstatusProductoLista = EstatusLista

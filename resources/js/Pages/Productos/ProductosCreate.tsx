@@ -6,7 +6,7 @@ import Container from "@/Components/Container/Container";
 import FieldGroup from "@/Components/Form/FieldGroup";
 import TextInput from "@/Components/Form/TextInput";
 import LoadingButton from "@/Components/Button/LoadingButton";
-import { CategoriasLista, EstatusProducto, ProductoForm } from "@/types/productos";
+import { CategoriasLista, EstatusProducto, EstatusProductoLista, ProductoForm } from "@/types/productos";
 import { ProveedorIndex } from "@/types/proveedores";
 import SelectInput from "@/Components/Form/SelectInput";
 
@@ -16,10 +16,11 @@ function ProductosCreate() {
     categorias_productos,
     proveedores
   } = usePage<{
-    estatus_productos: EstatusProducto[]
+    estatus_productos: EstatusProductoLista[]
     categorias_productos: CategoriasLista[]
     proveedores: ProveedorIndex[]
   }>().props
+  console.log(estatus_productos)
   const opcionesEstatus = estatus_productos.map(estatus => ({ value: estatus.id, label: estatus.nombre }))
   const opcionesCategorias = categorias_productos.map(categoria => ({ value: categoria.id, label: categoria.nombre_completo }))
   const opcionesProveedores = proveedores.map(proveedor => ({ value: proveedor.id, label: proveedor.nombre }))
