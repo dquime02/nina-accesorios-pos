@@ -15,49 +15,13 @@ class ProductosController extends Controller
 {
     public function index()
     {
-        $productos = [
-            [
-                'id' => 1,
-                'nombre' => 'Collar',
-                'costo' => 100,
-                'precio' => 200,
-                'stock' => 1,
-                'descripcion' => 'Descripcion de prueba',
-                'estatus_producto' => [
-                    'id' => '1',
-                    'nombre' => 'Disponible'
-                ]
-            ],
-            [
-                'id' => 2,
-                'nombre' => 'Otro collar',
-                'costo' => 120,
-                'precio' => 230,
-                'stock' => 1,
-                'descripcion' => 'Descripcion de prueba 2',
-                'estatus_producto' => [
-                    'id' => '1',
-                    'nombre' => 'Disponible'
-                ]
-            ],
-            [
-                'id' => 3,
-                'nombre' => 'Anillo',
-                'costo' => 50,
-                'precio' => 100,
-                'stock' => 1,
-                'descripcion' => 'Descripcion de prueba 3',
-                'estatus_producto' => [
-                    'id' => '2',
-                    'nombre' => 'No disponible'
-                ]
-            ],
-        ];
+        $productos = Producto::all();
+        $productos->load('estatus', 'categoria');
 
         $estatus = EstatusProducto::all();
 
         return Inertia::render('Productos/ProductosIndex', [
-            'productos' => [],
+            'productos' => $productos,
             'estatus_productos' => $estatus
         ]);
     }
