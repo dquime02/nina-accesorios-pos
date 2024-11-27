@@ -95,9 +95,13 @@ class ProductosController extends Controller
         ]);
     }
 
-    public function update()
+    public function update(Producto $producto, Request $request)
     {
+        try {
+            dd($request);
+        } catch (\Exception $e) {
 
+        }
     }
 
     public function destroy()

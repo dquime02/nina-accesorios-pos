@@ -1,4 +1,4 @@
-import { useForm, usePage } from "@inertiajs/react";
+import { router, useForm, usePage } from "@inertiajs/react";
 import { useEffect } from "react";
 
 import Container from "@/Components/Container/Container";
@@ -8,25 +8,35 @@ import SelectProveedores from "@/Components/Form/SelectProveedores";
 import PageTitleRouter from "@/Components/Title/PageTitleRouter";
 import MainLayout from "@/Layouts/MainLayout";
 import { Producto, ProductoForm } from "@/types/productos";
+import LoadingButton from "@/Components/Button/LoadingButton";
+import FieldGroup from "@/Components/Form/FieldGroup";
+import TextInput from "@/Components/Form/TextInput";
+import DeleteButton from "@/Components/Button/DeleteButton";
 
 function ProductosEdit() {
   const { producto } = usePage<{ producto: Producto }>().props
 
-  const { data, setData, errors, post, processing } = useForm<ProductoForm>({
-    nombre: '',
-    costo: '',
-    precio: '',
-    descripcion: '',
-    stock: 0,
-    sku: '',
-    estatus_id: '',
-    categoria_id: '',
-    proveedor_id: '',
+  const { data, setData, errors, put, processing } = useForm<ProductoForm>({
+    nombre: producto.nombre || '',
+    costo: producto.costo || '',
+    precio: producto.precio || '',
+    descripcion: producto.descripcion || '',
+    stock: producto.stock || 0,
+    sku: producto.sku || '',
+    estatus_id: producto.estatus.id || '',
+    categoria_id: producto.categoria.id || '',
+    proveedor_id: producto.proveedor?.id || '',
   });
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    post(route('productos.store'));
+    put(route('productos.update', producto.id));
+  }
+
+  function destroy() {
+    if (confirm('¿Está seguro que desea elmininar este producto?')) {
+      router.delete(route('productos.destroy', producto.id));
+    }
   }
 
   useEffect(()=> {
@@ -43,9 +53,144 @@ function ProductosEdit() {
       />
 
       <Container>
-        <SelectEstatusProducto />
-        <SelectCategoriasProductos />
-        <SelectProveedores />
+      <form onSubmit={handleSubmit}>
+          <div className="grid gap-8 p-8 lg:grid-cols-1">
+            <FieldGroup
+              label="Nombre"
+              name="nombre"
+              error={errors.nombre}
+            >
+              <TextInput
+                name="nombre"
+                error={errors.nombre}
+                value={data.nombre}
+                onChange={e => setData('nombre', e.target.value)}
+              />
+            </FieldGroup>
+
+            <div className="grid gap-8 grid-cols-2">
+              <FieldGroup
+                label="Costo"
+                name="costo"
+                error={errors.costo}
+              >
+                <TextInput
+                  name="costo"
+                  error={errors.costo}
+                  value={data.costo}
+                  onChange={e => setData('costo', e.target.value)}
+                  type="number"
+                />
+              </FieldGroup>
+
+              <FieldGroup
+                label="Precio"
+                name="precio"
+                error={errors.precio}
+              >
+                <TextInput
+                  name="precio"
+                  error={errors.precio}
+                  value={data.precio}
+                  onChange={e => setData('precio', e.target.value)}
+                  type="number"
+                />
+              </FieldGroup>
+            </div>
+
+            <FieldGroup
+              label="Descripción"
+              name="descripcion"
+              error={errors.descripcion}
+            >
+              <TextInput
+                name="descripcion"
+                error={errors.descripcion}
+                value={data.descripcion}
+                onChange={e => setData('descripcion', e.target.value)}
+              />
+            </FieldGroup>
+
+            <FieldGroup
+              label="Stock"
+              name="stock"
+              error={errors.stock}
+            >
+              <TextInput
+                name="stock"
+                error={errors.stock}
+                value={data.stock}
+                onChange={e => setData('stock', e.target.value)}
+                type="number"
+              />
+            </FieldGroup>
+
+            <FieldGroup
+              label="SKU"
+              name="sku"
+              error={errors.sku}
+            >
+              <TextInput
+                name="sku"
+                error={errors.sku}
+                value={data.sku}
+                onChange={e => setData('sku', e.target.value)}
+              />
+            </FieldGroup>
+
+            <FieldGroup
+              label="Categoría"
+              name="categoria"
+              error={errors.categoria_id}
+            >
+              <SelectCategoriasProductos
+                name="categoria"
+                error={errors.categoria_id}
+                value={data.categoria_id}
+                onChange={e => setData('categoria_id', e.target.value)}
+              />
+            </FieldGroup>
+
+            <FieldGroup
+              label="Estatus"
+              name="estatus"
+              error={errors.estatus_id}
+            >
+              <SelectEstatusProducto
+                name="estatus"
+                error={errors.estatus_id}
+                value={data.estatus_id}
+                onChange={e => setData('estatus_id', e.target.value)}
+              />
+            </FieldGroup>
+
+            <FieldGroup
+              label="Proveedor"
+              name="proveedor"
+              error={errors.proveedor_id}
+            >
+              <SelectProveedores
+                name="proveedor"
+                error={errors.proveedor_id}
+                value={data.proveedor_id}
+                onChange={e => setData('proveedor_id', e.target.value)}
+              />
+            </FieldGroup>
+          </div>
+
+          <div className="flex items-center justify-end px-8 py-4 bg-gray-100 border-t border-gray-200">
+            {!producto.deleted_at && (
+                <DeleteButton onDelete={destroy}>Eliminar producto</DeleteButton>
+            )}
+            <LoadingButton
+              loading={processing}
+              type="submit"
+              className="ml-auto btn-indigo"
+            >
+              Editar producto
+            </LoadingButton>
+          </div>
+        </form>
       </Container>
     </main>
   )

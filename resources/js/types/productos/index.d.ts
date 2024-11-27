@@ -11,7 +11,7 @@ export interface Producto extends AllTimeStamps {
   sku?: string
   estatus: EstatusProducto
   categoria: CategoriaProducto
-  proveedor: Proveedor
+  proveedor?: Proveedor
 }
 
 export interface ProductoIndex {
