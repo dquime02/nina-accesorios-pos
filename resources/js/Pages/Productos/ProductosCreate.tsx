@@ -1,4 +1,5 @@
-import { useForm, usePage } from "@inertiajs/react";
+import { useForm } from "@inertiajs/react";
+import { useEffect } from "react";
 
 import PageTitleRouter from "@/Components/Title/PageTitleRouter";
 import MainLayout from "@/Layouts/MainLayout";
@@ -6,9 +7,7 @@ import Container from "@/Components/Container/Container";
 import FieldGroup from "@/Components/Form/FieldGroup";
 import TextInput from "@/Components/Form/TextInput";
 import LoadingButton from "@/Components/Button/LoadingButton";
-import { CategoriasLista, EstatusProductoLista, ProductoForm } from "@/types/productos";
-import { ProveedoresLista } from "@/types/proveedores";
-import SelectInput from "@/Components/Form/SelectInput";
+import { ProductoForm } from "@/types/productos";
 import SelectCategoriasProductos from "@/Components/Form/SelectCategoriasProducto";
 import SelectEstatusProducto from "@/Components/Form/SelectEstatusProducto";
 import SelectProveedores from "@/Components/Form/SelectProveedores";
@@ -30,6 +29,11 @@ function ProductosCreate() {
     e.preventDefault();
     post(route('productos.store'));
   }
+
+  useEffect(()=> {
+    const precio = Math.round(parseFloat(data.costo.toString()))
+    setData('precio', precio * 2)
+  }, [data.costo])
 
   return (
     <main>
