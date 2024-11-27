@@ -9,21 +9,11 @@ import LoadingButton from "@/Components/Button/LoadingButton";
 import { CategoriasLista, EstatusProductoLista, ProductoForm } from "@/types/productos";
 import { ProveedoresLista } from "@/types/proveedores";
 import SelectInput from "@/Components/Form/SelectInput";
+import SelectCategoriasProductos from "@/Components/Form/SelectCategoriasProducto";
+import SelectEstatusProducto from "@/Components/Form/SelectEstatusProducto";
+import SelectProveedores from "@/Components/Form/SelectProveedores";
 
 function ProductosCreate() {
-  const {
-    estatus_productos,
-    categorias_productos,
-    proveedores
-  } = usePage<{
-    estatus_productos: EstatusProductoLista[]
-    categorias_productos: CategoriasLista[]
-    proveedores: ProveedoresLista[]
-  }>().props
-  const opcionesEstatus = estatus_productos.map(estatus => ({ value: estatus.id, label: estatus.nombre }))
-  const opcionesCategorias = categorias_productos.map(categoria => ({ value: categoria.id, label: categoria.nombre_completo }))
-  const opcionesProveedores = proveedores.map(proveedor => ({ value: proveedor.id, label: proveedor.nombre }))
-
   const { data, setData, errors, post, processing } = useForm<ProductoForm>({
     nombre: '',
     costo: '',
@@ -140,15 +130,11 @@ function ProductosCreate() {
               name="categoria"
               error={errors.categoria_id}
             >
-              <SelectInput
+              <SelectCategoriasProductos
                 name="categoria"
                 error={errors.categoria_id}
                 value={data.categoria_id}
                 onChange={e => setData('categoria_id', e.target.value)}
-                options={[
-                  { value: '', label: '--' },
-                  ...opcionesCategorias
-                ]}
               />
             </FieldGroup>
 
@@ -157,15 +143,11 @@ function ProductosCreate() {
               name="estatus"
               error={errors.estatus_id}
             >
-              <SelectInput
+              <SelectEstatusProducto
                 name="estatus"
                 error={errors.estatus_id}
                 value={data.estatus_id}
                 onChange={e => setData('estatus_id', e.target.value)}
-                options={[
-                  { value: '', label: '--' },
-                  ...opcionesEstatus
-                ]}
               />
             </FieldGroup>
 
@@ -174,15 +156,11 @@ function ProductosCreate() {
               name="proveedor"
               error={errors.proveedor_id}
             >
-              <SelectInput
+              <SelectProveedores
                 name="proveedor"
                 error={errors.proveedor_id}
                 value={data.proveedor_id}
                 onChange={e => setData('proveedor_id', e.target.value)}
-                options={[
-                  { value: '', label: '--' },
-                  ...opcionesProveedores
-                ]}
               />
             </FieldGroup>
           </div>
