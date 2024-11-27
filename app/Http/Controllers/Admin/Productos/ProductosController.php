@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Productos;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Productos\ProductoStoreRequest;
+use App\Http\Requests\Productos\ProductoUpdateRequest;
 use App\Http\Resources\EstatusListaCollection;
 use App\Http\Resources\Productos\CategoriasListaCollection;
 use App\Http\Resources\Proveedores\ProveedorListaCollection;
@@ -95,18 +96,50 @@ class ProductosController extends Controller
         ]);
     }
 
-    public function update(Producto $producto, Request $request)
+    public function update(Producto $producto, ProductoUpdateRequest $request)
     {
         try {
-            dd($request);
-        } catch (\Exception $e) {
+            DB::beginTransaction();
+            $validated = $request->validated();
+            $userId = $request->user()->id;
 
+            $producto->update([
+                'nombre' => $validated['nombre'],
+                'costo' => $validated['costo'],
+                'precio' => $validated['precio'],
+                'descripcion' => $validated['descripcion'],
+                'stock' => $validated['stock'],
+                // 'codigo_barras' => $validated['codigo_barras'],
+                'sku' => $validated['sku'],
+                'estatus_producto_id' => $validated['estatus_id'],
+                'categoria_producto_id' => $validated['categoria_id'],
+                'proveedor_id' => $validated['proveedor_id'],
+                'usuario_modificacion_id' => $userId,
+            ]);
+
+            DB::commit();
+
+            return Redirect::route('productos')->with('success', 'Producto actualizado exitosamente.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+
+            return Redirect::back()->with('error', 'Ha ocurrido un error: '.$e->getMessage());
         }
     }
 
-    public function destroy()
+    public function destroy(Producto $producto)
     {
+        try {
+            $producto->delete();
 
+            return Redirect::route('productos')->with('success', 'Producto eliminado exitosamente.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+
+            return Redirect::back()->with('error', 'Ha ocurrido un error: '.$e->getMessage());
+        }
     }
 
     public function restore()
