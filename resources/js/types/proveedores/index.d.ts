@@ -15,6 +15,11 @@ export interface ProveedorIndex {
   nombre: string
 }
 
+export interface ProveedoresLista {
+  id: number
+  nombre: string
+}
+
 export interface PaginaWebProveedor {
   id: number
   url: string

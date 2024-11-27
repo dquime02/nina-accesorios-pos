@@ -1,27 +1,14 @@
 import Container from "@/Components/Container/Container";
+import SelectCategoriasProductos from "@/Components/Form/SelectCategoriasProducto";
+import SelectEstatusProducto from "@/Components/Form/SelectEstatusProducto";
+import SelectProveedores from "@/Components/Form/SelectProveedores";
 import PageTitleRouter from "@/Components/Title/PageTitleRouter";
 import MainLayout from "@/Layouts/MainLayout";
-import { CategoriasLista, EstatusProductoLista, Producto } from "@/types/productos";
-import { ProveedorIndex } from "@/types/proveedores";
+import { Producto } from "@/types/productos";
 import { usePage } from "@inertiajs/react";
 
 function ProductosEdit() {
-  const {
-    producto,
-    estatus_productos,
-    categorias_productos,
-    proveedores
-  } = usePage<{
-    producto: Producto
-    estatus_productos: EstatusProductoLista[]
-    categorias_productos: CategoriasLista[]
-    proveedores: ProveedorIndex[]
-  }>().props
-  const opcionesEstatus = estatus_productos.map(estatus => ({ value: estatus.id, label: estatus.nombre }))
-  const opcionesCategorias = categorias_productos.map(categoria => ({ value: categoria.id, label: categoria.nombre_completo }))
-  const opcionesProveedores = proveedores.map(proveedor => ({ value: proveedor.id, label: proveedor.nombre }))
-
-  console.log(producto)
+  const { producto } = usePage<{ producto: Producto }>().props
 
   return (
     <main>
@@ -32,7 +19,9 @@ function ProductosEdit() {
       />
 
       <Container>
-        {producto.nombre}
+        <SelectEstatusProducto />
+        <SelectCategoriasProductos />
+        <SelectProveedores />
       </Container>
     </main>
   )

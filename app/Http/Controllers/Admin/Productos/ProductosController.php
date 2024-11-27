@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Productos\ProductoStoreRequest;
 use App\Http\Resources\EstatusListaCollection;
 use App\Http\Resources\Productos\CategoriasListaCollection;
-use App\Http\Resources\Proveedores\ProveedoresIndexCollection;
+use App\Http\Resources\Proveedores\ProveedorListaCollection;
 use App\Models\Productos\CategoriaProducto;
 use App\Models\Productos\EstatusProducto;
 use App\Models\Productos\Producto;
@@ -42,7 +42,7 @@ class ProductosController extends Controller
         return Inertia::render('Productos/ProductosCreate', [
             'estatus_productos' => new EstatusListaCollection($estatus),
             'categorias_productos' => new CategoriasListaCollection($categorias),
-            'proveedores' => new ProveedoresIndexCollection($proveedores),
+            'proveedores' => new ProveedorListaCollection($proveedores),
         ]);
     }
 
@@ -91,7 +91,7 @@ class ProductosController extends Controller
             'producto' => $producto,
             'estatus_productos' => new EstatusListaCollection($estatus),
             'categorias_productos' => new CategoriasListaCollection($categorias),
-            'proveedores' => new ProveedoresIndexCollection($proveedores),
+            'proveedores' => new ProveedorListaCollection($proveedores),
         ]);
     }
 
