@@ -23,6 +23,7 @@ export interface ProductoIndex {
   stock: number
   descripcion: string
   sku?: string
+  foto?: string
   estatus: EstatusProductoLista
   categoria: CategoriasLista
 }

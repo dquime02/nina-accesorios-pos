@@ -1,17 +1,17 @@
 
 import { useMemo } from "react";
 import { ChevronRight } from "lucide-react";
-import { Table, Tag } from "antd";
+import { Tag } from "antd";
 import { ColumnsType } from "antd/es/table";
-import { Link, router, usePage } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 
 import ProductosLayout from "@/Layouts/ProductosLayout";
-import { EstatusProducto, ProductoIndex } from "@/types/productos";
+import { EstatusProductoLista, ProductoIndex } from "@/types/productos";
 import PageTitle from "@/Components/Title/PageTitle";
 import TableSearch from "@/Components/Table/TableSearch";
 
 interface EstatusProductoComponentProps {
-  estatus_producto: EstatusProducto
+  estatus_producto: EstatusProductoLista
 }
 
 function EstatusProductoComponent({ estatus_producto }: EstatusProductoComponentProps) {
@@ -32,8 +32,9 @@ function EstatusProductoComponent({ estatus_producto }: EstatusProductoComponent
 function ProductosIndex() {
   const { productos, estatus_productos } = usePage<{
     productos: ProductoIndex[]
-    estatus_productos: EstatusProducto[]
+    estatus_productos: EstatusProductoLista[]
   }>().props;
+  console.log(productos)
 
   const columns = useMemo<ColumnsType<ProductoIndex>>(() => [
     {

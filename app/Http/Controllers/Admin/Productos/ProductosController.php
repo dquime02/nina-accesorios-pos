@@ -8,6 +8,7 @@ use App\Http\Requests\Productos\ProductoUpdateRequest;
 use App\Http\Resources\EstatusListaCollection;
 use App\Http\Resources\Productos\CategoriasListaCollection;
 use App\Http\Resources\Productos\ProductoDetailsResource;
+use App\Http\Resources\Productos\ProductosIndexCollection;
 use App\Http\Resources\Proveedores\ProveedorListaCollection;
 use App\Models\Fotos\Foto;
 use App\Models\Productos\CategoriaProducto;
@@ -33,8 +34,8 @@ class ProductosController extends Controller
         $estatus = EstatusProducto::all();
 
         return Inertia::render('Productos/ProductosIndex', [
-            'productos' => $productos,
-            'estatus_productos' => $estatus
+            'productos' => new ProductosIndexCollection($productos),
+            'estatus_productos' => new EstatusListaCollection($estatus)
         ]);
     }
 
