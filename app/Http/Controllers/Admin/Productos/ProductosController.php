@@ -7,6 +7,7 @@ use App\Http\Requests\Productos\ProductoStoreRequest;
 use App\Http\Requests\Productos\ProductoUpdateRequest;
 use App\Http\Resources\EstatusListaCollection;
 use App\Http\Resources\Productos\CategoriasListaCollection;
+use App\Http\Resources\Productos\ProductoDetailsResource;
 use App\Http\Resources\Proveedores\ProveedorListaCollection;
 use App\Models\Fotos\Foto;
 use App\Models\Productos\CategoriaProducto;
@@ -92,7 +93,7 @@ class ProductosController extends Controller
         $proveedores = Proveedor::all();
 
         return Inertia::render('Productos/ProductosEdit', [
-            'producto' => $producto,
+            'producto' => new ProductoDetailsResource($producto),
             'estatus_productos' => new EstatusListaCollection($estatus),
             'categorias_productos' => new CategoriasListaCollection($categorias),
             'proveedores' => new ProveedorListaCollection($proveedores),
