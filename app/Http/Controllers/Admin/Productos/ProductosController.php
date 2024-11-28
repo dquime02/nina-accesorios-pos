@@ -99,6 +99,7 @@ class ProductosController extends Controller
     public function update(Producto $producto, ProductoUpdateRequest $request)
     {
         try {
+            dd($request);
             DB::beginTransaction();
             $validated = $request->validated();
             $userId = $request->user()->id;

@@ -23,6 +23,7 @@ function ProductosEdit() {
     descripcion: producto.descripcion || '',
     stock: producto.stock || 0,
     sku: producto.sku || '',
+    foto_file: null,
     estatus_id: producto.estatus.id || '',
     categoria_id: producto.categoria.id || '',
     proveedor_id: producto.proveedor?.id || '',
@@ -39,6 +40,19 @@ function ProductosEdit() {
     }
   }
 
+  function handleFotoFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const fileSeleccionado = e.target.files;
+
+    if (!fileSeleccionado) return;
+
+    if (fileSeleccionado.length === 1) {
+        setData('foto_file', fileSeleccionado[0]); // Para un archivo único
+    }
+  }
+
+  console.log(errors)
+  console.log(data)
+
   useEffect(()=> {
     const precio = Math.round(parseFloat(data.costo.toString()))
     setData('precio', precio * 2)
@@ -53,8 +67,20 @@ function ProductosEdit() {
       />
 
       <Container>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} encType="multipart/form-data">
           <div className="grid gap-8 p-8 lg:grid-cols-1">
+            {/* <FieldGroup
+              label="Foto producto"
+              name="foto_file"
+              error={errors.foto_file}
+            >
+              <input
+                id="foto_file"
+                type="file"
+                onChange={handleFotoFile}
+              />
+            </FieldGroup> */}
+
             <FieldGroup
               label="Nombre"
               name="nombre"
