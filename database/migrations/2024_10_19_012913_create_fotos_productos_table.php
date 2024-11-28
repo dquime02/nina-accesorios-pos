@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('fotos_productos', function (Blueprint $table) {
             $table->id();
+            $table->boolean('principal')->default(false)->nullable();
 
             // FOREIGN KEYs
             $table->unsignedBigInteger('producto_id');

@@ -43,13 +43,10 @@ function ProductosEdit() {
     }
   }
 
-  console.log(errors)
-  console.log(data)
-
-  // useEffect(()=> {
-  //   const precio = Math.round(parseFloat(data.costo.toString()))
-  //   setData('precio', precio * 2)
-  // }, [data.costo])
+  useEffect(()=> {
+    const precio = Math.round(parseFloat(data.costo.toString()))
+    setData('precio', precio * 2)
+  }, [data.costo])
 
   return (
     <main>
@@ -62,6 +59,10 @@ function ProductosEdit() {
       <Container>
       <form onSubmit={handleSubmit} encType="multipart/form-data">
           <div className="grid gap-8 p-8 lg:grid-cols-1">
+            {/* {user.photo && (
+              <img className="block w-8 h-8 ml-4 rounded-full" src={user.photo} />
+            )} */}
+
             <FieldGroup
               label="Foto producto"
               name="foto_file"

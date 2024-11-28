@@ -96,13 +96,9 @@ class ProductosController extends Controller
         ]);
     }
 
-    public function update(Producto $producto, Request $request)
+    public function update(Producto $producto, ProductoUpdateRequest $request)
     {
         try {
-            if ($request->hasFile('foto_file')) {
-                dd($request->costo);
-            }
-            dd($request->nombre);
             DB::beginTransaction();
             $validated = $request->validated();
             $userId = $request->user()->id;
@@ -120,6 +116,10 @@ class ProductosController extends Controller
                 'proveedor_id' => $validated['proveedor_id'],
                 'usuario_modificacion_id' => $userId,
             ]);
+
+            if ($request->hasFile('foto_file')) {
+                $link = $request->file('foto_file')->store('productos');
+            }
 
             DB::commit();
 

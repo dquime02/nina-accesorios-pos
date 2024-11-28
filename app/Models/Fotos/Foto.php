@@ -11,7 +11,7 @@ class Foto extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $table = 'foto';
+    protected $table = 'fotos';
     protected $guarded = ['id', 'created_at', 'updated_at', 'deleted_at'];
 
     // RELACIONES
