@@ -32,10 +32,10 @@ class ProductoDetailsResource extends JsonResource
                 'nombre' => $this->categoria->nombre,
                 'nombre_completo' => $this->categoria->nombreCompleto
             ],
-            'proveedor' => [
+            'proveedor' => $this->proveedor ? [
                 'id' => $this->proveedor->id,
                 'nombre' => $this->proveedor->nombre
-            ],
+            ] : [],
         ];
     }
 }

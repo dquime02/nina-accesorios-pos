@@ -61,7 +61,7 @@ function ProductosEdit() {
         <form onSubmit={handleSubmit} encType="multipart/form-data">
           <div className="grid gap-8 p-8 lg:grid-cols-1">
             {producto.foto && (
-              <img className="block w-8 h-8 ml-4 rounded-full" src={`/${producto.foto}`} />
+              <img className="block w-60 h-60 rounded" src={`/storage/${producto.foto}`} />
             )}
 
             <FieldGroup

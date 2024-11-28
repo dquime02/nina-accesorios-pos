@@ -11,6 +11,7 @@ import { ProductoForm } from "@/types/productos";
 import SelectCategoriasProductos from "@/Components/Form/SelectCategoriasProducto";
 import SelectEstatusProducto from "@/Components/Form/SelectEstatusProducto";
 import SelectProveedores from "@/Components/Form/SelectProveedores";
+import FileInput from "@/Components/Form/FileInput";
 
 function ProductosCreate() {
   const { data, setData, errors, post, processing } = useForm<ProductoForm>({
@@ -20,6 +21,7 @@ function ProductosCreate() {
     descripcion: '',
     stock: 0,
     sku: '',
+    foto_file: '',
     estatus_id: '',
     categoria_id: '',
     proveedor_id: '',
@@ -46,6 +48,22 @@ function ProductosCreate() {
       <Container>
         <form onSubmit={handleSubmit}>
           <div className="grid gap-8 p-8 lg:grid-cols-1">
+          <FieldGroup
+              label="Foto producto"
+              name="foto_file"
+              error={errors.foto_file}
+            >
+              <FileInput
+                name="foto_file"
+                accept="image/*"
+                error={errors.foto_file}
+                value={data.foto_file}
+                onChange={photo => {
+                  setData('foto_file', photo as unknown as string);
+                }}
+              />
+            </FieldGroup>
+
             <FieldGroup
               label="Nombre"
               name="nombre"

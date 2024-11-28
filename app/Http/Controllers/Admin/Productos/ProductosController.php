@@ -73,6 +73,19 @@ class ProductosController extends Controller
                 'usuario_modificacion_id' => $userId,
             ]);
 
+            if ($request->hasFile('foto_file')) {
+                $link = $request->file('foto_file')->store('fotos');
+                $foto = Foto::create([
+                    'link' => $link
+                ]);
+
+                $fotoProducto = FotoProducto::create([
+                    'producto_id' => $producto->id,
+                    'foto_id' => $foto->id,
+                    'principal' => true
+                ]);
+            }
+
             DB::commit();
 
             return Redirect::route('productos')->with('success', 'Producto creado exitosamente.');
