@@ -16,6 +16,7 @@ import FileInput from "@/Components/Form/FileInput";
 
 function ProductosEdit() {
   const { producto } = usePage<{ producto: Producto }>().props
+  console.log(producto)
 
   const { data, setData, errors, post, processing } = useForm<ProductoForm>({
     nombre: producto.nombre || '',
@@ -57,11 +58,11 @@ function ProductosEdit() {
       />
 
       <Container>
-      <form onSubmit={handleSubmit} encType="multipart/form-data">
+        <form onSubmit={handleSubmit} encType="multipart/form-data">
           <div className="grid gap-8 p-8 lg:grid-cols-1">
-            {/* {user.photo && (
-              <img className="block w-8 h-8 ml-4 rounded-full" src={user.photo} />
-            )} */}
+            {producto.foto && (
+              <img className="block w-8 h-8 ml-4 rounded-full" src={producto.foto} />
+            )}
 
             <FieldGroup
               label="Foto producto"

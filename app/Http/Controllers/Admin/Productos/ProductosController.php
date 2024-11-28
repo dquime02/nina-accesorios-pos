@@ -8,14 +8,17 @@ use App\Http\Requests\Productos\ProductoUpdateRequest;
 use App\Http\Resources\EstatusListaCollection;
 use App\Http\Resources\Productos\CategoriasListaCollection;
 use App\Http\Resources\Proveedores\ProveedorListaCollection;
+use App\Models\Fotos\Foto;
 use App\Models\Productos\CategoriaProducto;
 use App\Models\Productos\EstatusProducto;
+use App\Models\Productos\FotoProducto;
 use App\Models\Productos\Producto;
 use App\Models\Proveedores\Proveedor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -118,7 +121,22 @@ class ProductosController extends Controller
             ]);
 
             if ($request->hasFile('foto_file')) {
-                $link = $request->file('foto_file')->store('productos');
+                if ($producto->foto) {
+                    Storage::delete($producto->foto);
+
+                    $producto->fotoPrincipal()->delete();
+                }
+
+                $link = $request->file('foto_file')->store('fotos');
+                $foto = Foto::create([
+                    'link' => $link
+                ]);
+
+                $fotoProducto = FotoProducto::create([
+                    'producto_id' => $producto->id,
+                    'foto_id' => $foto->id,
+                    'principal' => true
+                ]);
             }
 
             DB::commit();

@@ -9,6 +9,7 @@ export interface Producto extends AllTimeStamps {
   stock: number
   descripcion: string
   sku?: string
+  foto?: string
   estatus: EstatusProducto
   categoria: CategoriaProducto
   proveedor?: Proveedor
