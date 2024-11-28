@@ -39,9 +39,14 @@ function ProductosIndex() {
   const columns = useMemo<ColumnsType<ProductoIndex>>(() => [
     {
       title: 'Nombre',
-      dataIndex: 'nombre',
       key: 'nombre',
-      sorter: (a, b) => a.nombre.localeCompare(b.nombre)
+      sorter: (a, b) => a.nombre.localeCompare(b.nombre),
+      render: (row, producto) => (
+        <div className="flex gap-2 items-center">
+          <img className="rounded w-20 h-20" src={`/storage/${producto.foto}`} alt="foto" />
+          <p>{producto.nombre}</p>
+        </div>
+      )
     },
     {
       title: 'Descripción',
