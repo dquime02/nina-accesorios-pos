@@ -1,4 +1,3 @@
-
 import { useMemo } from "react";
 import { ChevronRight } from "lucide-react";
 import { Tag } from "antd";
@@ -9,6 +8,7 @@ import ProductosLayout from "@/Layouts/ProductosLayout";
 import { EstatusProductoLista, ProductoIndex } from "@/types/productos";
 import PageTitle from "@/Components/Title/PageTitle";
 import TableSearch from "@/Components/Table/TableSearch";
+import { urlImagen } from "@/utils";
 
 interface EstatusProductoComponentProps {
   estatus_producto: EstatusProductoLista
@@ -43,7 +43,7 @@ function ProductosIndex() {
       sorter: (a, b) => a.nombre.localeCompare(b.nombre),
       render: (row, producto) => (
         <div className="flex gap-2 items-center">
-          <img className="rounded w-20 h-20" src={`/storage/${producto.foto}`} alt="foto" />
+          <img className="rounded w-20 h-20" src={urlImagen(producto.foto)} alt="foto" />
           <p>{producto.nombre}</p>
         </div>
       )

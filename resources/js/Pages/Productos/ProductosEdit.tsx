@@ -1,5 +1,7 @@
 import { router, useForm, usePage } from "@inertiajs/react";
 import { useEffect } from "react";
+import Zoom from 'react-medium-image-zoom'
+import 'react-medium-image-zoom/dist/styles.css'
 
 import Container from "@/Components/Container/Container";
 import SelectCategoriasProductos from "@/Components/Form/SelectCategoriasProducto";
@@ -13,6 +15,7 @@ import FieldGroup from "@/Components/Form/FieldGroup";
 import TextInput from "@/Components/Form/TextInput";
 import DeleteButton from "@/Components/Button/DeleteButton";
 import FileInput from "@/Components/Form/FileInput";
+import { urlImagen } from "@/utils";
 
 function ProductosEdit() {
   const { producto } = usePage<{ producto: Producto }>().props
@@ -61,7 +64,9 @@ function ProductosEdit() {
         <form onSubmit={handleSubmit} encType="multipart/form-data">
           <div className="grid gap-8 p-8 lg:grid-cols-1">
             {producto.foto && (
-              <img className="block w-60 h-60 rounded" src={`/storage/${producto.foto}`} />
+              <Zoom>
+                <img className="block w-60 h-60 rounded" src={urlImagen(producto.foto)} />
+              </Zoom>
             )}
 
             <FieldGroup
