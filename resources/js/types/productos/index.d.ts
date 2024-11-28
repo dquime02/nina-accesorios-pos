@@ -35,10 +35,12 @@ export interface ProductoForm {
   stock: number | string
   codigo_barras?: string
   sku: string
-  foto_file?: File | null
+  foto_file?: string
   estatus_id: number | string
   categoria_id: number | string
   proveedor_id: number | string
+
+  _method?: string
 }
 
 export interface CategoriaProducto extends AllTimeStamps {

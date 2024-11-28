@@ -45,7 +45,7 @@ export default function FileInput({ name, error, onChange }: FileInputProps) {
       />
       {!file && (
         <div className="p-2">
-          <BrowseButton text="Browse" onClick={handleBrowse} />
+          <BrowseButton text="Buscar" onClick={handleBrowse} />
         </div>
       )}
       {file && (
@@ -56,7 +56,7 @@ export default function FileInput({ name, error, onChange }: FileInputProps) {
               ({fileSize(file?.size)})
             </span>
           </div>
-          <BrowseButton text="Remove" onClick={handleRemove} />
+          <BrowseButton text="Remover" onClick={handleRemove} />
         </div>
       )}
     </div>

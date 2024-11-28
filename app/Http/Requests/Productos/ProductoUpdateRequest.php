@@ -29,10 +29,10 @@ class ProductoUpdateRequest extends FormRequest
             'stock' => ['required', 'numeric'],
             'codigo_barras' => ['nullable', 'string', 'max:20'],
             'sku' => ['nullable', 'max:20'],
-            // 'foto_file' => 'nullable|file|mimes:jpg,png',
             'estatus_id' => ['required', 'numeric'],
             'categoria_id' => ['required', 'numeric'],
             'proveedor_id' => ['nullable', 'numeric'],
+            'foto_file' => ['nullable', 'image'],
         ];
     }
 

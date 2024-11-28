@@ -96,10 +96,13 @@ class ProductosController extends Controller
         ]);
     }
 
-    public function update(Producto $producto, ProductoUpdateRequest $request)
+    public function update(Producto $producto, Request $request)
     {
         try {
-            dd($request);
+            if ($request->hasFile('foto_file')) {
+                dd($request->costo);
+            }
+            dd($request->nombre);
             DB::beginTransaction();
             $validated = $request->validated();
             $userId = $request->user()->id;

@@ -12,26 +12,29 @@ import LoadingButton from "@/Components/Button/LoadingButton";
 import FieldGroup from "@/Components/Form/FieldGroup";
 import TextInput from "@/Components/Form/TextInput";
 import DeleteButton from "@/Components/Button/DeleteButton";
+import FileInput from "@/Components/Form/FileInput";
 
 function ProductosEdit() {
   const { producto } = usePage<{ producto: Producto }>().props
 
-  const { data, setData, errors, put, processing } = useForm<ProductoForm>({
+  const { data, setData, errors, post, processing } = useForm<ProductoForm>({
     nombre: producto.nombre || '',
     costo: producto.costo || '',
     precio: producto.precio || '',
     descripcion: producto.descripcion || '',
     stock: producto.stock || 0,
     sku: producto.sku || '',
-    foto_file: null,
+    foto_file: '',
     estatus_id: producto.estatus.id || '',
     categoria_id: producto.categoria.id || '',
     proveedor_id: producto.proveedor?.id || '',
+
+    _method: 'put'
   });
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    put(route('productos.update', producto.id));
+    post(route('productos.update', producto.id));
   }
 
   function destroy() {
@@ -40,23 +43,13 @@ function ProductosEdit() {
     }
   }
 
-  function handleFotoFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const fileSeleccionado = e.target.files;
-
-    if (!fileSeleccionado) return;
-
-    if (fileSeleccionado.length === 1) {
-        setData('foto_file', fileSeleccionado[0]); // Para un archivo único
-    }
-  }
-
   console.log(errors)
   console.log(data)
 
-  useEffect(()=> {
-    const precio = Math.round(parseFloat(data.costo.toString()))
-    setData('precio', precio * 2)
-  }, [data.costo])
+  // useEffect(()=> {
+  //   const precio = Math.round(parseFloat(data.costo.toString()))
+  //   setData('precio', precio * 2)
+  // }, [data.costo])
 
   return (
     <main>
@@ -69,17 +62,21 @@ function ProductosEdit() {
       <Container>
       <form onSubmit={handleSubmit} encType="multipart/form-data">
           <div className="grid gap-8 p-8 lg:grid-cols-1">
-            {/* <FieldGroup
+            <FieldGroup
               label="Foto producto"
               name="foto_file"
               error={errors.foto_file}
             >
-              <input
-                id="foto_file"
-                type="file"
-                onChange={handleFotoFile}
+              <FileInput
+                name="foto_file"
+                accept="image/*"
+                error={errors.foto_file}
+                value={data.foto_file}
+                onChange={photo => {
+                  setData('foto_file', photo as unknown as string);
+                }}
               />
-            </FieldGroup> */}
+            </FieldGroup>
 
             <FieldGroup
               label="Nombre"
