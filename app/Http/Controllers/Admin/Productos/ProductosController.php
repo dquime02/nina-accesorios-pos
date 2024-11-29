@@ -21,8 +21,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
+use Intervention\Image\Facades\Image;
 
 class ProductosController extends Controller
 {
@@ -75,9 +77,20 @@ class ProductosController extends Controller
             ]);
 
             if ($request->hasFile('foto_file')) {
-                $link = $request->file('foto_file')->store('fotos');
+                $foto_file = $request->file('foto_file');
+                $nombreArchivo = uniqid() . '.jpg';
+                $ruta = "fotos/{$nombreArchivo}";
+                $imagen = Image::make($foto_file)
+                                ->resize(800, null, function ($constraint) {
+                                    $constraint->aspectRatio(); // Mantener la proporción
+                                    $constraint->upsize(); // Evitar que se agrande si es más pequeña
+                                })
+                                ->encode('jpg', 80); // Cambiar el formato y la calidad (75%)
+
+                Storage::put($ruta, $imagen->stream());
+
                 $foto = Foto::create([
-                    'link' => $link
+                    'link' => $ruta
                 ]);
 
                 $fotoProducto = FotoProducto::create([
@@ -143,9 +156,20 @@ class ProductosController extends Controller
                     $producto->fotoPrincipal->delete();
                 }
 
-                $link = $request->file('foto_file')->store('fotos');
+                $foto_file = $request->file('foto_file');
+                $nombreArchivo = uniqid() . '.jpg';
+                $ruta = "fotos/{$nombreArchivo}";
+                $imagen = Image::make($foto_file)
+                                ->resize(800, null, function ($constraint) {
+                                    $constraint->aspectRatio(); // Mantener la proporción
+                                    $constraint->upsize(); // Evitar que se agrande si es más pequeña
+                                })
+                                ->encode('jpg', 80);
+
+                Storage::put($ruta, $imagen->stream());
+
                 $foto = Foto::create([
-                    'link' => $link
+                    'link' => $ruta
                 ]);
 
                 $fotoProducto = FotoProducto::create([
