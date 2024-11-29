@@ -1,10 +1,10 @@
 import MainLayout from "@/Layouts/MainLayout";
-import PageTitle from "@/Components/Title/PageTitle";
 
 function VentasIndex() {
+
   return (
     <main>
-      <PageTitle>Ventas</PageTitle>
+      Ventas
     </main>
   )
 }

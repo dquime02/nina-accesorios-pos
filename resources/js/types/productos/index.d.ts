@@ -28,6 +28,13 @@ export interface ProductoIndex {
   categoria: CategoriasLista
 }
 
+export interface ProductoVenta {
+  id: string
+  nombre: string
+  precio: string
+  foto?: string
+}
+
 export interface ProductoForm {
   id?: number | string
   nombre: string
