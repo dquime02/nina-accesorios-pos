@@ -49,13 +49,6 @@ class Producto extends Model
         return $this->hasMany(DetalleVenta::class, 'producto_id');
     }
 
-    public function fotoPrincipal()
-    {
-        return $this->hasOne(FotoProducto::class, 'producto_id')
-                    ->where('principal', true)
-                    ->with('foto');
-    }
-
     public function galeriaProducto()
     {
         return $this->hasManyThrough(
@@ -66,5 +59,12 @@ class Producto extends Model
             'id',
             'foto_id'
         );
+    }
+
+    public function fotoPrincipal()
+    {
+        return $this->hasOne(FotoProducto::class, 'producto_id')
+                    ->where('principal', true)
+                    ->with('foto');
     }
 }

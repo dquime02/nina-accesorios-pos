@@ -34,7 +34,6 @@ function ProductosIndex() {
     productos: ProductoIndex[]
     estatus_productos: EstatusProductoLista[]
   }>().props;
-  console.log(productos)
 
   const columns = useMemo<ColumnsType<ProductoIndex>>(() => [
     {
@@ -43,7 +42,7 @@ function ProductosIndex() {
       sorter: (a, b) => a.nombre.localeCompare(b.nombre),
       render: (row, producto) => (
         <div className="flex gap-2 items-center">
-          <img className="rounded w-20 h-20" src={urlImagen(producto.foto)} alt="foto" />
+          <img className="rounded w-20 h-20 object-cover" src={urlImagen(producto.foto)} alt="foto" />
           <p>{producto.nombre}</p>
         </div>
       )

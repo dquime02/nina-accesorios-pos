@@ -19,7 +19,6 @@ import { urlImagen } from "@/utils";
 
 function ProductosEdit() {
   const { producto } = usePage<{ producto: Producto }>().props
-  console.log(producto)
 
   const { data, setData, errors, post, processing } = useForm<ProductoForm>({
     nombre: producto.nombre || '',
@@ -65,7 +64,7 @@ function ProductosEdit() {
           <div className="grid gap-8 p-8 lg:grid-cols-1">
             {producto.foto && (
               <Zoom>
-                <img className="block w-60 h-60 rounded" src={urlImagen(producto.foto)} />
+                <img className="block w-60 h-60 rounded object-cover" src={urlImagen(producto.foto)} />
               </Zoom>
             )}
 

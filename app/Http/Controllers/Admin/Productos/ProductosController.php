@@ -139,7 +139,8 @@ class ProductosController extends Controller
                 if ($producto->foto) {
                     Storage::delete($producto->foto);
 
-                    $producto->fotoPrincipal()->delete();
+                    $producto->fotoPrincipal->foto->delete();
+                    $producto->fotoPrincipal->delete();
                 }
 
                 $link = $request->file('foto_file')->store('fotos');
